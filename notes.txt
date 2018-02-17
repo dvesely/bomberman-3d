@@ -1,0 +1,1 @@
+Spusteni cooldownu v GUI po polozeni bomby nelze, protoze bomba v inventari neexistuje jako GO ve hre, proto nelze spustit Coroutine
