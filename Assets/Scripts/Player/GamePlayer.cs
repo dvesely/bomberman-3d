@@ -1005,7 +1005,7 @@ void Update () {
         else
         {
             _healthServer -= amount;
-            PlayClipMessage.SendToAll("hurt", transform.position);
+            PlayClipMessage.SendToAll(SoundEnum.Hurt, transform.position);
         }
             
     }
@@ -1066,7 +1066,7 @@ void Update () {
         }
             
         RemoveAllBuffsServer();
-        PlayClipMessage.SendToAll("Die", transform.position);
+        PlayClipMessage.SendToAll(SoundEnum.Die, transform.position);
 
         TryRespawnFor(RESPAWN_AFTER_DEATH);
     }

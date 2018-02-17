@@ -117,8 +117,7 @@ public class BombController : NetworkBehaviour
     {
         base.OnStartServer();
 
-        explodeBox = Prefab.Load<ExplodeBoxController>("Bomb/ExplodeBox");
-        explosionClip = Resources.Load<AudioClip>("Sounds/Bomb_Explosion2");       
+        explodeBox = Prefab.Load<ExplodeBoxController>("Bomb/ExplodeBox");        
 
         currentBlowUpTime = DelayExplosion;
 
@@ -255,11 +254,11 @@ public class BombController : NetworkBehaviour
     {
         var audioSource = GetComponent<AudioSource>();
 
-        audioSource.clip = explosionClip;
+        audioSource.clip = Sound.Load(SoundEnum.Exploze);
         audioSource.Play();
         audioSource.loop = false;
         audioSource.maxDistance = 100;
-
+        
         GetComponentsInChildren<Renderer>().ToList().ForEach(x => x.enabled = false);
         GetComponentsInChildren<Collider>().ToList().ForEach(x => x.enabled = false);
     }

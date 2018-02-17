@@ -17,6 +17,8 @@ public class WoodBoxController : NetworkBehaviour {
 
         Utils.DestroyServer(gameObject);
 
+        PlayClipMessage.SendToAll(SoundEnum.WoodBoxCrack, transform.position, 100);
+
         return pickup;
     }
 
@@ -26,7 +28,7 @@ public class WoodBoxController : NetworkBehaviour {
     //    {
     //        GameObject smoke = Resources.Load("Prefabs/Wood_Smoke_Particle") as GameObject;
     //        Destroy(Instantiate(smoke, transform.position, Quaternion.identity), 2.0f);
-            
+
     //        if (Random.value < PickUpController.SPAWN_CHANCE)
     //        {//spawn pickup
     //            PickUpController pickUp = PickUpController.GetRandom();

@@ -11,9 +11,7 @@ abstract public class PickUpController : NetworkBehaviour
     public const float SPAWN_Y = .5f;
     public const float SPAWN_CHANCE = 0.7f;
     public const float SPAWN_DURATION = 10f;//seconds    
-
-    const string PICKUP_SOUND = "pickup";
-
+    
     private static PickUpController[] container;//container of pickups
     private static Random random;
 
@@ -76,7 +74,7 @@ abstract public class PickUpController : NetworkBehaviour
                 Give(col.GetComponent<GamePlayer>());                
                 Utils.DestroyServer(gameObject);
 
-                PlayClipMessage.SendToAll(PICKUP_SOUND, transform.position);
+                PlayClipMessage.SendToAll(SoundEnum.PickUp, transform.position);
             }
         }
     }
