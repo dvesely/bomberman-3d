@@ -14,7 +14,7 @@ public class SpawnablePrefabs
         Add(FolderEnum.Inventory, "InventoryItem");
         AddRange(FolderEnum.Buff, "Buff");
         AddRange(FolderEnum.Bomb, "Default", "Trigger", "ExplodeBox");
-        AddRange(FolderEnum.PickUp, "SpeedPickUp", "FreezePickUp", "HealPickUp", "RangePickUp", "TriggerPickup");
+        AddRange(FolderEnum.PickUp, Utils.EnumValues<PickUpEnum>());
         AddRange(FolderEnum.Player, "GamePlayer", "LobbyPlayer");
     }
 

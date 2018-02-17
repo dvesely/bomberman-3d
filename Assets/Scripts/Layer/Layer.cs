@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using UnityEngine;
 
-public enum LayerEnum { LocalPlayer, RemotePlayer, Default, Wall }
+public enum LayerEnum { LocalPlayer, RemotePlayer, Default, Wall, Ground }
 
 public class Layer
 {
@@ -28,12 +28,22 @@ public class Layer
         return LayerMask.GetMask(layers.Select( x => x.ToString()).ToArray());
     }
 
+    public static int GetMaskExclude(params LayerEnum[] layers)
+    {
+        return ~GetMask(layers);
+    }
+
+    public static void SetLayer(GameObject go, LayerEnum layer)
+    {
+        go.layer = GetLayer(layer);
+    }
+
     public static void SetLayerRecursively(GameObject go, LayerEnum layer)
     {
         if (go == null) return;
-        Debug.Log(go.layer);
-        go.layer = GetLayer(layer);
-        Debug.Log(go.layer);
+
+        SetLayer(go, layer);
+        
         foreach (Transform child in go.transform)
         {
             SetLayerRecursively(child.gameObject, layer);

@@ -1,9 +1,9 @@
 ﻿using UnityEngine;
 using UnityEngine.Networking;
 
-public enum PickUpEnum { Trigger, Speed, Heal, Range }
+public enum PickUpEnum { Trigger, Speed, Heal, Range, Freeze }
 
-[RequireComponent(typeof(NetworkTransform))]
+//[RequireComponent(typeof(NetworkTransform))]
 abstract public class PickUpController : NetworkBehaviour
 {
     //static
@@ -42,7 +42,7 @@ abstract public class PickUpController : NetworkBehaviour
 
     private static PickUpController SpawnPickUpServer(string name, Vector3 position)
     {
-        var result = Prefab.Instantiate<PickUpController>("PickUp/" + name + "PickUp");
+        var result = Prefab.Instantiate<PickUpController>("PickUp/" + name);
         result.transform.position = new Vector3(position.x, SPAWN_Y, position.z);
 
         NetworkServer.Spawn(result.gameObject);
@@ -58,7 +58,7 @@ abstract public class PickUpController : NetworkBehaviour
     {
         if (!isServer) return;
 
-        if (Utils.CompareTag(col, Tag.Player))
+        if (Utils.CompareTag(col, TagEnum.Player))
         {
             var player = col.GetComponent<GamePlayer>();
             

@@ -27,9 +27,9 @@ public class Instantiate_corridor : MonoBehaviour
 
         GameObject chodba = Instantiate(TypChodbyZdi, this.transform.position, this.transform.rotation) as GameObject;
 
-        if (Utils.CompareTag(chodba, Tag.Wall))
+        if (Utils.CompareTag(chodba, TagEnum.Wall))
         {
-            Utils.SetTag(chodba.GetComponentInChildren<Collider>(), Tag.Wall);            
+            Tag.SetTag(chodba.GetComponentInChildren<Collider>(), TagEnum.Wall);            
         }        
 
         if (Svitit)
@@ -70,7 +70,7 @@ public class Instantiate_corridor : MonoBehaviour
             AddComponentsToGroundTag(child);
         }
 
-        if (!Utils.CompareTag(parent, Tag.Ground)) return;
+        if (!Utils.CompareTag(parent, TagEnum.Ground)) return;
 
         parent.gameObject.AddComponent<FloorController>();
         

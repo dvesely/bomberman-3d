@@ -16,7 +16,6 @@ public class GamePlayer : NetworkBehaviour
     public const uint RANGE_INIT_VALUE = 0;
 
     public const float MAX_PLANT_DISTANCE = 4f;
-    public const float MIN_PLANT_DISTANCE = 1f;
 
     const int MIN_DISTACE_OF_OTHER_PLAYER_FOR_RESPAWN = 1;
     const int RESPAWN_AFTER_DEATH = 1;//seconds
@@ -177,8 +176,7 @@ public class GamePlayer : NetworkBehaviour
 
     public event Action OnInitLocalPlayer = delegate { };
     
-    private Camera playerCamera;
-    private RaycastHit hit;    
+    private Camera playerCamera;    
     private CharacterController charController;    
     //private CharacterMovement characterMovement;
     private Inventory.Inventory inventory;
@@ -670,14 +668,16 @@ public class GamePlayer : NetworkBehaviour
         if (!WaitForAnswerByServer)
         {
             Ray ray = activeCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
-
+            RaycastHit hit;
             if (Physics.Raycast(ray, out hit))
             {//hrac miri na nejaky objekt               
                 FloorController closestFloor;
-                if (Utils.CompareTag(hit.transform, Tag.Ground)
-                    && MIN_PLANT_DISTANCE <= hit.distance
+#if DEBUG
+                //print("Raycast HIT (TAG): "+hit.transform.tag);
+#endif
+                if (Utils.CompareTag(hit.transform, TagEnum.Ground)                    
                     && hit.distance <= MAX_PLANT_DISTANCE
-                    && BombController.IsPositionValidForBomb(hit.point, InventoryItem.Bomb, out closestFloor)
+                    && BombController.IsPositionValidForBomb(hit.point, out closestFloor)
                     )//miri na policko do urcite vzdalenosti
                 {
                     if (!CanPlantBombLocal)
@@ -1187,7 +1187,7 @@ void Update () {
         var item = inventory[bombName];
         FloorController closestFloor;
 
-        if (!item.IsReady || !BombController.IsPositionValidForBomb(bombPosition, item.Bomb, out closestFloor))
+        if (!item.IsReady || !BombController.IsPositionValidForBomb(bombPosition, out closestFloor))
         {
             TargetBombWasNotPlanted(connectionToClient);
             return;

@@ -9,7 +9,7 @@ using UnityEngine.Networking;
 public class SpawnController : MonoBehaviour {
 
     const float FREE_SPAWN_DISTANCE = 2f;
-    static readonly Tag[] TAGS_BLOCKING_SPAWN = new Tag[] { Tag.Bomb, Tag.ExplodeBox };
+    static readonly TagEnum[] TAGS_BLOCKING_SPAWN = new TagEnum[] { TagEnum.Bomb, TagEnum.ExplodeBox };
 
     private static SpawnController[] spawns;
 
@@ -54,7 +54,7 @@ public class SpawnController : MonoBehaviour {
                 return false;
             }
              
-            if (Utils.CompareTag(collider, Tag.Player))
+            if (Utils.CompareTag(collider, TagEnum.Player))
             {
                 var player = collider.GetComponent<GamePlayer>();
 

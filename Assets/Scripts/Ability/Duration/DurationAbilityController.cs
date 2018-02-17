@@ -123,8 +123,7 @@ public class DurationAbilityController : NetworkBehaviour
 
     [TargetRpc]
     private void TargetSetDuration(NetworkConnection connection, float value)
-    {
-        print("NEW DURATION");
+    {        
         SetDuration(value);
     }
 

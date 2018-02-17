@@ -16,6 +16,7 @@ TagManager:
   - WoodBox
   - EnemySpawn
   - PickUp
+  - PickAbility
   layers:
   - Default
   - TransparentFX
@@ -26,9 +27,9 @@ TagManager:
   - 
   - 
   - Wall
+  - Ground
   - RemotePlayer
   - LocalPlayer
-  - 
   - 
   - 
   - 

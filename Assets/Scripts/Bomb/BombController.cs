@@ -42,18 +42,12 @@ public class BombController : NetworkBehaviour
         bomb.SpawnServer(player);
     }
 
-    public static bool IsPositionValidForBomb(Vector3 position, BombController bomb, out FloorController closestGround)
+    public static bool IsPositionValidForBomb(Vector3 position, out FloorController closestGround)
     {
-        var tag = Tag.Ground;
-        BoxCollider collider = bomb.BoxxCollider;        
-        var radius = Mathf.Max(collider.size.x, collider.size.z) / 2;
-
-        Collider[] colls = Physics.OverlapSphere(position, radius);
+        var tag = TagEnum.Ground;
         closestGround = null;
-        var isValid = !colls.Any(x => !Utils.CompareTag(x, tag));
 
-        if (!isValid)            
-            return false;
+        Collider[] colls = Physics.OverlapSphere(position, .1f);
         
         var floors = colls.Select(x => x.GetComponent<FloorController>()).OfType<FloorController>();
         
@@ -70,8 +64,8 @@ public class BombController : NetworkBehaviour
                 minDistance = distance;
             }
         }
-
-        return true;
+        
+        return closestGround.IsFree();
     }
 
     //public static string DefaultBombName

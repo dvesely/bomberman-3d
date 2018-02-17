@@ -8,9 +8,14 @@ public class FloorController : MonoBehaviour
 {
     static readonly Color ACTIVE = Color.red;
     static readonly Color INACTIVE = Color.white;
-    
+
     private bool isHighlighted = false;
-    
+
+    private void Awake()
+    {
+        Layer.SetLayer(gameObject, LayerEnum.Ground);
+    }
+
     public void SetHighlight(bool active)
     {
         if (isHighlighted == active) return;
@@ -18,7 +23,22 @@ public class FloorController : MonoBehaviour
         isHighlighted = active;
 
         SetColorOnAllChilds(transform, active ? ACTIVE : INACTIVE);
-    }    
+    }
+
+    public bool IsFree()
+    {
+        var height = .5f;
+        var pos = new Vector3(transform.position.x, transform.position.y + height / 2, transform.position.z);
+        var size = new Vector3(transform.localScale.x, height, transform.localScale.z);
+
+        var colls = Physics.OverlapBox(pos, size / 2, transform.rotation, Layer.GetMaskExclude(LayerEnum.Wall, LayerEnum.Ground));
+
+#if DEBUG
+        //print("FloorController Colliders: " + Tag.GetTags(colls));
+#endif
+
+        return colls.Count() == 0;
+    }
 
     private void SetColorOnAllChilds(Transform parent, Color color)
     {

@@ -1,30 +1,18 @@
 ﻿using UnityEngine;
 using System.Collections;
 using UnityEngine.Networking;
+using System;
+using System.Linq;
 
 public class PickupSpawner : NetworkBehaviour {
-
-
+    
     private void Update()
     {
         if (GamePlayer.Local == null) return;
 
         if (!isStarted && Game.LocalPlayer.isServer)
         {
-            //StartCoroutine(StartRad());
-        }
-    }
-
-    IEnumerator StartGivingAbiility()
-    {
-        while (Time.time < 1)
-        {
-            yield return new WaitForSeconds(2);
-            var speedAbility = Prefab.Load<DurationAbility>("Ability/Speed");
-
-            var player = GamePlayer.Local;
-
-            speedAbility.Apply(player);
+            StartCoroutine(StartRad());
         }
     }
 
@@ -42,11 +30,12 @@ public class PickupSpawner : NetworkBehaviour {
     System.Random rnd = new System.Random();
     private void RandomPickUpSpawn()
     {
-
-        var types = new PickUpEnum[] { PickUpEnum.Heal, PickUpEnum.Range };
         var x = rnd.Next(-10, 0);
         var z = rnd.Next(0, 10);
-        var type = types[rnd.Next(0, types.Length)];
+        var type= Enum.GetValues(typeof(PickUpEnum))
+            .OfType<PickUpEnum>()            
+            .OrderBy( i => Guid.NewGuid())
+            .First();
 
         var pickup = PickUpController.SpawnServer(type, new Vector3(x, .5f, z));
 

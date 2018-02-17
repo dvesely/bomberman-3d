@@ -30,20 +30,20 @@ public static class Utils
         btn.transform.FindChild("Text").GetComponent<Text>().text = text;        
     }    
 
-    public static GameObject[] FindGameObjectsWithTag(Tag tag)
+    public static GameObject[] FindGameObjectsWithTag(TagEnum tag)
     {
         return GameObject.FindGameObjectsWithTag(tag.ToString());
     }
 
-    public static T[] FindObjectsWithTag<T>(Tag tag)
+    public static T[] FindObjectsWithTag<T>(TagEnum tag)
     {
-        return FindGameObjectsWithTag(Tag.Spawn)
+        return FindGameObjectsWithTag(TagEnum.Spawn)
             .Select(x => x.GetComponent<T>())
             .OfType<T>()
             .ToArray();
     }
 
-    public static GameObject FindGameObjectWithTagInRadius(Vector3 position, Tag tag, float radius)
+    public static GameObject FindGameObjectWithTagInRadius(Vector3 position, TagEnum tag, float radius)
     {
         Collider[] cols = Physics.OverlapSphere(position, radius);
         foreach (Collider col in cols)
@@ -212,19 +212,19 @@ public static class Utils
         return minutes.ToString("0") + ":" + seconds.ToString("00");
     }
 
-    public static bool CollideWithTag(Tag tag, Vector3 position)
+    public static bool CollideWithTag(TagEnum tag, Vector3 position)
     {
         return CollideWithTag(tag, position, .0f);
     }
 
-    public static bool CollideWithTag(Tag tag, Vector3 position, float radius)
+    public static bool CollideWithTag(TagEnum tag, Vector3 position, float radius)
     {
         Collider[] colls = Physics.OverlapSphere(position, radius);
 
         return colls.Any(x => CompareTag(x, tag));
     }
 
-    public static bool CollideOnlyWithTag(Tag tag, Vector3 position, float radius, out Collider closestToPosition)
+    public static bool CollideOnlyWithTag(TagEnum tag, Vector3 position, float radius, out Collider closestToPosition)
     {
         Collider[] colls = Physics.OverlapSphere(position, radius);
         var distance = float.MaxValue;
@@ -271,7 +271,7 @@ public static class Utils
     //    return Physics.OverlapBox(position + boxCollider.center, halfColliderSize);
     //}
 
-    public static bool CompareTag(Component go, params Tag[] tags)
+    public static bool CompareTag(Component go, params TagEnum[] tags)
     {
         foreach (var tag in tags)
         {
@@ -282,7 +282,7 @@ public static class Utils
         return false;
     }
 
-    public static bool CompareTag(GameObject go, params Tag[] tags)
+    public static bool CompareTag(GameObject go, params TagEnum[] tags)
     {
         foreach (var tag in tags)
         {
@@ -292,28 +292,13 @@ public static class Utils
 
         return false;
     }
-    
-    public static void SetTag(GameObject go, Tag tag)
-    {
-        go.tag = GetStringTag(tag);
-    }
 
-    public static void SetTag(Component component, Tag tag)
-    {
-        component.tag = GetStringTag(tag);
-    }
-
-    private static string GetStringTag(Tag tag)
-    {
-        return tag.ToString();
-    }
-
-    public static bool CompareTag(GameObject go, Tag tag)
+    public static bool CompareTag(GameObject go, TagEnum tag)
     {
         return go.CompareTag(tag.ToString());
     }
 
-    public static bool CompareTag(Component component, Tag tag)
+    public static bool CompareTag(Component component, TagEnum tag)
     {
         return CompareTag(component.gameObject, tag);
     }
@@ -351,6 +336,13 @@ public static class Utils
         NetworkServer.Spawn(go.gameObject);
 
         return go;
+    }
+
+    public static string[] EnumValues<TEnum>()
+    {
+        return System.Enum.GetValues(typeof(TEnum))
+            .OfType<TEnum>()
+            .Select( x => x.ToString()).ToArray();
     }
 
     public static bool DestroyServer(NetworkInstanceId netId)

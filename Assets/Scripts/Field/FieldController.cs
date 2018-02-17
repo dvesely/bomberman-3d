@@ -30,7 +30,7 @@ public class FieldController : MonoBehaviour
 
     public static bool setActiveAtPosition(Vector3 position, bool active)
     {
-        GameObject go = Utils.FindGameObjectWithTagInRadius(position, Tag.Ground, 0.0f);
+        GameObject go = Utils.FindGameObjectWithTagInRadius(position, TagEnum.Ground, 0.0f);
         if (go != null)
         {
             go.GetComponent<FieldController>().setActive(active);
@@ -47,7 +47,7 @@ public class FieldController : MonoBehaviour
 
     public bool IsFree()
     {
-        return Utils.FindGameObjectWithTagInRadius(transform.position, Tag.Bomb, 0.0f)
+        return Utils.FindGameObjectWithTagInRadius(transform.position, TagEnum.Bomb, 0.0f)
             == null;
     }
     
