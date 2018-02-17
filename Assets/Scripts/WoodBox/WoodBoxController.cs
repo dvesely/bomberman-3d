@@ -12,7 +12,7 @@ public class WoodBoxController : NetworkBehaviour {
 
         if (ability != null)
         {            
-            pickup = PickUpController.InstantiateAndSpawnServer(ability, transform.position);
+            pickup = PickUpController.InstantiateAndSpawnServer(ability, transform.position);             
         }
 
         Utils.DestroyServer(gameObject);

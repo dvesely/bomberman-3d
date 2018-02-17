@@ -53,7 +53,7 @@ public class ExplodeBoxController : NetworkBehaviour
         else if (Utils.CompareTag(other, TagEnum.WoodBox))
         {
             var woodBox = other.GetComponent<WoodBoxController>();
-
+            
             spawnedPickup = woodBox.SpawnPickUpAndDestroyServer();            
         }
         else if (Utils.CompareTag(other, TagEnum.PickUp) && other.GetComponent<PickUpController>() != spawnedPickup)

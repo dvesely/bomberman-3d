@@ -10,6 +10,7 @@ using System;
  */
 //public enum BombEnum { Default, Trigger }
 
+[RequireComponent(typeof(AudioLooper))]
 public class BombController : NetworkBehaviour
 {
     enum BombRotationEnum { Identity, PlayerRotation }
@@ -89,17 +90,29 @@ public class BombController : NetworkBehaviour
     public float Cooldown { get { return bomb.cooldown; } }
     public uint Range { get { return bomb.range; } }
     public float DurationExplosion { get { return bomb.durationExplosion; } }
+    public float DelayExplosion { get { return bomb.delayExplosion; } }
     public BoxCollider BoxxCollider { get { return GetComponentInChildren<BoxCollider>(); } }
 
     //public Cooldown Cooldown { get; private set; }
     private AudioClip explosionClip;
     private ExplodeBoxController explodeBox;
+    private AudioLooper audioLooper;
 
     private float forwardDistance, backwardDistance, rightDistance, leftDistance;//pocet boxu v urcitem smeru
 
     private float currentBlowUpTime = 0;
     private bool isBlowUp = false;
-    
+
+    private void Awake()
+    {
+        audioLooper = GetComponent<AudioLooper>();
+    }
+
+    private void Start()
+    {
+        audioLooper.Play(DelayExplosion);
+    }
+
     public override void OnStartServer()
     {
         base.OnStartServer();
@@ -107,7 +120,7 @@ public class BombController : NetworkBehaviour
         explodeBox = Prefab.Load<ExplodeBoxController>("Bomb/ExplodeBox");
         explosionClip = Resources.Load<AudioClip>("Sounds/Bomb_Explosion2");       
 
-        currentBlowUpTime = bomb.delayExplosion;
+        currentBlowUpTime = DelayExplosion;
 
         StartCoroutine(BlowUpCoroutine());
         //Cooldown = new Cooldown();
@@ -219,7 +232,7 @@ public class BombController : NetworkBehaviour
 
     private IEnumerator BlowUpCoroutine()
     {
-        yield return new WaitForSeconds(bomb.delayExplosion);
+        yield return new WaitForSeconds(DelayExplosion);
 
         BlowUpServer();
     }

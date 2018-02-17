@@ -14,6 +14,7 @@ public class Message
         Test,
         Alert,
         CloseAlert,
+        PlayClip,
     }
 
     public static short SetParent = (int)Type.SetParent;
@@ -22,6 +23,7 @@ public class Message
     public static short Test = (int)Type.Test;
     public static short Alert = (int)Type.Alert;
     public static short CloseAlert = (int)Type.CloseAlert;
+    public static short PlayClip = (int)Type.PlayClip;
 
     public static void RegisterClientHandlers(NetworkClient client)
     {
@@ -29,6 +31,7 @@ public class Message
         client.RegisterHandler(SetParent, OnSetParent);
         client.RegisterHandler(Alert, OnAlert);
         client.RegisterHandler(CloseAlert, OnCloseAlert);
+        client.RegisterHandler(PlayClip, PlayClipMessage.Handler);
     }
 
     private static void OnStartGame(NetworkMessage netMsg)

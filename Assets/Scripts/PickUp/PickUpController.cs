@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Linq;
+using UnityEngine;
 using UnityEngine.Networking;
 
 public enum PickUpEnum { Trigger, Speed, Heal, Range, Freeze }
@@ -10,6 +11,8 @@ abstract public class PickUpController : NetworkBehaviour
     public const float SPAWN_Y = .5f;
     public const float SPAWN_CHANCE = 0.7f;
     public const float SPAWN_DURATION = 10f;//seconds    
+
+    const string PICKUP_SOUND = "pickup";
 
     private static PickUpController[] container;//container of pickups
     private static Random random;
@@ -44,10 +47,16 @@ abstract public class PickUpController : NetworkBehaviour
     {
         var result = Prefab.Instantiate<PickUpController>("PickUp/" + name);
         result.transform.position = new Vector3(position.x, SPAWN_Y, position.z);
-
+        
         NetworkServer.Spawn(result.gameObject);
 
         return result;
+    }
+
+    public override void OnStartClient()
+    {
+        var effect = PickUpBornEffect.Instantiate(transform.position, transform.rotation);
+        Utils.SetParent(effect.transform, transform);
     }
 
     //public float spawnDuration = SPAWN_DURATION;
@@ -64,9 +73,11 @@ abstract public class PickUpController : NetworkBehaviour
             
             if (player != null && !player.IsDead)
             {
-                Give(col.GetComponent<GamePlayer>());
+                Give(col.GetComponent<GamePlayer>());                
                 Utils.DestroyServer(gameObject);
+
+                PlayClipMessage.SendToAll(PICKUP_SOUND, transform.position);
             }
         }
-    }    
+    }
 }

@@ -27,13 +27,13 @@ GameObject:
   - component: {fileID: 475932}
   - component: {fileID: 19837990}
   - component: {fileID: 19981984}
-  - component: {fileID: 11458010}
   - component: {fileID: 8226654}
   - component: {fileID: 8288072}
   - component: {fileID: 6592636}
   - component: {fileID: 5486692}
+  - component: {fileID: 114636824268075742}
   m_Layer: 0
-  m_Name: Vybuch
+  m_Name: PickUpBorn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -59,7 +59,7 @@ Transform:
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 131368}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -3, y: 0.5, z: 5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 437696}
@@ -259,25 +259,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 0
---- !u!114 &11458010
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_PrefabParentObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 131368}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 70cd1630f3db9ac44b6a92c6e5b1f2b3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Predmety:
-  - {fileID: 121354, guid: a484b4d397fc7ca46976e7439948bb0f, type: 2}
-  - {fileID: 156404, guid: 587abbb1e018fc24e88d939d5a162fa3, type: 2}
-  - {fileID: 154188, guid: df0c2d8e2db300e4d923a0278a8c9621, type: 2}
-  - {fileID: 164652, guid: 38945af8525067848acfbee23c52bd24, type: 2}
-  - {fileID: 133116, guid: 830d81e7092546742afcf0aeb8a03569, type: 2}
-  - {fileID: 167888, guid: a29c074bb2c00584081cba23d7ce1568, type: 2}
-  PocetVterin: 5
 --- !u!198 &19806224
 ParticleSystem:
   m_ObjectHideFlags: 1
@@ -5701,3 +5682,14 @@ Prefab:
   m_ParentPrefab: {fileID: 0}
   m_RootGameObject: {fileID: 131368}
   m_IsPrefabParent: 1
+--- !u!114 &114636824268075742
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 131368}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9fb4c99e33b921a41961d47d2987bb60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

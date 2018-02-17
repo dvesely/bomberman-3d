@@ -10,7 +10,7 @@ public class TriggerBombController : BombController
 
     private void Update()
     {
-        if (!triggered && Input.GetButton(Keymap.TriggerBomb))
+        if (!triggered && hasAuthority && Input.GetButton(Keymap.TriggerBomb))
         {
             CmdBlowUp();
             triggered = true;            

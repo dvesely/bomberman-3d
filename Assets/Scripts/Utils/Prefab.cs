@@ -21,7 +21,14 @@ public static class Prefab
 
         return Instantiate<BombController>("bomb/" + bombName, position, rotation);
     }
-
+    public static GameObject Instantiate(string path, Vector3 position, Quaternion rotation)
+    {
+        var go = Load(path);        
+        go.transform.position = position;
+        go.transform.rotation = rotation;
+        
+        return Object.Instantiate(go);
+    }
     public static T Instantiate<T>(string path, Vector3 position, Quaternion rotation) where T : Behaviour
     {
         var go = Load<T>(path);

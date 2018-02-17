@@ -13,8 +13,10 @@ public class Exploze_bomby : MonoBehaviour
     // Use this for initialization
     void Start()
     {
-        ZdrojZvuku.clip = Zvukodpocitavani;
-        ZdrojZvuku.Play();
+        ZdrojZvuku.clip = Zvukodpocitavani;        
+        //ZdrojZvuku.Play();
+
+        ZdrojZvuku.loop = true;
         this.Invoke("Vybuch", Zvukodpocitavani.length);
     }
 

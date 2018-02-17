@@ -1003,7 +1003,11 @@ void Update () {
             GiveKillByBombServer(Utils.FindComponentOnServerByNetId<BombController>(bombNetId));
         }
         else
-            _healthServer -= (int)amount;
+        {
+            _healthServer -= amount;
+            PlayClipMessage.SendToAll("hurt", transform.position);
+        }
+            
     }
 
     public bool GetHitByBombServer(NetworkInstanceId bombNetId)
@@ -1055,16 +1059,15 @@ void Update () {
     {
         IsDeadServer = true;
         SetAnimationServerToAllClients(AnimationEnum.Smrt);
-
+        
         if (connectionToClient != null)
         {
-            TargetDie(connectionToClient);
-            //nastavi pozici smrti na vsech pripojenych klientech
-            //(na lokalu se totiz muze hrac posunout behem smrti
-            RpcSetPosition(transform.position, transform.rotation);
+            TargetDie(connectionToClient);            
         }
             
         RemoveAllBuffsServer();
+        PlayClipMessage.SendToAll("Die", transform.position);
+
         TryRespawnFor(RESPAWN_AFTER_DEATH);
     }
 
@@ -1362,7 +1365,6 @@ void Update () {
 
     private void OnChangeFreezeHook(bool value)
     {
-        print("FREEZE HOOK");
         if (value)
             OnFreeze();
         else
