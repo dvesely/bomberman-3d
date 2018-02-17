@@ -81,10 +81,9 @@ public class CameraController : MonoBehaviour {
 
     private void InitLocal()
     {
-        transform.localPosition = FIRST_PERSON_POSITION;        
-
-        playerBody = gamePlayer.GetComponentInChildren<SkinnedMeshRenderer>();
-        playerBody.gameObject.layer = Layer.GetLayer(LayerEnum.LocalPlayer);        
+        transform.localPosition = FIRST_PERSON_POSITION;
+        
+        Layer.SetLayerRecursively(gamePlayer.gameObject, LayerEnum.LocalPlayer);
         RenderPlayerBody(false);
 
         canRotate = true;

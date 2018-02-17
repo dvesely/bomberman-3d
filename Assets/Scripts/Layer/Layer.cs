@@ -27,4 +27,16 @@ public class Layer
     {
         return LayerMask.GetMask(layers.Select( x => x.ToString()).ToArray());
     }
+
+    public static void SetLayerRecursively(GameObject go, LayerEnum layer)
+    {
+        if (go == null) return;
+        Debug.Log(go.layer);
+        go.layer = GetLayer(layer);
+        Debug.Log(go.layer);
+        foreach (Transform child in go.transform)
+        {
+            SetLayerRecursively(child.gameObject, layer);
+        }
+    }
 }
