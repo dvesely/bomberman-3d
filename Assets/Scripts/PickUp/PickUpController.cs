@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.Networking;
 
-public enum PickUpEnum { Trigger, Speed, Heal, Range, Freeze }
+public enum PickUpEnum { Trigger, Speed, Heal, Range, Freeze, Immortal }
 
 //[RequireComponent(typeof(NetworkTransform))]
 abstract public class PickUpController : NetworkBehaviour
@@ -74,7 +74,7 @@ abstract public class PickUpController : NetworkBehaviour
                 Give(col.GetComponent<GamePlayer>());                
                 Utils.DestroyServer(gameObject);
 
-                PlayClipMessage.SendToAll(SoundEnum.PickUp, transform.position);
+                PlayClipMessage.SendToPlayer(player, SoundEnum.PickUp, transform.position);
             }
         }
     }

@@ -73,11 +73,28 @@ public class Player : NetworkBehaviour
         }
     }
 
+    public bool MuteSoundLocal
+    {
+        get { return _muteSoundLocal; }
+        private set
+        {
+            if (_muteSoundLocal == value) return;
+
+            _muteSoundLocal = value;
+
+            OnChangeMute(value);            
+        }
+    }
+
+    public event Action<bool> OnChangeMute = delegate { };
+    //public event Action OnUnMute;
+
     [SyncVar(hook = "OnChangeNicknameHook")]
     private string _nicknameServer;
 
     private LobbyPlayer _lobbyPlayer;
     private GamePlayer _gamePlayer;
+    private bool _muteSoundLocal;
 
     private event Action<string> ChangeNicknameEvent = delegate { };
 
@@ -96,12 +113,31 @@ public class Player : NetworkBehaviour
     {
         AddOnChangeNicknameEvent(GameMenu.SetNicknameTextField);
         SetLocalPlayer();
+
+        OnChangeMute += (value) =>
+        {
+            print("OK");
+            AudioListener.pause = value;
+            CanvasController.ShowMuteIcon(value);
+        };
+
+        MuteSoundLocal = false;        
+        OnChangeMute(MuteSoundLocal);
     }
 
     private void Start()
     {        
         InitEvents();
         InitNickname();
+    }
+
+    private void Update()
+    {
+        if (!isLocalPlayer) return;
+        if (Input.GetKeyDown(Keymap.Mute))
+        {
+            MuteSoundLocal = !MuteSoundLocal;
+        }
     }
 
     private void InitEvents()

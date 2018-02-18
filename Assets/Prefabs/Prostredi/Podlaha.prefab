@@ -10,7 +10,7 @@ GameObject:
   - component: {fileID: 454408}
   - component: {fileID: 3368924}
   - component: {fileID: 2300734}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Podlaha
   m_TagString: Ground
   m_Icon: {fileID: 0}

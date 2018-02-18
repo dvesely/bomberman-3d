@@ -17,8 +17,16 @@ public class AudioLooper : MonoBehaviour
     private float current = 0;
     private void Awake()
     {
-        var audios = GetComponents<AudioSource>();
+        if (audio1 == null || audio2 == null)
+            throw new ArgumentException("Nebyla zavoalana metoda Init()");
+    }
+
+    public void Init(float maxDistance)
+    {
+        var audios = GetComponents<AudioSource>();        
+
         if (audios.Length < 2) throw new ArgumentException(GetType() + " vyzaduje 2 audio source pro sparvny chod.");
+
 
         audio1 = audios[0];
         audio2 = audios[1];
@@ -31,6 +39,17 @@ public class AudioLooper : MonoBehaviour
 
         audio1.playOnAwake = false;
         audio2.playOnAwake = false;
+
+        InitAudio(audio1, maxDistance);
+        InitAudio(audio2, maxDistance);
+    }
+
+    private void InitAudio(AudioSource audio, float maxDistance)
+    {
+        audio.rolloffMode = AudioRolloffMode.Custom;
+        audio.spatialBlend = 1;//3d - dynamicke snizovani volume pri vzdalovani se
+        audio.maxDistance = maxDistance;
+        //audio.ignoreListenerVolume = true;        
     }
 
     public void Play(float length)

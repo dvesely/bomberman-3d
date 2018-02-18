@@ -5,12 +5,12 @@ public class Range : DurationAbility
 {
     public uint range;
 
-    protected override void OnApply()
+    protected override void OnApplyServer()
     {
         player.GiveRangeServer(range);
     }
 
-    protected override void OnExpired()
+    protected override void OnExpiredServer()
     {
         player.ResetRangeServer();
     }

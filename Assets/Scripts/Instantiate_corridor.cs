@@ -26,6 +26,7 @@ public class Instantiate_corridor : MonoBehaviour
         //GameObject.FindGameObjectsWithTag(Tag.Wall.ToString()).ToList().ForEach(x => print(x.name));
 
         GameObject chodba = Instantiate(TypChodbyZdi, this.transform.position, this.transform.rotation) as GameObject;
+        chodba.transform.parent = transform.parent;
 
         if (Utils.CompareTag(chodba, TagEnum.Wall))
         {

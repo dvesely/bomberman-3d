@@ -17,7 +17,7 @@ public class WoodBoxController : NetworkBehaviour {
 
         Utils.DestroyServer(gameObject);
 
-        PlayClipMessage.SendToAll(SoundEnum.WoodBoxCrack, transform.position, 100);
+        PlayClipMessage.SendToAll(SoundEnum.WoodBoxCrack, transform.position, 5);
 
         return pickup;
     }

@@ -5,7 +5,7 @@ public class Heal : Ability
 {
     public int health;
 
-    public override void Apply(GamePlayer player)
+    public override void ApplyServer(GamePlayer player)
     {
         player.GiveHealthServer(health);
     }

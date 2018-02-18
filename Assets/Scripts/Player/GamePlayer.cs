@@ -24,6 +24,7 @@ public class GamePlayer : NetworkBehaviour
 
     private static readonly Color FREEZE_BODY_COLOR = Color.blue;
     private static readonly Color NORMAL_BODY_COLOR = Color.white;
+    private static readonly Color UNDAMAGEABLE_BODY_COLOR = Color.red;
 
     private enum AnimationEnum
     {
@@ -83,9 +84,9 @@ public class GamePlayer : NetworkBehaviour
 
     #region Server Variables
     [SyncVar(hook = "OnChangeSpeedHook")]
-    public float speedServer;
+    public float _speedServer;
         
-    [SyncVar]
+    //[SyncVar]
     private uint _minRangeServer;
 
     [SyncVar(hook="OnChangeHealthHook")]
@@ -101,6 +102,8 @@ public class GamePlayer : NetworkBehaviour
     [SyncVar(hook = "OnChangeFreezeHook")]
     private bool _isFreezeServer;
     //private int cooldownValue;
+    [SyncVar(hook = "OnChangeIsDamageableHook")]
+    private bool _isDamageableServer;
 
     private Dictionary<NetworkInstanceId, uint> playerKills;
 
@@ -123,7 +126,15 @@ public class GamePlayer : NetworkBehaviour
         }
     }
 
-    public bool IsDamageable { get { return !immortal; } }
+    public bool IsDamageable
+    {
+        get { return _isDamageableServer; }
+        private set
+        {
+            _isDamageableServer = value;
+        }
+    }
+
     //public PlayerGUI gui { get; private set; }
     public InventoryItem InventoryItem
     {
@@ -170,6 +181,7 @@ public class GamePlayer : NetworkBehaviour
     public event Action<float> OnChangeCooldown = delegate { };
     public event Action<bool> OnChangeIsDead = delegate { };
     public event Action<bool> OnChangeCanPlantBomb = delegate { };
+    public event Action<bool> OnChangeIsDamageable = delegate { };
 
     public event Action OnFreeze = delegate { };
     public event Action OnUnFreeze = delegate { };
@@ -218,8 +230,7 @@ public class GamePlayer : NetworkBehaviour
 
     private List<NetworkInstanceId> hitByBombs;
     private Dictionary<DurationAbility, DurationAbilityController> buffsServer;
-
-    private bool immortal;
+    
     private bool _canPlantBomb;
     private bool _waitForAnswerByServer;
 
@@ -247,7 +258,7 @@ public class GamePlayer : NetworkBehaviour
     {
         if (Camera.main != null)
             Utils.SetActive(Camera.main, false);
-
+        
         cameraController.enabled = true;       
         SetActiveCamera(true);
         activeCamera = playerCamera;
@@ -272,7 +283,7 @@ public class GamePlayer : NetworkBehaviour
     {
         Game.ShowGameGUI();
         InitCameras();
-        SetFreezeAndUnFreezeEvents();
+        SetEventsForAllPlayers();
 
         if (isLocalPlayer)
         {
@@ -301,6 +312,22 @@ public class GamePlayer : NetworkBehaviour
         Game.ShowGameGUI();
     }
 
+
+    private void ChangeBodyToFreezeColor()
+    {
+        ChangeBodyColor(FREEZE_BODY_COLOR);
+    }
+
+    private void ChangeBodyToUndamageableColor()
+    {
+        ChangeBodyColor(UNDAMAGEABLE_BODY_COLOR);
+    }
+
+    private void ChangeBodyToNormalColor()
+    {
+        ChangeBodyColor(NORMAL_BODY_COLOR);
+    }
+
     private void ChangeBodyColor(Color color)
     {
         playerBodyMesh.GetComponent<Renderer>().material.color = color;
@@ -311,8 +338,9 @@ public class GamePlayer : NetworkBehaviour
         _healthServer = START_HEALTH;
         _scoreServer = 0;
         _killsServer = 0;
-        _deathsServer = 0;        
-        speedServer = BASE_SPEED;
+        _deathsServer = 0;
+        _isDamageableServer = true;
+        _speedServer = BASE_SPEED;
         MinRangeServer = RANGE_INIT_VALUE;
         hitByBombs = new List<NetworkInstanceId>();
         playerKills = new Dictionary<NetworkInstanceId, uint>();
@@ -485,7 +513,7 @@ public class GamePlayer : NetworkBehaviour
     {
         if (!isServer) return;
 
-        speedServer += amount;
+        _speedServer += amount;
     }
     
     public void FreezeServer()
@@ -499,38 +527,24 @@ public class GamePlayer : NetworkBehaviour
         if (!isServer) return;
         _isFreezeServer = false;
     }
-    
-    private void SetFreezeAndUnFreezeEvents()
+
+    public void SetDamageableServer(bool value)
     {
-        OnFreeze += () =>
+        IsDamageable = value;
+    }
+
+    private void SetEventsForAllPlayers()
+    {
+        OnFreeze += ChangeBodyToFreezeColor;
+        OnUnFreeze += ChangeBodyToNormalColor;
+
+        OnChangeIsDamageable += (value) =>
         {
-            ChangeBodyColor(FREEZE_BODY_COLOR);
+            if (value)
+                ChangeBodyToNormalColor();
+            else
+                ChangeBodyToUndamageableColor();
         };
-
-        OnUnFreeze += () =>
-        {
-            ChangeBodyColor(NORMAL_BODY_COLOR);
-        };
-    }
-    
-    private void OnFreezeRemote()
-    {
-        ChangeBodyColor(FREEZE_BODY_COLOR);
-    }
-
-    private void OnUnFreezeRemote()
-    {
-        ChangeBodyColor(NORMAL_BODY_COLOR);
-    }
-
-    private void OnFreezeAll()
-    {
-        ChangeBodyColor(FREEZE_BODY_COLOR);
-    }
-
-    private void OnUnFreezeAll()
-    {
-        ChangeBodyColor(NORMAL_BODY_COLOR);
     }
 
     private void InitInventoryServer()
@@ -603,7 +617,7 @@ public class GamePlayer : NetworkBehaviour
             return;
         }
 
-        if (Input.GetKeyDown("1"))
+        if (Input.GetKeyDown(Keymap.SwitchCamera))
         {
             SwitchCamera();
         }
@@ -823,7 +837,7 @@ void Update () {
 
         float vertical = forward == backward ? 0 : forward ? 1 : -1;
         float horizontal = left == right ? 0 : right ? 1 : -1;
-        float movement = speedServer * Time.deltaTime;
+        float movement = _speedServer * Time.deltaTime;
         Vector3 position = transform.forward * vertical * movement;
 
         position += transform.right * horizontal * movement;
@@ -857,7 +871,7 @@ void Update () {
         float horizontal = Input.GetAxis("Horizontal");
         float vertical = Input.GetAxis("Vertical");
 
-        var animationSpeed = vertical * speedServer;
+        var animationSpeed = vertical * _speedServer;
 
         if (animationSpeed == 0)
         {
@@ -1005,7 +1019,7 @@ void Update () {
         else
         {
             _healthServer -= amount;
-            PlayClipMessage.SendToAll(SoundEnum.Hurt, transform.position);
+            PlayClipMessage.SendToAll(SoundEnum.Hurt, transform.position, 5);
         }
             
     }
@@ -1151,11 +1165,6 @@ void Update () {
     {
         MinRangeServer = RANGE_INIT_VALUE;
     }
-
-    public void Immortal(bool active)
-    {
-        immortal = active;
-    }    
 
     /// <summary>
     /// Polozi bombu pokud na pozici miste neni zadny object, jinak se nic nestane
@@ -1353,7 +1362,7 @@ void Update () {
     {
         if (isServer) return;
 
-        speedServer = speed;
+        _speedServer = speed;
     }
 
     private void OnChangeIsDeadHook(bool value)
@@ -1372,6 +1381,13 @@ void Update () {
 
         if (!isServer)
             _isFreezeServer = value;
+    }
+
+    private void OnChangeIsDamageableHook(bool value)
+    {
+        OnChangeIsDamageable(value);
+        if (!isServer)
+            IsDamageable = value;
     }
 
     private void OnDestroy()

@@ -4,6 +4,6 @@
  
     public override void Give(GamePlayer player)
     {    
-        ability.Apply(player);
+        ability.ApplyServer(player);
     }
 }

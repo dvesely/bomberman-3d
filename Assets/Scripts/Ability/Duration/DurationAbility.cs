@@ -33,8 +33,8 @@ abstract public class DurationAbility : Ability
     private bool isApplied;
     private bool isExpired;    
 
-    abstract protected void OnApply();
-    abstract protected void OnExpired();
+    abstract protected void OnApplyServer();
+    abstract protected void OnExpiredServer();
 
     public void Init(GamePlayer player)
     {
@@ -42,27 +42,27 @@ abstract public class DurationAbility : Ability
         isApplied = isExpired = false;
     }
     
-    public override void Apply(GamePlayer p)
+    public override void ApplyServer(GamePlayer p)
     {
         AddOrExtendBuffForPlayerServer(p);
     }
 
-    public bool Apply()
+    public bool ApplyServer()
     {
         if (isApplied) return false;
 
         isApplied = true;
-        OnApply();
+        OnApplyServer();
 
         return true;
     }
 
-    public bool Expire()
+    public bool ExpireServer()
     {
         if (isExpired) return false;
 
         isExpired = true;
-        OnExpired();     
+        OnExpiredServer();     
         
         return true;
     }

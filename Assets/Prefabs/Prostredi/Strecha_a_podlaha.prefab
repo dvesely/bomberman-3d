@@ -10,7 +10,7 @@ GameObject:
   - component: {fileID: 477844}
   - component: {fileID: 3328468}
   - component: {fileID: 2352924}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: StrechaPodlaha_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26,7 +26,7 @@ GameObject:
   m_Component:
   - component: {fileID: 401794}
   - component: {fileID: 20566800}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Strecha_a_podlaha
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -43,7 +43,7 @@ GameObject:
   - component: {fileID: 469036}
   - component: {fileID: 3334344}
   - component: {fileID: 2398824}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: StrechaPodlaha_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -60,7 +60,7 @@ GameObject:
   - component: {fileID: 476582}
   - component: {fileID: 3358464}
   - component: {fileID: 2353724}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: StrechaPodlaha_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}

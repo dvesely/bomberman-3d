@@ -34,7 +34,8 @@ public class FloorController : MonoBehaviour
         var colls = Physics.OverlapBox(pos, size / 2, transform.rotation, Layer.GetMaskExclude(LayerEnum.Wall, LayerEnum.Ground));
 
 #if DEBUG
-        //print("FloorController Colliders: " + Tag.GetTags(colls));
+        // print("FloorController Colliders: " + Tag.GetTags(colls));
+        //Utils.DebugPrintValues(colls, x => Layer.GetLayerName(x.gameObject));
 #endif
 
         return colls.Count() == 0;

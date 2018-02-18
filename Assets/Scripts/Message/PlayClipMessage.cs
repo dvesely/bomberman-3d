@@ -8,25 +8,30 @@ using UnityEngine.Networking;
 public class PlayClipMessage : MessageBase
 {
     
+    public static void SendToPlayer(GamePlayer player, SoundEnum sound, Vector3 position)
+    {
+        NetworkServer.SendToClientOfPlayer(player.gameObject, Message.PlayClip, new PlayClipMessage(sound, position, 0));
+    }
+
     public static void SendToAll(SoundEnum sound, Vector3 position)
     {
-        SendToAll(sound.ToString(), position);
+        SendToAll(sound, position, 0);
     }
 
     public static void SendToAll(SoundEnum sound, Vector3 position, float maxDistance)
     {
-        SendToAll(sound.ToString(), position, maxDistance);
+        NetworkServer.SendToAll(Message.PlayClip, new PlayClipMessage(sound, position, maxDistance));
     }
 
-    private static void SendToAll(string soundPath, Vector3 position)
-    {
-        NetworkServer.SendToAll(Message.PlayClip, new PlayClipMessage(soundPath, position, 0));
-    }
+    //private static void SendToAll(string soundPath, Vector3 position)
+    //{
+    //    NetworkServer.SendToAll(Message.PlayClip, new PlayClipMessage(soundPath, position, 0));
+    //}
 
-    private static void SendToAll(string soundPath, Vector3 position, float maxDistance)
-    {
-        NetworkServer.SendToAll(Message.PlayClip, new PlayClipMessage(soundPath, position, maxDistance));
-    }
+    //private static void SendToAll(string soundPath, Vector3 position, float maxDistance)
+    //{
+    //    NetworkServer.SendToAll(Message.PlayClip, new PlayClipMessage(soundPath, position, maxDistance));
+    //}
 
     public static void Handler(NetworkMessage netMsg)
     {
@@ -41,10 +46,10 @@ public class PlayClipMessage : MessageBase
 
     public PlayClipMessage() { }
 
-    public PlayClipMessage(string path, Vector3 position, float maxDistance)
+    public PlayClipMessage(SoundEnum sound, Vector3 position, float maxDistance)
     {
         this.position = position;
-        this.path = path;
+        this.path = sound.ToString();
         this.maxDistance = maxDistance;
     }
 }

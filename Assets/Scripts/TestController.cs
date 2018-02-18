@@ -18,6 +18,6 @@ public class TestController : MonoBehaviour {
         var p = GamePlayer.Local;
 
         if (p == null) return;
-        GUI.Label(new Rect(20, 250, 100, 20), p.speedServer.ToString());
+        GUI.Label(new Rect(20, 250, 100, 20), p._speedServer.ToString());
     }
 }

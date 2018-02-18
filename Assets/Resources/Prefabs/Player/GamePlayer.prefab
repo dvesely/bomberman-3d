@@ -1397,7 +1397,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b8c6f4410361764d83e11288910f0e8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedServer: 5
+  _speedServer: 0
   plantDistance: 2
 --- !u!114 &114000012044247662
 MonoBehaviour:
@@ -1655,7 +1655,7 @@ CharacterController:
   m_Enabled: 1
   serializedVersion: 2
   m_Height: 0.85
-  m_Radius: 0.2
+  m_Radius: 0.25
   m_SlopeLimit: 0
   m_StepOffset: 0.1
   m_SkinWidth: 0.0001

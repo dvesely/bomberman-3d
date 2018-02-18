@@ -8,6 +8,11 @@ public enum LayerEnum { LocalPlayer, RemotePlayer, Default, Wall, Ground }
 
 public class Layer
 {
+    public static string GetLayerName(GameObject go)
+    {
+        return LayerMask.LayerToName(go.layer);
+    }
+
     public static int GetLayer(LayerEnum layer)
     {        
         return LayerMask.NameToLayer(layer.ToString());

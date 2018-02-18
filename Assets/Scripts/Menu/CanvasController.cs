@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class CanvasController : MonoBehaviour
 {
@@ -24,11 +25,16 @@ public class CanvasController : MonoBehaviour
         go.transform.SetParent(_singleton.transform, false);
     }
 
+    public static void ShowMuteIcon(bool value)
+    {
+        Singleton.ShowMute(value);
+    }
 
     public MainMenu MainMenu;
     public GameMenu GameMenu;
     public LobbyController Lobby;
     public AlertWindow AlertBottom;
+    public Image MuteIcon;
     
     private void Awake()
     {
@@ -77,6 +83,11 @@ public class CanvasController : MonoBehaviour
     {
         Utils.SetActive(Lobby, false);
         
+    }
+
+    private void ShowMute(bool value)
+    {
+        Utils.SetActive(MuteIcon, value);
     }
 
     private bool isActive(MonoBehaviour mb)

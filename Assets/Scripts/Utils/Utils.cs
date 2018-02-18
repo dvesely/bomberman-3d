@@ -97,7 +97,7 @@ public static class Utils
     public static T Load<T>(string path, bool exceptionIfNotFound) where T : Object
     {
         var load = Resources.Load<T>(path);
-        if (load == null)
+        if (exceptionIfNotFound && load == null)
             throw new System.ArgumentException("Asset '"+path+"' nebyl nalezen.");
 
         return load;
@@ -105,7 +105,7 @@ public static class Utils
 
     public static Sprite LoadImage(string path)
     {
-        return Load<Sprite>("images/" + path);
+        return Load<Sprite>("images/" + path, false);
     }
 
     public static Sprite LoadBombIcon(string name)
@@ -345,6 +345,11 @@ public static class Utils
             .Select( x => x.ToString()).ToArray();
     }
 
+    public static void DebugPrintValues<T>(T[] array, System.Func<T, string> fnc)
+    {
+        Debug.Log(string.Join(", ", array.Select(fnc).ToArray()));
+    }
+
     public static bool DestroyServer(NetworkInstanceId netId)
     {
         var go = NetworkServer.FindLocalObject(netId);
@@ -393,5 +398,5 @@ public static class Utils
         yield return new WaitForSeconds(seconds);
 
         DestroyServer(go);
-    }
+    }    
 }

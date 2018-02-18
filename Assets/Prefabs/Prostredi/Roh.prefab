@@ -64,7 +64,7 @@ GameObject:
   - component: {fileID: 20555696}
   m_Layer: 8
   m_Name: Roh
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

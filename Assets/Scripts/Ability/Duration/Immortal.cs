@@ -1,14 +1,15 @@
-﻿using System;
+﻿using UnityEngine;
 
+[CreateAssetMenu(fileName = "New Immortal", menuName = "Abilities/Immortal")]
 public class Immortal : DurationAbility
 {
-    protected override void OnApply()
+    protected override void OnApplyServer()
     {
-        player.Immortal(true);
+        player.SetDamageableServer(false);
     }
 
-    protected override void OnExpired()
+    protected override void OnExpiredServer()
     {
-        player.Immortal(false);
+        player.SetDamageableServer(true);
     }
 }

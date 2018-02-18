@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 11499004}
   m_Layer: 0
   m_Name: Stena_jeden_roh_R_znacka
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

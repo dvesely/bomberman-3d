@@ -15,4 +15,8 @@ public static class Keymap
     public static string CameraDown = "down";
     public static string CameraLeft = "left";
     public static string CameraRight = "right";
+
+    public static string SwitchCamera = "1";
+
+    public static string Mute = "m";
 }

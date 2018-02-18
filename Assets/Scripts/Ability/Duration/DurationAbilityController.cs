@@ -129,7 +129,7 @@ public class DurationAbilityController : NetworkBehaviour
 
     private void SetIcon(string iconName)
     {
-        icon.sprite = Resources.Load<Sprite>("Images/BuffIcons/" + iconName);
+        icon.sprite = Utils.LoadImage("Buff/Icons/" + iconName);
     }
 
     private void StartDuration()
@@ -139,7 +139,7 @@ public class DurationAbilityController : NetworkBehaviour
 
     private bool ApplyServer()
     {
-        var r = ability.Apply();        
+        var r = ability.ApplyServer();        
 
         if (r)
         {
@@ -156,7 +156,7 @@ public class DurationAbilityController : NetworkBehaviour
 
     public bool ExpireServer()
     {
-        var r = ability.Expire();
+        var r = ability.ExpireServer();
 
         if (r)
         {

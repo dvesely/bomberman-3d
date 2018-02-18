@@ -7,9 +7,9 @@ public class Speed : DurationAbility
     private float flatSpeed;
 
 
-    protected override void OnApply()        
+    protected override void OnApplyServer()        
     {
-        var oldSpeed = player.speedServer;
+        var oldSpeed = player._speedServer;
         flatSpeed = Mathf.Round(Mathf.Abs(oldSpeed * speed) * 1000) / 1000;//rounded to 3 decimal places                
         flatSpeed -= oldSpeed;
 
@@ -19,7 +19,7 @@ public class Speed : DurationAbility
         //player.speed += flatSpeed;
     }
 
-    protected override void OnExpired()
+    protected override void OnExpiredServer()
     {
         if (player)
             player.GiveSpeedServer(-flatSpeed);

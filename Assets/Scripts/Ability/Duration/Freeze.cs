@@ -4,13 +4,8 @@ using UnityEngine;
 
 [CreateAssetMenu(fileName = "New Freeze", menuName = "Abilities/Freeze")]
 public class Freeze : DurationAbility
-{
-    public Freeze()
-    {
-        //Duration = 10;
-    }
-    //voalno na serveru
-    public override void Apply(GamePlayer p)
+{    
+    public override void ApplyServer(GamePlayer p)
     {//metoda vsem zivim hracum prida debuff pro zmrazeni
         
         GamePlayer.GetAlivePlayers()
@@ -18,14 +13,14 @@ public class Freeze : DurationAbility
             .ToList()
             .ForEach(AddOrExtendBuffForPlayerServer);//prida vsem playerum debuff
     }
-    //volano na klientovi
-    protected override void OnApply()
-    {//toto uz je volano na kazdem hraci zvlast
+    
+    protected override void OnApplyServer()
+    {
         player.FreezeServer();
     }
-    //volano na klientovi
-    protected override void OnExpired()
-    {//toto uz je volano na kazdem hraci zvlast
+    
+    protected override void OnExpiredServer()
+    {
         player.UnFreezeServer();
     }
 

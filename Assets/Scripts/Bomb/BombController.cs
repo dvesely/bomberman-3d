@@ -45,7 +45,6 @@ public class BombController : NetworkBehaviour
 
     public static bool IsPositionValidForBomb(Vector3 position, out FloorController closestGround)
     {
-        var tag = TagEnum.Ground;
         closestGround = null;
 
         Collider[] colls = Physics.OverlapSphere(position, .1f);
@@ -53,7 +52,7 @@ public class BombController : NetworkBehaviour
         var floors = colls.Select(x => x.GetComponent<FloorController>()).OfType<FloorController>();
         
         if (floors.Count() == 0) return false;
-
+        
         var minDistance = float.MaxValue;
         foreach (var col in floors)
         {
@@ -106,6 +105,7 @@ public class BombController : NetworkBehaviour
     private void Awake()
     {
         audioLooper = GetComponent<AudioLooper>();
+        audioLooper.Init(10);        
     }
 
     private void Start()
