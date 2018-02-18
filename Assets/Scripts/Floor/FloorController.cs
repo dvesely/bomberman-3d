@@ -6,6 +6,8 @@ using UnityEngine;
 
 public class FloorController : MonoBehaviour
 {
+    const float GROUND_COLLIDER_SIZE_Y = .5f;
+
     static readonly Color ACTIVE = Color.red;
     static readonly Color INACTIVE = Color.white;
 
@@ -13,7 +15,14 @@ public class FloorController : MonoBehaviour
 
     private void Awake()
     {
-        Layer.SetLayer(gameObject, LayerEnum.Ground);
+        //Layer.SetLayer(gameObject, LayerEnum.Ground);        
+        if (GetComponent<Collider>() != null)
+            throw new ArgumentException("FloorController nesmi obsahovat Collider.");
+
+        var collider = gameObject.AddComponent<BoxCollider>();
+
+        collider.center = new Vector3(.0f, -GROUND_COLLIDER_SIZE_Y / 2, .0f);
+        collider.size = new Vector3(transform.localScale.x, GROUND_COLLIDER_SIZE_Y, transform.localScale.z);
     }
 
     public void SetHighlight(bool active)

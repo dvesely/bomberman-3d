@@ -7,12 +7,12 @@ using System;
 using System.Collections;
 using System.Linq;
 
-//[RequireComponent(typeof(Player), typeof(CharacterController))]
+[RequireComponent(typeof(Player), typeof(CharacterController), typeof(AudioSource))]
 public class GamePlayer : NetworkBehaviour
 {
     public const float BASE_SPEED = 5f;    
     public const int MAX_HEALTH = 500;
-    public const int START_HEALTH = 400;
+    public const int START_HEALTH = 10;
     public const uint RANGE_INIT_VALUE = 0;
 
     public const float MAX_PLANT_DISTANCE = 4f;
@@ -1019,9 +1019,23 @@ void Update () {
         else
         {
             _healthServer -= amount;
-            PlayClipMessage.SendToAll(SoundEnum.Hurt, transform.position, 5);
+            //PlayClipMessage.SendToAll(SoundEnum.Hurt, transform.position, 5);
+            RpcPlaySound(SoundEnum.Hurt);
         }
             
+    }
+
+    public void PlaySoundStep()
+    {
+        RpcPlaySound(SoundEnum.FootStep);
+    }
+
+    [ClientRpc]
+    private void RpcPlaySound(SoundEnum sound)
+    {
+        var audio = GetComponent<AudioSource>();
+        audio.clip = Sound.Load(sound);
+        audio.Play();        
     }
 
     public bool GetHitByBombServer(NetworkInstanceId bombNetId)
@@ -1080,7 +1094,8 @@ void Update () {
         }
             
         RemoveAllBuffsServer();
-        PlayClipMessage.SendToAll(SoundEnum.Die, transform.position);
+        //PlayClipMessage.SendToAll(SoundEnum.Die, transform.position);
+        RpcPlaySound(SoundEnum.Die);
 
         TryRespawnFor(RESPAWN_AFTER_DEATH);
     }

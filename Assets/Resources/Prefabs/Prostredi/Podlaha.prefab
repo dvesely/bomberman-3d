@@ -10,6 +10,7 @@ GameObject:
   - component: {fileID: 454408}
   - component: {fileID: 3368924}
   - component: {fileID: 2300734}
+  - component: {fileID: 114074295724598796}
   m_Layer: 9
   m_Name: Podlaha
   m_TagString: Ground
@@ -87,3 +88,14 @@ Prefab:
   m_ParentPrefab: {fileID: 0}
   m_RootGameObject: {fileID: 135136}
   m_IsPrefabParent: 1
+--- !u!114 &114074295724598796
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 135136}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53b1c34806cbe8d4489592a9b1b79f2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
