@@ -82,6 +82,12 @@ public class GamePlayer : NetworkBehaviour
         }
     }
 
+    [Command]
+    public void CmdTakePickUp(PickUpEnum type)
+    {
+        PickUpController.GivePlayerServer(type, this);
+    }
+
     #region Server Variables
     [SyncVar(hook = "OnChangeSpeedHook")]
     public float _speedServer;
@@ -256,6 +262,12 @@ public class GamePlayer : NetworkBehaviour
 
     public override void OnStartLocalPlayer()
     {
+        base.OnStartLocalPlayer();
+        InitLocalplayer();
+    }
+
+    public void InitLocalplayer()
+    {
         if (Camera.main != null)
             Utils.SetActive(Camera.main, false);
         
@@ -266,8 +278,7 @@ public class GamePlayer : NetworkBehaviour
         //characterMovement = GetComponent<CharacterMovement>();
 
         OnChangeCanPlantBomb += GameGUI.SetCrosshairColor;
-        CanPlantBombLocal = false;
-
+        CanPlantBombLocal = false;        
         //InitGameGUI();
         InitInventoryLocal();        
         OnInitLocalPlayer();
@@ -275,19 +286,20 @@ public class GamePlayer : NetworkBehaviour
 
     public override void OnStartClient()
     {
-        InitAnimator();
-        ScoreTable.AddPlayer(this, _killsServer, _deathsServer, _scoreServer);
+        InitAnimator();        
     }
 
     private void Start()
     {
         Game.ShowGameGUI();
+        ScoreTable.AddPlayer(this, _killsServer, _deathsServer, _scoreServer);
+
         InitCameras();
         SetEventsForAllPlayers();
 
         if (isLocalPlayer)
         {
-            InitGameGUI();
+            InitGameGUI();            
         }
         else
         {
@@ -345,6 +357,7 @@ public class GamePlayer : NetworkBehaviour
         hitByBombs = new List<NetworkInstanceId>();
         playerKills = new Dictionary<NetworkInstanceId, uint>();
         buffsServer = new Dictionary<DurationAbility, DurationAbilityController>(new DurationAbilityComparer());
+
         inventory = new Inventory.Inventory();
 
         inventory.OnRemoveItem += (item) =>

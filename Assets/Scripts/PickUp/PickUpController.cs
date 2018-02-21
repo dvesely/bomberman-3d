@@ -31,24 +31,36 @@ abstract public class PickUpController : NetworkBehaviour
         return null;
     }
 
+    public static void GivePlayerServer(PickUpEnum type, GamePlayer player)
+    {
+        var pickup = Load(type);
+
+        pickup.Give(player);
+    }
+
     public static PickUpController SpawnServer(PickUpEnum type, Vector3 position)
     {
-        return SpawnPickUpServer(type.ToString(), position);
+        var result = Instantiate(Load(type));
+
+        result.transform.position = new Vector3(position.x, SPAWN_Y, position.z);
+
+        NetworkServer.Spawn(result.gameObject);
+
+        return result;
+
+        //return SpawnPickUpServer(type.ToString(), position);
     }
 
     public static PickUpController InstantiateAndSpawnServer(Ability ability, Vector3 position)
     {
-        return SpawnPickUpServer(ability.name, position);
+        var type = (PickUpEnum)System.Enum.Parse(typeof(PickUpEnum), ability.name, true);
+
+        return SpawnServer(type, position);
     }
 
-    private static PickUpController SpawnPickUpServer(string name, Vector3 position)
+    private static PickUpController Load(PickUpEnum type)
     {
-        var result = Prefab.Instantiate<PickUpController>("PickUp/" + name);
-        result.transform.position = new Vector3(position.x, SPAWN_Y, position.z);
-        
-        NetworkServer.Spawn(result.gameObject);
-
-        return result;
+        return Prefab.Load<PickUpController>("PickUp/" + type.ToString());
     }
 
     public override void OnStartClient()

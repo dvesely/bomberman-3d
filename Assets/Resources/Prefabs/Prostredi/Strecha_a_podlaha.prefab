@@ -10,7 +10,6 @@ GameObject:
   - component: {fileID: 477844}
   - component: {fileID: 3328468}
   - component: {fileID: 2352924}
-  - component: {fileID: 114387039743394902}
   m_Layer: 9
   m_Name: StrechaPodlaha_1
   m_TagString: Untagged
@@ -27,6 +26,7 @@ GameObject:
   m_Component:
   - component: {fileID: 401794}
   - component: {fileID: 20566800}
+  - component: {fileID: 114637645825412274}
   m_Layer: 9
   m_Name: Strecha_a_podlaha
   m_TagString: Ground
@@ -44,7 +44,6 @@ GameObject:
   - component: {fileID: 469036}
   - component: {fileID: 3334344}
   - component: {fileID: 2398824}
-  - component: {fileID: 114558062440107912}
   m_Layer: 9
   m_Name: StrechaPodlaha_2
   m_TagString: Untagged
@@ -62,7 +61,6 @@ GameObject:
   - component: {fileID: 476582}
   - component: {fileID: 3358464}
   - component: {fileID: 2353724}
-  - component: {fileID: 114672162567886558}
   m_Layer: 9
   m_Name: StrechaPodlaha_0
   m_TagString: Untagged
@@ -287,34 +285,12 @@ Prefab:
   m_ParentPrefab: {fileID: 0}
   m_RootGameObject: {fileID: 124432}
   m_IsPrefabParent: 1
---- !u!114 &114387039743394902
+--- !u!114 &114637645825412274
 MonoBehaviour:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 105388}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 53b1c34806cbe8d4489592a9b1b79f2a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &114558062440107912
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_PrefabParentObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 143796}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 53b1c34806cbe8d4489592a9b1b79f2a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &114672162567886558
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_PrefabParentObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 186246}
+  m_GameObject: {fileID: 124432}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 53b1c34806cbe8d4489592a9b1b79f2a, type: 3}

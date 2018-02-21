@@ -27,8 +27,8 @@ public static class Utils
 
     public static void ButtonText(Button btn, string text)
     {
-        btn.transform.FindChild("Text").GetComponent<Text>().text = text;        
-    }    
+        btn.transform.FindChild("Text").GetComponent<Text>().text = text;
+    }
 
     public static GameObject[] FindGameObjectsWithTag(TagEnum tag)
     {
@@ -52,7 +52,7 @@ public static class Utils
                 return col.gameObject;
         }
         return null;
-    }    
+    }
 
     public static void SetActive(GameObject go, bool active)
     {
@@ -63,7 +63,7 @@ public static class Utils
     {
         SetActive(mb.gameObject, active);
         //mb.gameObject.SetActive(active);
-    }    
+    }
 
     public static void SetParent(Transform child, Transform parent)
     {
@@ -83,7 +83,7 @@ public static class Utils
     public static void DestroyAllChildren(GameObject parent)
     {
         Transform tran = parent.transform;
-        for (int i = tran.childCount-1; i >= 0; i--)
+        for (int i = tran.childCount - 1; i >= 0; i--)
         {
             GameObject.Destroy(tran.GetChild(i).gameObject);
         }
@@ -98,7 +98,7 @@ public static class Utils
     {
         var load = Resources.Load<T>(path);
         if (exceptionIfNotFound && load == null)
-            throw new System.ArgumentException("Asset '"+path+"' nebyl nalezen.");
+            throw new System.ArgumentException("Asset '" + path + "' nebyl nalezen.");
 
         return load;
     }
@@ -175,7 +175,7 @@ public static class Utils
         {
             children.Remove(first);
         }
-                
+
         var sorted = children.OrderByDescending(keySelector);//sort
 
         if (sorted.SequenceEqual(children))
@@ -245,7 +245,7 @@ public static class Utils
                 closestToPosition = col;
         }
 
-        Debug.Log("Closest: "+closestToPosition+" ____ " + string.Join(", ", colls.Select(x => x.transform.position + " d=" + Vector3.Distance(position, x.transform.position)).ToArray()));
+        Debug.Log("Closest: " + closestToPosition + " ____ " + string.Join(", ", colls.Select(x => x.transform.position + " d=" + Vector3.Distance(position, x.transform.position)).ToArray()));
 
         return result;
 
@@ -306,12 +306,12 @@ public static class Utils
     public static T Spawn<T>(T go) where T : NetworkBehaviour
     {
         go = Object.Instantiate(go);
-        
+
         NetworkServer.Spawn(go.gameObject);
 
         return go;
-    }  
-    
+    }
+
     public static bool SpawnWithAuthority(GameObject go, NetworkConnection conn)
     {
         if (conn == null)
@@ -338,11 +338,15 @@ public static class Utils
         return go;
     }
 
-    public static string[] EnumValues<TEnum>()
+    public static TEnum[] EnumValues<TEnum>()
     {
         return System.Enum.GetValues(typeof(TEnum))
-            .OfType<TEnum>()
-            .Select( x => x.ToString()).ToArray();
+            .OfType<TEnum>().ToArray();
+    }
+
+    public static string[] EnumNames<TEnum>()
+    {
+        return System.Enum.GetNames(typeof(TEnum));
     }
 
     public static void DebugPrintValues<T>(T[] array, System.Func<T, string> fnc)

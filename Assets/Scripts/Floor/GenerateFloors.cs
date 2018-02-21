@@ -13,13 +13,14 @@ public class GenerateFloors : MonoBehaviour
     //public int Z = 10;
 
     private void Awake()
-    {
+    {        
         var collider = GetComponent<BoxCollider>();
         collider.enabled = false;
         var position = transform.position + Vector3.up * (transform.localScale.y/2);
 
         Generate(position, transform.rotation, transform.localScale.x, transform.localScale.z, transform);
-        
+
+        GetComponent<Renderer>().enabled = false;
     }
 
     private void Generate(Vector3 center, Quaternion rotation, float xSize, float zSize, Transform parent)

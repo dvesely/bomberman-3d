@@ -11,7 +11,7 @@ public class ScoreTable : MonoBehaviour
 
     public static void Init()
     {
-        Utils.DestroyAllChildren(singleton.PlayerListVBox.gameObject);
+        //Utils.DestroyAllChildren(singleton.PlayerListVBox.gameObject);
     }
 
     public static void Toggle(bool show)
@@ -69,7 +69,7 @@ public class ScoreTable : MonoBehaviour
     private Dictionary<GamePlayer, ScoreTableItem> players = new Dictionary<GamePlayer, ScoreTableItem>();
 
     private void Awake()
-    {
+    {        
         Utils.CreateSingleton(ref singleton, this);
     }
 
