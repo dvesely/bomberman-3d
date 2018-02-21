@@ -18,8 +18,8 @@ public class Player : NetworkBehaviour
     {
         playersServer = new List<Player>();
     }
-
     //public static void 
+
 
     private static Player _local;
     private static List<Player> playersServer;
@@ -82,11 +82,13 @@ public class Player : NetworkBehaviour
 
             _muteSoundLocal = value;
 
-            OnChangeMute(value);            
+            ChangeMuteEvent(value);            
         }
     }
 
-    public event Action<bool> OnChangeMute = delegate { };
+    public event Action<bool> ChangeMuteEvent = delegate { };
+    public event Action<string> ChangeNicknameEvent = delegate { };    
+    
     //public event Action OnUnMute;
 
     [SyncVar(hook = "OnChangeNicknameHook")]
@@ -96,12 +98,20 @@ public class Player : NetworkBehaviour
     private GamePlayer _gamePlayer;
     private bool _muteSoundLocal;
 
-    private event Action<string> ChangeNicknameEvent = delegate { };
-
     private void Awake()
     {
         _lobbyPlayer = GetComponent<LobbyPlayer>();
-        _gamePlayer = GetComponent<GamePlayer>();    
+        _gamePlayer = GetComponent<GamePlayer>();
+
+        ChangeNicknameEvent += (name) =>
+        {
+            gameObject.name = name;
+        };
+
+        if (LobbyPlayer)
+        {
+            ChangeNicknameEvent += LobbyPlayer.SetNickname;
+        }
     }
 
     public override void OnStartServer()
@@ -111,23 +121,14 @@ public class Player : NetworkBehaviour
 
     public override void OnStartLocalPlayer()
     {
-        AddOnChangeNicknameEvent(GameMenu.SetNicknameTextField);
+        ChangeNicknameEvent += GameMenu.SetNicknameTextField;
         SetLocalPlayer();
-
-        OnChangeMute += (value) =>
-        {
-            print("OK");
-            AudioListener.pause = value;
-            CanvasController.ShowMuteIcon(value);
-        };
-
         MuteSoundLocal = false;        
-        OnChangeMute(MuteSoundLocal);
+        ChangeMuteEvent(MuteSoundLocal);
     }
 
     private void Start()
-    {        
-        InitEvents();
+    {
         InitNickname();
     }
 
@@ -138,19 +139,6 @@ public class Player : NetworkBehaviour
         {
             MuteSoundLocal = !MuteSoundLocal;
         }
-    }
-
-    private void InitEvents()
-    {
-        AddOnChangeNicknameEvent((name) =>
-        {
-            gameObject.name = name;
-        });
-
-        if (LobbyPlayer)
-        {
-            AddOnChangeNicknameEvent(LobbyPlayer.SetNickname);            
-        }        
     }
 
     private void InitNickname()
@@ -174,11 +162,6 @@ public class Player : NetworkBehaviour
     public void SetNickname(string value)
     {
         CmdChangeNickname(value);
-    }
-
-    public void AddOnChangeNicknameEvent(Action<string> evt)
-    {
-        ChangeNicknameEvent += evt;
     }
     
     private Player SwitchLobbyPlayerAndGamePlayerServer(PlayerEnum playerType)

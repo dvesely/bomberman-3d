@@ -30,7 +30,6 @@ public class LobbyPlayer : NetworkBehaviour
     
     void Start()
     {
-        Game.ShowLobbyGUI();
         LobbyController.AddPlayer(this);        
         _player = GetComponent<Player>();
 

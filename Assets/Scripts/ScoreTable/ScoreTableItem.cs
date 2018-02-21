@@ -20,9 +20,9 @@ public class ScoreTableItem : MonoBehaviour
     {
         gamePlayer.OnInitLocalPlayer += InitLocalPlayer;
 
-        gamePlayer.GetComponent<Player>().AddOnChangeNicknameEvent((name) => {
+        gamePlayer.GetComponent<Player>().ChangeNicknameEvent += (name) => {
             ScoreTable.SetNickname(name, gamePlayer);
-        });
+        };
 
         //init table
         ScoreTable.SetKills(kills, gamePlayer);

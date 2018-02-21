@@ -37,13 +37,19 @@ public class NetworkManager : UnityEngine.Networking.NetworkManager
     {
         base.OnServerAddPlayer(conn, playerControllerId);
 
-        var player = conn.playerControllers[0].gameObject.GetComponent<GamePlayer>();
+        //conn.playerControllers[0].gameObject.GetComponent<Player>().OnAddPlayerServer();        
 
         //SpawnController.MovePlayerToHisSpawn(player);
 
         //conn.playerControllers[0].gameObject.transform.position += Vector3.up * .3f;
         //var player = Instantiate(playerPrefab, Vector3.zero, Quaternion.identity) as GameObject;        
         //NetworkServer.AddPlayerForConnection(conn, player, playerControllerId);
+    }
+
+    public override void OnServerSceneChanged(string sceneName)
+    {
+        base.OnServerSceneChanged(sceneName);
+        SceneManager.OnServerSceneChanged(sceneName);
     }
 
     public override void OnStartHost()
@@ -82,9 +88,7 @@ public class NetworkManager : UnityEngine.Networking.NetworkManager
 
     public override void OnStopClient()
     {
-        base.OnStopClient();
-
-        Game.ShowMainMenuGUI();      
+        base.OnStopClient();        
     }
 
     public override void OnClientDisconnect(NetworkConnection conn)
@@ -108,9 +112,7 @@ public class NetworkManager : UnityEngine.Networking.NetworkManager
 
     private void OnTimeout()
     {
-        Game.ShowMainMenuGUI();
-        AlertWindow.Show("Server nebyl nalezen.");
-
         AlertWindow.StaticHide();
+        AlertWindow.Show("Server nebyl nalezen.");        
     }
 }

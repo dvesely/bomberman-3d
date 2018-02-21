@@ -4,16 +4,21 @@ using UnityEngine.Networking.NetworkSystem;
 
 public class GameMenu : MonoBehaviour
 {
-    public static GameMenu Singleton { get { return singleton; } }
+    //public static GameMenu Singleton { get { return singleton; } }
     private static GameMenu singleton;
 
     public static void SetNicknameTextField(string value)
     {
         if (singleton == null) return;
-        var tf = Singleton.NicknameTextField;
+        var tf = singleton.NicknameTextField;
 
         if (tf != null && tf.text != value)        
             tf.text = value;        
+    }
+
+    public static void ToggleGameMenu()
+    {
+        Utils.ToggleActive(singleton.gameObject);
     }
 
     public Button Continue;
@@ -31,19 +36,21 @@ public class GameMenu : MonoBehaviour
 
     private void OnContinue()
     {
-        Game.HideGameMenu();
+        Show(false);
     }
 
     private void OnExit()
     {
-        if (Game.IsServer)
-            NetworkManager.Singleton.StopHost();
-        else
-            NetworkManager.Singleton.StopClient();
+        Game.Disconnect();
     }
 
     private void OnChangeNickname(string value)
     {
         Game.LocalPlayer.SetNickname(value);
+    }
+
+    private void Show(bool value)
+    {
+        Utils.SetActive(gameObject, value);
     }
 }

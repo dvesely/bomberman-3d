@@ -54,6 +54,11 @@ public static class Utils
         return null;
     }
 
+    public static void ToggleActive(GameObject go)
+    {
+        go.SetActive(go.activeSelf);
+    }
+
     public static void SetActive(GameObject go, bool active)
     {
         go.SetActive(active);
@@ -336,6 +341,11 @@ public static class Utils
         NetworkServer.Spawn(go.gameObject);
 
         return go;
+    }
+
+    public static TEnum EnumValue<TEnum>(string name)
+    {
+        return (TEnum)System.Enum.Parse(typeof(TEnum), name);
     }
 
     public static TEnum[] EnumValues<TEnum>()

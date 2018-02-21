@@ -5,11 +5,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22405410}
-  - 222: {fileID: 22205410}
-  - 114: {fileID: 11466670}
+  - component: {fileID: 22405410}
+  - component: {fileID: 22205410}
+  - component: {fileID: 11466670}
   m_Layer: 5
   m_Name: Checkmark
   m_TagString: Untagged
@@ -22,11 +22,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22453448}
-  - 222: {fileID: 22209156}
-  - 114: {fileID: 11486086}
+  - component: {fileID: 22453448}
+  - component: {fileID: 22209156}
+  - component: {fileID: 11486086}
   m_Layer: 5
   m_Name: GameOverGUI
   m_TagString: Untagged
@@ -39,11 +39,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22459222}
-  - 222: {fileID: 22280064}
-  - 114: {fileID: 11489022}
+  - component: {fileID: 22459222}
+  - component: {fileID: 22280064}
+  - component: {fileID: 11489022}
   m_Layer: 5
   m_Name: Grid
   m_TagString: Untagged
@@ -56,11 +56,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22471246}
-  - 222: {fileID: 22278306}
-  - 114: {fileID: 11424528}
+  - component: {fileID: 22471246}
+  - component: {fileID: 22278306}
+  - component: {fileID: 11424528}
   m_Layer: 5
   m_Name: Spin
   m_TagString: Untagged
@@ -73,11 +73,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22400798}
-  - 222: {fileID: 22290352}
-  - 114: {fileID: 11445746}
+  - component: {fileID: 22400798}
+  - component: {fileID: 22290352}
+  - component: {fileID: 11445746}
   m_Layer: 5
   m_Name: BombPanel
   m_TagString: Untagged
@@ -90,11 +90,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22463562}
-  - 222: {fileID: 22224616}
-  - 114: {fileID: 11425390}
+  - component: {fileID: 22463562}
+  - component: {fileID: 22224616}
+  - component: {fileID: 11425390}
   m_Layer: 5
   m_Name: ReturnMenu
   m_TagString: Untagged
@@ -107,9 +107,9 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22464470}
+  - component: {fileID: 22464470}
   m_Layer: 5
   m_Name: PauseGUI
   m_TagString: Untagged
@@ -122,11 +122,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22453762}
-  - 222: {fileID: 22224166}
-  - 114: {fileID: 11494336}
+  - component: {fileID: 22453762}
+  - component: {fileID: 22224166}
+  - component: {fileID: 11494336}
   m_Layer: 5
   m_Name: TextWaveCount
   m_TagString: Untagged
@@ -139,11 +139,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22447480}
-  - 222: {fileID: 22216836}
-  - 114: {fileID: 11408490}
+  - component: {fileID: 22447480}
+  - component: {fileID: 22216836}
+  - component: {fileID: 11408490}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -156,11 +156,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22412396}
-  - 222: {fileID: 22217492}
-  - 114: {fileID: 11488322}
+  - component: {fileID: 22412396}
+  - component: {fileID: 22217492}
+  - component: {fileID: 11488322}
   m_Layer: 5
   m_Name: LabelScore
   m_TagString: Untagged
@@ -173,11 +173,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22483504}
-  - 222: {fileID: 22226792}
-  - 114: {fileID: 11453246}
+  - component: {fileID: 22483504}
+  - component: {fileID: 22226792}
+  - component: {fileID: 11453246}
   m_Layer: 5
   m_Name: HealthText
   m_TagString: Untagged
@@ -190,11 +190,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22458222}
-  - 222: {fileID: 22251940}
-  - 114: {fileID: 11433970}
+  - component: {fileID: 22458222}
+  - component: {fileID: 22251940}
+  - component: {fileID: 11433970}
   m_Layer: 5
   m_Name: TextScore
   m_TagString: Untagged
@@ -207,12 +207,12 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22415042}
-  - 222: {fileID: 22297456}
-  - 114: {fileID: 11410134}
-  - 114: {fileID: 11480420}
+  - component: {fileID: 22415042}
+  - component: {fileID: 22297456}
+  - component: {fileID: 11410134}
+  - component: {fileID: 11480420}
   m_Layer: 5
   m_Name: ButtonMenu
   m_TagString: Untagged
@@ -225,11 +225,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22419794}
-  - 222: {fileID: 22221582}
-  - 114: {fileID: 11495784}
+  - component: {fileID: 22419794}
+  - component: {fileID: 22221582}
+  - component: {fileID: 11495784}
   m_Layer: 5
   m_Name: TextKills
   m_TagString: Untagged
@@ -242,12 +242,12 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22453334}
-  - 222: {fileID: 22234510}
-  - 114: {fileID: 11414874}
-  - 114: {fileID: 11466888}
+  - component: {fileID: 22453334}
+  - component: {fileID: 22234510}
+  - component: {fileID: 11414874}
+  - component: {fileID: 11466888}
   m_Layer: 5
   m_Name: textReturnNo
   m_TagString: Untagged
@@ -260,9 +260,9 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22475330}
+  - component: {fileID: 22475330}
   m_Layer: 5
   m_Name: ButtonMenu
   m_TagString: Untagged
@@ -275,11 +275,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22422048}
-  - 222: {fileID: 22244278}
-  - 114: {fileID: 11423188}
+  - component: {fileID: 22422048}
+  - component: {fileID: 22244278}
+  - component: {fileID: 11423188}
   m_Layer: 5
   m_Name: TextScore
   m_TagString: Untagged
@@ -292,11 +292,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22452304}
-  - 222: {fileID: 22211188}
-  - 114: {fileID: 11481882}
+  - component: {fileID: 22452304}
+  - component: {fileID: 22211188}
+  - component: {fileID: 11481882}
   m_Layer: 5
   m_Name: Cooldown
   m_TagString: Untagged
@@ -309,11 +309,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22439492}
-  - 222: {fileID: 22212774}
-  - 114: {fileID: 11481456}
+  - component: {fileID: 22439492}
+  - component: {fileID: 22212774}
+  - component: {fileID: 11481456}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -326,9 +326,9 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22454094}
+  - component: {fileID: 22454094}
   m_Layer: 5
   m_Name: Right
   m_TagString: Untagged
@@ -341,12 +341,12 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22476168}
-  - 222: {fileID: 22288694}
-  - 114: {fileID: 11434592}
-  - 114: {fileID: 11458560}
+  - component: {fileID: 22476168}
+  - component: {fileID: 22288694}
+  - component: {fileID: 11434592}
+  - component: {fileID: 11458560}
   m_Layer: 5
   m_Name: textReturnYes
   m_TagString: Untagged
@@ -359,11 +359,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22473976}
-  - 222: {fileID: 22261828}
-  - 114: {fileID: 11469930}
+  - component: {fileID: 22473976}
+  - component: {fileID: 22261828}
+  - component: {fileID: 11469930}
   m_Layer: 5
   m_Name: Right
   m_TagString: Untagged
@@ -376,11 +376,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22487816}
-  - 222: {fileID: 22207082}
-  - 114: {fileID: 11498846}
+  - component: {fileID: 22487816}
+  - component: {fileID: 22207082}
+  - component: {fileID: 11498846}
   m_Layer: 5
   m_Name: textWave
   m_TagString: Untagged
@@ -393,11 +393,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22456580}
-  - 222: {fileID: 22256754}
-  - 114: {fileID: 11415590}
+  - component: {fileID: 22456580}
+  - component: {fileID: 22256754}
+  - component: {fileID: 11415590}
   m_Layer: 5
   m_Name: LabelTime
   m_TagString: Untagged
@@ -410,9 +410,9 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22477334}
+  - component: {fileID: 22477334}
   m_Layer: 5
   m_Name: Ammo
   m_TagString: Untagged
@@ -425,11 +425,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22463158}
-  - 222: {fileID: 22215906}
-  - 114: {fileID: 11449098}
+  - component: {fileID: 22463158}
+  - component: {fileID: 22215906}
+  - component: {fileID: 11449098}
   m_Layer: 5
   m_Name: BombIcon
   m_TagString: Untagged
@@ -442,10 +442,10 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 4: {fileID: 444534}
-  - 114: {fileID: 11495114}
+  - component: {fileID: 444534}
+  - component: {fileID: 11495114}
   m_Layer: 0
   m_Name: GUIController
   m_TagString: Untagged
@@ -458,11 +458,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22434052}
-  - 222: {fileID: 22214640}
-  - 114: {fileID: 11426174}
+  - component: {fileID: 22434052}
+  - component: {fileID: 22214640}
+  - component: {fileID: 11426174}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -475,11 +475,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22488678}
-  - 222: {fileID: 22297058}
-  - 114: {fileID: 11417896}
+  - component: {fileID: 22488678}
+  - component: {fileID: 22297058}
+  - component: {fileID: 11417896}
   m_Layer: 5
   m_Name: TextTime
   m_TagString: Untagged
@@ -492,11 +492,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22453302}
-  - 222: {fileID: 22249220}
-  - 114: {fileID: 11444138}
+  - component: {fileID: 22453302}
+  - component: {fileID: 22249220}
+  - component: {fileID: 11444138}
   m_Layer: 5
   m_Name: Background
   m_TagString: Untagged
@@ -509,11 +509,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22488734}
-  - 222: {fileID: 22293356}
-  - 114: {fileID: 11436968}
+  - component: {fileID: 22488734}
+  - component: {fileID: 22293356}
+  - component: {fileID: 11436968}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -526,9 +526,9 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22499134}
+  - component: {fileID: 22499134}
   m_Layer: 5
   m_Name: Middle
   m_TagString: Untagged
@@ -541,11 +541,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22450004}
-  - 222: {fileID: 22240294}
-  - 114: {fileID: 11490862}
+  - component: {fileID: 22450004}
+  - component: {fileID: 22240294}
+  - component: {fileID: 11490862}
   m_Layer: 5
   m_Name: textReturnMenu
   m_TagString: Untagged
@@ -558,11 +558,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22445750}
-  - 222: {fileID: 22271584}
-  - 114: {fileID: 11449174}
+  - component: {fileID: 22445750}
+  - component: {fileID: 22271584}
+  - component: {fileID: 11449174}
   m_Layer: 5
   m_Name: gameTime
   m_TagString: Untagged
@@ -575,12 +575,12 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22453068}
-  - 222: {fileID: 22295662}
-  - 114: {fileID: 11490232}
-  - 114: {fileID: 11457672}
+  - component: {fileID: 22453068}
+  - component: {fileID: 22295662}
+  - component: {fileID: 11490232}
+  - component: {fileID: 11457672}
   m_Layer: 5
   m_Name: textContinue
   m_TagString: Untagged
@@ -593,11 +593,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22480354}
-  - 222: {fileID: 22231516}
-  - 114: {fileID: 11439816}
+  - component: {fileID: 22480354}
+  - component: {fileID: 22231516}
+  - component: {fileID: 11439816}
   m_Layer: 5
   m_Name: WaveTimePanel
   m_TagString: Untagged
@@ -610,11 +610,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22422250}
-  - 222: {fileID: 22247680}
-  - 114: {fileID: 11407414}
+  - component: {fileID: 22422250}
+  - component: {fileID: 22247680}
+  - component: {fileID: 11407414}
   m_Layer: 5
   m_Name: Left
   m_TagString: Untagged
@@ -627,12 +627,12 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22489304}
-  - 222: {fileID: 22213018}
-  - 114: {fileID: 11406654}
-  - 114: {fileID: 11431074}
+  - component: {fileID: 22489304}
+  - component: {fileID: 22213018}
+  - component: {fileID: 11406654}
+  - component: {fileID: 11431074}
   m_Layer: 5
   m_Name: textQuit
   m_TagString: Untagged
@@ -645,11 +645,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22427026}
-  - 222: {fileID: 22250620}
-  - 114: {fileID: 11435534}
+  - component: {fileID: 22427026}
+  - component: {fileID: 22250620}
+  - component: {fileID: 11435534}
   m_Layer: 5
   m_Name: LabelText
   m_TagString: Untagged
@@ -662,11 +662,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22402872}
-  - 222: {fileID: 22279018}
-  - 114: {fileID: 11408470}
+  - component: {fileID: 22402872}
+  - component: {fileID: 22279018}
+  - component: {fileID: 11408470}
   m_Layer: 5
   m_Name: Crosshair
   m_TagString: Untagged
@@ -679,9 +679,9 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22432290}
+  - component: {fileID: 22432290}
   m_Layer: 5
   m_Name: Bottom
   m_TagString: Untagged
@@ -694,11 +694,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22469232}
-  - 222: {fileID: 22215730}
-  - 114: {fileID: 11400358}
+  - component: {fileID: 22469232}
+  - component: {fileID: 22215730}
+  - component: {fileID: 11400358}
   m_Layer: 5
   m_Name: TimePanel
   m_TagString: Untagged
@@ -711,11 +711,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22434686}
-  - 222: {fileID: 22227456}
-  - 114: {fileID: 11451866}
+  - component: {fileID: 22434686}
+  - component: {fileID: 22227456}
+  - component: {fileID: 11451866}
   m_Layer: 5
   m_Name: GameOverText
   m_TagString: Untagged
@@ -728,11 +728,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22415490}
-  - 222: {fileID: 22224740}
-  - 114: {fileID: 11441260}
+  - component: {fileID: 22415490}
+  - component: {fileID: 22224740}
+  - component: {fileID: 11441260}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -745,11 +745,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22404392}
-  - 222: {fileID: 22288096}
-  - 114: {fileID: 11418038}
+  - component: {fileID: 22404392}
+  - component: {fileID: 22288096}
+  - component: {fileID: 11418038}
   m_Layer: 5
   m_Name: ScorePanel
   m_TagString: Untagged
@@ -762,9 +762,9 @@ GameObject:
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22444500}
+  - component: {fileID: 22444500}
   m_Layer: 5
   m_Name: GUI
   m_TagString: Untagged
@@ -777,11 +777,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22427444}
-  - 222: {fileID: 22267226}
-  - 114: {fileID: 11404276}
+  - component: {fileID: 22427444}
+  - component: {fileID: 22267226}
+  - component: {fileID: 11404276}
   m_Layer: 5
   m_Name: textHeader
   m_TagString: Untagged
@@ -794,11 +794,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22406802}
-  - 222: {fileID: 22253342}
-  - 114: {fileID: 11411480}
+  - component: {fileID: 22406802}
+  - component: {fileID: 22253342}
+  - component: {fileID: 11411480}
   m_Layer: 5
   m_Name: HealthPanel
   m_TagString: Untagged
@@ -811,12 +811,12 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22426796}
-  - 222: {fileID: 22253448}
-  - 114: {fileID: 11425348}
-  - 114: {fileID: 11498978}
+  - component: {fileID: 22426796}
+  - component: {fileID: 22253448}
+  - component: {fileID: 11425348}
+  - component: {fileID: 11498978}
   m_Layer: 5
   m_Name: ButtonRetry
   m_TagString: Untagged
@@ -829,9 +829,9 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22471632}
+  - component: {fileID: 22471632}
   m_Layer: 5
   m_Name: Top
   m_TagString: Untagged
@@ -844,12 +844,12 @@ GameObject:
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22461346}
-  - 223: {fileID: 22390816}
-  - 114: {fileID: 11492700}
-  - 114: {fileID: 11427506}
+  - component: {fileID: 22461346}
+  - component: {fileID: 22390816}
+  - component: {fileID: 11492700}
+  - component: {fileID: 11427506}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -862,11 +862,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22446478}
-  - 222: {fileID: 22296686}
-  - 114: {fileID: 11461248}
+  - component: {fileID: 22446478}
+  - component: {fileID: 22296686}
+  - component: {fileID: 11461248}
   m_Layer: 5
   m_Name: textMainMenu
   m_TagString: Untagged
@@ -879,9 +879,9 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22429726}
+  - component: {fileID: 22429726}
   m_Layer: 5
   m_Name: ImmortalView
   m_TagString: Untagged
@@ -894,11 +894,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22417110}
-  - 222: {fileID: 22289868}
-  - 114: {fileID: 11496234}
+  - component: {fileID: 22417110}
+  - component: {fileID: 22289868}
+  - component: {fileID: 11496234}
   m_Layer: 5
   m_Name: LabelKills
   m_TagString: Untagged
@@ -911,11 +911,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22486318}
-  - 222: {fileID: 22235616}
-  - 114: {fileID: 11435020}
+  - component: {fileID: 22486318}
+  - component: {fileID: 22235616}
+  - component: {fileID: 11435020}
   m_Layer: 5
   m_Name: CountText
   m_TagString: Untagged
@@ -928,9 +928,9 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22438596}
+  - component: {fileID: 22438596}
   m_Layer: 5
   m_Name: ButtonRetry
   m_TagString: Untagged
@@ -943,11 +943,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22454996}
-  - 222: {fileID: 22297720}
-  - 114: {fileID: 11445194}
+  - component: {fileID: 22454996}
+  - component: {fileID: 22297720}
+  - component: {fileID: 11445194}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -960,11 +960,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22499604}
-  - 222: {fileID: 22262336}
-  - 114: {fileID: 11472402}
+  - component: {fileID: 22499604}
+  - component: {fileID: 22262336}
+  - component: {fileID: 11472402}
   m_Layer: 5
   m_Name: WaveCountPanel
   m_TagString: Untagged
@@ -977,9 +977,9 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22476508}
+  - component: {fileID: 22476508}
   m_Layer: 5
   m_Name: ReturnMenu
   m_TagString: Untagged
@@ -992,11 +992,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22485280}
-  - 222: {fileID: 22257198}
-  - 114: {fileID: 11433312}
+  - component: {fileID: 22485280}
+  - component: {fileID: 22257198}
+  - component: {fileID: 11433312}
   m_Layer: 5
   m_Name: BuffPanel
   m_TagString: Untagged
@@ -1009,10 +1009,10 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22406534}
-  - 114: {fileID: 11410122}
+  - component: {fileID: 22406534}
+  - component: {fileID: 11410122}
   m_Layer: 5
   m_Name: toggleMute
   m_TagString: Untagged
@@ -1025,9 +1025,9 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22445976}
+  - component: {fileID: 22445976}
   m_Layer: 5
   m_Name: GameGUI
   m_TagString: Untagged
@@ -1040,11 +1040,11 @@ GameObject:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Component:
-  - 224: {fileID: 22430260}
-  - 222: {fileID: 22240088}
-  - 114: {fileID: 11415022}
+  - component: {fileID: 22430260}
+  - component: {fileID: 22240088}
+  - component: {fileID: 11415022}
   m_Layer: 5
   m_Name: MainMenu
   m_TagString: Untagged
@@ -1064,6 +1064,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 22444500}
   m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &11400358
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -1748,6 +1749,8 @@ MonoBehaviour:
   m_Spacing: 1
   m_ChildForceExpandWidth: 0
   m_ChildForceExpandHeight: 0
+  m_ChildControlWidth: 1
+  m_ChildControlHeight: 1
 --- !u!114 &11433970
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -3248,6 +3251,7 @@ Canvas:
   m_ReceivesEvents: 1
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
@@ -3265,6 +3269,7 @@ RectTransform:
   - {fileID: 22477334}
   m_Father: {fileID: 22432290}
   m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -3282,6 +3287,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 22445976}
   m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -3301,6 +3307,7 @@ RectTransform:
   - {fileID: 22422048}
   m_Father: {fileID: 22471632}
   m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -3318,6 +3325,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 22453302}
   m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: -10, y: 10}
@@ -3337,6 +3345,7 @@ RectTransform:
   - {fileID: 22415490}
   m_Father: {fileID: 22430260}
   m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 76, y: -37}
@@ -3355,6 +3364,7 @@ RectTransform:
   - {fileID: 22483504}
   m_Father: {fileID: 22432290}
   m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -3372,6 +3382,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 22459222}
   m_RootOrder: 4
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -3390,6 +3401,7 @@ RectTransform:
   - {fileID: 22434052}
   m_Father: {fileID: 22475330}
   m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -3407,6 +3419,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 22406534}
   m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: -150.6, y: -14.45}
@@ -3424,6 +3437,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 22459222}
   m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -3441,6 +3455,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 22459222}
   m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -3458,6 +3473,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 22404392}
   m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: 0.000061035156, y: 0}
@@ -3475,6 +3491,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 22429726}
   m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -3493,6 +3510,7 @@ RectTransform:
   - {fileID: 22454996}
   m_Father: {fileID: 22438596}
   m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -3510,6 +3528,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 22477334}
   m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -3527,6 +3546,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 22464470}
   m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: -60.5}
@@ -3546,6 +3566,7 @@ RectTransform:
   - {fileID: 22473976}
   m_Father: {fileID: 22499134}
   m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -3567,6 +3588,7 @@ RectTransform:
   - {fileID: 22406534}
   m_Father: {fileID: 22464470}
   m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 40, y: 46}
@@ -3586,6 +3608,7 @@ RectTransform:
   - {fileID: 22406802}
   m_Father: {fileID: 22445976}
   m_RootOrder: 4
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -3603,6 +3626,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 22415042}
   m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -3620,6 +3644,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 22453448}
   m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: -50}
@@ -3638,6 +3663,7 @@ RectTransform:
   - {fileID: 22426796}
   m_Father: {fileID: 22459222}
   m_RootOrder: 6
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -3655,6 +3681,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 22480354}
   m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -3676,6 +3703,7 @@ RectTransform:
   - {fileID: 444534}
   m_Father: {fileID: 22461346}
   m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0.5}
@@ -3693,6 +3721,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 22469232}
   m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -3715,6 +3744,7 @@ RectTransform:
   - {fileID: 22432290}
   m_Father: {fileID: 22444500}
   m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -3732,6 +3762,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 22430260}
   m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -0.000005722046, y: 172.1}
@@ -3749,6 +3780,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 22452304}
   m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: -7.5}
@@ -3766,6 +3798,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 22463562}
   m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 5.456968e-12, y: 54.750008}
@@ -3784,6 +3817,7 @@ RectTransform:
   - {fileID: 22447480}
   m_Father: {fileID: 22463158}
   m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -3801,6 +3835,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 22430260}
   m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -0.0000076294, y: 99.4}
@@ -3819,6 +3854,7 @@ RectTransform:
   - {fileID: 22405410}
   m_Father: {fileID: 22406534}
   m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 10, y: -10}
@@ -3836,6 +3872,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 22463562}
   m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 203, y: -85}
@@ -3855,6 +3892,7 @@ RectTransform:
   - {fileID: 22459222}
   m_Father: {fileID: 22444500}
   m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -3872,6 +3910,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 22499604}
   m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -3891,6 +3930,7 @@ RectTransform:
   - {fileID: 22480354}
   m_Father: {fileID: 22445976}
   m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: -10}
@@ -3908,6 +3948,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 22426796}
   m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -3925,6 +3966,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 22459222}
   m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -3942,6 +3984,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 22459222}
   m_RootOrder: 5
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -3967,6 +4010,7 @@ RectTransform:
   - {fileID: 22475330}
   m_Father: {fileID: 22453448}
   m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -30}
@@ -3985,6 +4029,7 @@ RectTransform:
   - {fileID: 22444500}
   m_Father: {fileID: 0}
   m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -4004,6 +4049,7 @@ RectTransform:
   - {fileID: 22471246}
   m_Father: {fileID: 22400798}
   m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -4024,6 +4070,7 @@ RectTransform:
   - {fileID: 22453334}
   m_Father: {fileID: 22476508}
   m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0.000009536771}
@@ -4044,6 +4091,7 @@ RectTransform:
   - {fileID: 22476508}
   m_Father: {fileID: 22444500}
   m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -4062,6 +4110,7 @@ RectTransform:
   - {fileID: 22445750}
   m_Father: {fileID: 22471632}
   m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -4079,6 +4128,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 22463158}
   m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -4099,6 +4149,7 @@ RectTransform:
   - {fileID: 22404392}
   m_Father: {fileID: 22445976}
   m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -4116,6 +4167,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 22429726}
   m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -4134,6 +4186,7 @@ RectTransform:
   - {fileID: 22415042}
   m_Father: {fileID: 22459222}
   m_RootOrder: 7
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -4151,6 +4204,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 22463562}
   m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -182, y: -85}
@@ -4169,6 +4223,7 @@ RectTransform:
   - {fileID: 22463562}
   m_Father: {fileID: 22464470}
   m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -4188,6 +4243,7 @@ RectTransform:
   - {fileID: 22486318}
   m_Father: {fileID: 22400798}
   m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 15, y: 0}
@@ -4207,6 +4263,7 @@ RectTransform:
   - {fileID: 22487816}
   m_Father: {fileID: 22454094}
   m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: -60}
@@ -4224,6 +4281,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 22406802}
   m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -4241,6 +4299,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 22471632}
   m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -4258,6 +4317,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 22477334}
   m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -4275,6 +4335,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 22480354}
   m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -4292,6 +4353,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 22459222}
   m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -4309,6 +4371,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 22404392}
   m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -4326,6 +4389,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 22430260}
   m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0.0000076294, y: 33.4}
@@ -4344,6 +4408,7 @@ RectTransform:
   - {fileID: 22429726}
   m_Father: {fileID: 22445976}
   m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -4362,6 +4427,7 @@ RectTransform:
   - {fileID: 22453762}
   m_Father: {fileID: 22454094}
   m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}

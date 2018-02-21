@@ -2017,7 +2017,7 @@ Prefab:
     - target: {fileID: 224081415212788228, guid: e6e8bb13861523f4d973985ea3563ee0,
         type: 2}
       propertyPath: m_AnchoredPosition.y
-      value: -15
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 224081415212788228, guid: e6e8bb13861523f4d973985ea3563ee0,
         type: 2}
@@ -2027,7 +2027,7 @@ Prefab:
     - target: {fileID: 224081415212788228, guid: e6e8bb13861523f4d973985ea3563ee0,
         type: 2}
       propertyPath: m_SizeDelta.y
-      value: 20.058996
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 224256274559278612, guid: e6e8bb13861523f4d973985ea3563ee0,
         type: 2}
@@ -2047,7 +2047,7 @@ Prefab:
     - target: {fileID: 224256274559278612, guid: e6e8bb13861523f4d973985ea3563ee0,
         type: 2}
       propertyPath: m_AnchoredPosition.y
-      value: -15
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 224256274559278612, guid: e6e8bb13861523f4d973985ea3563ee0,
         type: 2}
@@ -2057,7 +2057,7 @@ Prefab:
     - target: {fileID: 224256274559278612, guid: e6e8bb13861523f4d973985ea3563ee0,
         type: 2}
       propertyPath: m_SizeDelta.y
-      value: 20.058996
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 224206035523890304, guid: e6e8bb13861523f4d973985ea3563ee0,
         type: 2}
@@ -2077,7 +2077,7 @@ Prefab:
     - target: {fileID: 224206035523890304, guid: e6e8bb13861523f4d973985ea3563ee0,
         type: 2}
       propertyPath: m_AnchoredPosition.y
-      value: -15
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 224206035523890304, guid: e6e8bb13861523f4d973985ea3563ee0,
         type: 2}
@@ -2087,7 +2087,7 @@ Prefab:
     - target: {fileID: 224206035523890304, guid: e6e8bb13861523f4d973985ea3563ee0,
         type: 2}
       propertyPath: m_SizeDelta.y
-      value: 20.058996
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 224811639242050792, guid: e6e8bb13861523f4d973985ea3563ee0,
         type: 2}
@@ -2107,7 +2107,7 @@ Prefab:
     - target: {fileID: 224811639242050792, guid: e6e8bb13861523f4d973985ea3563ee0,
         type: 2}
       propertyPath: m_AnchoredPosition.y
-      value: -15
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 224811639242050792, guid: e6e8bb13861523f4d973985ea3563ee0,
         type: 2}
@@ -2117,7 +2117,7 @@ Prefab:
     - target: {fileID: 224811639242050792, guid: e6e8bb13861523f4d973985ea3563ee0,
         type: 2}
       propertyPath: m_SizeDelta.y
-      value: 20.058996
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 224962065860340656, guid: e6e8bb13861523f4d973985ea3563ee0,
         type: 2}

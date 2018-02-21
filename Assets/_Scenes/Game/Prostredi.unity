@@ -12403,7 +12403,7 @@ MonoBehaviour:
     type: 2}
   m_AutoCreatePlayer: 1
   m_PlayerSpawnMethod: 0
-  m_OfflineScene: Prostredi
+  m_OfflineScene: MainMenu
   m_OnlineScene: Prostredi
   m_SpawnPrefabs: []
   m_CustomConfig: 0
@@ -18349,6 +18349,7 @@ MonoBehaviour:
   ScoreText: {fileID: 1735747988}
   BuffPanelHBox: {fileID: 28576529}
   Crosshair: {fileID: 2126575694}
+  MuteIcon: {fileID: 0}
 --- !u!1 &1801127256
 GameObject:
   m_ObjectHideFlags: 0

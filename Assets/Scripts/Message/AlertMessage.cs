@@ -15,6 +15,18 @@ public class AlertMessage : MessageBase
     {
         NetworkServer.SendToClientOfPlayer(player.gameObject, Message.CloseAlert, new AlertMessage());
     }
+    
+    public static void Handler(NetworkMessage netMsg)
+    {
+        AlertMessage msg = netMsg.ReadMessage<AlertMessage>();
+
+        AlertWindow.ShowMain(msg.text);
+    }
+
+    public static void CloseAlertHandler(NetworkMessage netMsg)
+    {
+        AlertWindow.CloseMain();
+    }
 
     public string text;
 

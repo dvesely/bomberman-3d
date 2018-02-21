@@ -27,38 +27,10 @@ public class Message
 
     public static void RegisterClientHandlers(NetworkClient client)
     {
-        client.RegisterHandler(StartGame, OnStartGame);
-        client.RegisterHandler(SetParent, OnSetParent);
-        client.RegisterHandler(Alert, OnAlert);
-        client.RegisterHandler(CloseAlert, OnCloseAlert);
+        client.RegisterHandler(StartGame, StartGameMessage.Handler);
+        client.RegisterHandler(SetParent, SetParentMessage.Handler);
+        client.RegisterHandler(Alert, AlertMessage.Handler);
+        client.RegisterHandler(CloseAlert, AlertMessage.CloseAlertHandler);
         client.RegisterHandler(PlayClip, PlayClipMessage.Handler);
-    }
-
-    private static void OnStartGame(NetworkMessage netMsg)
-    {
-        var msg = netMsg.ReadMessage<StartGameMessage>();
-        Game.StartGameClient();
-    }
-
-    private static void OnSetParent(NetworkMessage netMsg)
-    {
-        SetParentMessage msg = netMsg.ReadMessage<SetParentMessage>();
-
-        var child = Utils.FindComponentOnClientByNetId(msg.netId).transform;
-        var parent = Utils.FindComponentOnClientByNetId(msg.parentNetId).transform;
-
-        Utils.SetParent(child, parent);
-    }
-
-    private static void OnAlert(NetworkMessage netMsg)
-    {
-        AlertMessage msg = netMsg.ReadMessage<AlertMessage>();
-
-        AlertWindow.ShowMain(msg.text);
-    }
-
-    private static void OnCloseAlert(NetworkMessage netMsg)
-    {
-        AlertWindow.CloseMain();
     }
 }

@@ -30,7 +30,7 @@ public class GameGUI : MonoBehaviour
 
     public static void SetCrosshairColor(bool valid)
     {
-        GameGUI.SetCrosshairColor(valid ? CROSSHAIR_COLOR_VALID: CORSSHAIR_COLOR_INVALID);
+        SetCrosshairColor(valid ? CROSSHAIR_COLOR_VALID: CORSSHAIR_COLOR_INVALID);
     }
 
     public static void SetCrosshairColor(Color color)
@@ -43,6 +43,11 @@ public class GameGUI : MonoBehaviour
         singleton.TimeText.text = string.Format("{0}:{1:00}", (int)time / 60, (int)time % 60);
             //To display a float number of seconds, timer, as mm:ss, you could use a string.Format as follows:
 //string minSec = string.Format("{0}:{1:00}", (int)timer / 60, (int)timer % 60); guiText.text = minSec;
+    }
+
+    public static void ShowMuteIcon(bool value)
+    {
+        singleton.showMuteIcon(value);
     }
 
     public static void AppendToInventory(InventoryItem newItem)
@@ -115,6 +120,7 @@ public static void RefreshCooldown(Cooldown cooldown)
     public HorizontalLayoutGroup BuffPanelHBox;
 
     public Image Crosshair;
+    public Image MuteIcon;
 
     private int maxHealth;
     private float max = 2;
@@ -133,6 +139,11 @@ public static void RefreshCooldown(Cooldown cooldown)
     {
         PlayerNameText = Utils.FindComponentByName<Text>("PlayerNameText");
     }    
+
+    private void showMuteIcon(bool value)
+    {
+        Utils.SetActive(MuteIcon, value);
+    }
 
     private void addBuff(DurationAbilityController item)
     {

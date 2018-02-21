@@ -277,7 +277,7 @@ public class GamePlayer : NetworkBehaviour
         charController = GetComponentInChildren<CharacterController>(true);
         //characterMovement = GetComponent<CharacterMovement>();
 
-        OnChangeCanPlantBomb += GameGUI.SetCrosshairColor;
+        //OnChangeCanPlantBomb += GameGUI.SetCrosshairColor;
         CanPlantBombLocal = false;        
         //InitGameGUI();
         InitInventoryLocal();        
@@ -291,7 +291,6 @@ public class GamePlayer : NetworkBehaviour
 
     private void Start()
     {
-        Game.ShowGameGUI();
         ScoreTable.AddPlayer(this, _killsServer, _deathsServer, _scoreServer);
 
         InitCameras();
@@ -317,13 +316,6 @@ public class GamePlayer : NetworkBehaviour
     {
         SetActiveCamera(false);        
     }
-
-    [TargetRpc]
-    public void TargetInitGameGUI(NetworkConnection connectionToClient)
-    {
-        Game.ShowGameGUI();
-    }
-
 
     private void ChangeBodyToFreezeColor()
     {
@@ -368,13 +360,20 @@ public class GamePlayer : NetworkBehaviour
 
     private void InitGameGUI()
     {
-        GameGUI.InitHealth(_healthServer, MAX_HEALTH);
-        GameGUI.SetScore(_scoreServer);        
+        //GameGUI.InitHealth(_healthServer, MAX_HEALTH);
+        //GameGUI.SetScore(_scoreServer);
 
-        Player.AddOnChangeNicknameEvent(GameGUI.SetPlayerName);
-        
-        OnChangeHealth += GameGUI.SetHealth;
-        OnChangeScore += GameGUI.SetScore;
+        //Player.ChangeNicknameEvent += GameGUI.SetPlayerName;        
+        //OnChangeHealth += GameGUI.SetHealth;
+        //OnChangeScore += GameGUI.SetScore;
+
+        //Player.ChangeMuteEvent += (value) =>
+        //{
+        //    print("OK");
+        //    AudioListener.pause = value;
+        //    //CanvasController.ShowMuteIcon(value);
+        //    GameGUI.ShowMuteIcon(value);
+        //};
     }    
 
     private void InitInventoryLocal()
@@ -382,30 +381,30 @@ public class GamePlayer : NetworkBehaviour
         if (!isServer)
             inventory = new Inventory.Inventory();
 
-        inventory.ChangeCurrent += (obj, evt) =>
-        {
-            var item = inventory.Current;
-            var data = item.Data;
+        //inventory.ChangeCurrent += (obj, evt) =>
+        //{
+        //    var item = inventory.Current;
+        //    var data = item.Data;
 
-            int count = item.Count;
+        //    int count = item.Count;
             
-            GameGUI.SetAmmo(count);
-            GameGUI.SetInventoryItem(data);
-        };
-        inventory.ChangeCurrentCount += (item) =>
-        {
-            int count = item.Count;
+        //    GameGUI.SetAmmo(count);
+        //    GameGUI.SetInventoryItem(data);
+        //};
+        //inventory.ChangeCurrentCount += (item) =>
+        //{
+        //    int count = item.Count;
             
-            GameGUI.SetAmmo(count);
-        };
+        //    GameGUI.SetAmmo(count);
+        //};
 
-        var current = inventory.Current;
+        //var current = inventory.Current;
 
-        if (current != null)
-        {
-            GameGUI.SetInventoryItem(current.Data);
-            GameGUI.SetAmmo(current.Count);
-        }
+        //if (current != null)
+        //{
+        //    GameGUI.SetInventoryItem(current.Data);
+        //    GameGUI.SetAmmo(current.Count);
+        //}
     }
 
     private void InitAnimator()
@@ -614,7 +613,7 @@ public class GamePlayer : NetworkBehaviour
 
     private void AddToInventory(InventoryItem item, int count)
     {
-        GameGUI.AppendToInventory(item);        
+        //GameGUI.AppendToInventory(item);        
         inventory.Add(item, count);        
     }
 
@@ -682,7 +681,7 @@ public class GamePlayer : NetworkBehaviour
 
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            Game.ToggleGameMenu();
+            GameMenu.ToggleGameMenu();
         }
     }
 
