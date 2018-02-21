@@ -1027,7 +1027,13 @@ void Update () {
 
     public void PlaySoundStep()
     {
-        RpcPlaySound(SoundEnum.FootStep);
+        CmdPlaySound(SoundEnum.FootStep);
+    }
+
+    [Command]
+    private void CmdPlaySound(SoundEnum sound)
+    {
+        RpcPlaySound(sound);
     }
 
     [ClientRpc]
