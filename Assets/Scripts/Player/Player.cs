@@ -8,7 +8,8 @@ public enum PlayerEnum { Lobby, Game }
 
 public class Player : NetworkBehaviour
 {
-    #region Static
+    #region Static   
+
     public static Player Local
     {
         get { return _local; }
@@ -18,6 +19,12 @@ public class Player : NetworkBehaviour
     {
         playersServer = new List<Player>();
     }
+
+    public static Player Load(PlayerEnum playerType)
+    {
+        return Prefab.Load<Player>("player/"+playerType.ToString()+"Player");
+    }
+
     //public static void 
 
 
@@ -33,6 +40,12 @@ public class Player : NetworkBehaviour
     {
         return playersServer.Remove(player);
     }
+
+    public static Player[] PlayersServer
+    {
+        get { return playersServer.ToArray(); }
+    }
+
 
     public static bool TrySwitchLocalPlayersAndGamePlayersServer(PlayerEnum playerType)
     {
@@ -68,8 +81,8 @@ public class Player : NetworkBehaviour
     {
         get { return _nicknameServer; } 
         private set
-        {
-            _nicknameServer = value;
+        {           
+            _nicknameServer = value;            
         }
     }
 
@@ -132,17 +145,12 @@ public class Player : NetworkBehaviour
         InitNickname();
     }
 
-    private void Update()
-    {
-        if (!isLocalPlayer) return;
-        if (Input.GetKeyDown(Keymap.Mute))
-        {
-            MuteSoundLocal = !MuteSoundLocal;
-        }
-    }
-
     private void InitNickname()
     {
+        if (isLocalPlayer)
+        {
+            CmdGetNickname();
+        }
         /*
         if (isLocalPlayer)
         {
@@ -155,8 +163,6 @@ public class Player : NetworkBehaviour
     private void SetLocalPlayer()
     {
         _local = this;
-        //if (LobbyPlayer)
-        SetNickname(MainMenu.Singleton.PlayerNameTextField.text);
     }
 
     public void SetNickname(string value)
@@ -166,9 +172,7 @@ public class Player : NetworkBehaviour
     
     private Player SwitchLobbyPlayerAndGamePlayerServer(PlayerEnum playerType)
     {
-        string prefabName = playerType.ToString() + "Player";
-                
-        var newPlayer = Prefab.Instantiate<Player>("Player/" + prefabName);
+        var newPlayer = Instantiate(Load(playerType));
 
         NetworkServer.Spawn(newPlayer.gameObject);
 
@@ -176,9 +180,7 @@ public class Player : NetworkBehaviour
 
         if (wasReplaced)
         {
-            //newPlayer.SetNickname(player.Nickname, false);
-            newPlayer.SetNicknameServer(Nickname, false);
-
+            //newPlayer.SetNickname(player.Nickname, false);            
             //newPlayer.TargetInitGameGUI(connectionToClient);
 
             //NetworkServer.UnSpawn(gameObject);
@@ -187,6 +189,12 @@ public class Player : NetworkBehaviour
         }
 
         return null;
+    }
+
+    [Command]
+    private void CmdGetNickname()
+    {
+        Nickname = NetworkManager.GetPlayerNameServer(connectionToClient);
     }
 
     [Command]
@@ -231,6 +239,7 @@ public class Player : NetworkBehaviour
         }
 
         Nickname = resultNickname;
+        NetworkManager.ChangePlayerNameServer(connectionToClient, resultNickname);
     }
 
     public void OnDestroy()

@@ -59,29 +59,6 @@ public class AlertWindow : MonoBehaviour
             staticAlerts.Dequeue().Close();
     }
 
-    public static void ShowBottom(string text)
-    {
-        var alert = getAlertBottom();
-
-        if (!alert.gameObject.activeInHierarchy)
-        {
-            Utils.SetActive(alert, true);
-        }
-
-        alert.SetText(text);
-        
-    }
-
-    public static void CloseBottom()
-    {
-        var alert = getAlertBottom();
-
-        if (alert.gameObject.activeInHierarchy)
-        {
-            Utils.SetActive(alert, false);
-        }        
-    }
-
     private static AlertWindow show(string text, bool closeable)
     {
         return showCenter(text, closeable, null);
@@ -102,12 +79,7 @@ public class AlertWindow : MonoBehaviour
         }
 
         return alert;
-    }
-
-    private static AlertWindow getAlertBottom()
-    {
-        return CanvasController.Singleton.AlertBottom;
-    }
+    }    
 
     public Text Text;
     public Button CloseButton;

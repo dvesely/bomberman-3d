@@ -15,6 +15,7 @@ public class Message
         Alert,
         CloseAlert,
         PlayClip,
+        PlayerName,
     }
 
     public static short SetParent = (int)Type.SetParent;
@@ -24,6 +25,7 @@ public class Message
     public static short Alert = (int)Type.Alert;
     public static short CloseAlert = (int)Type.CloseAlert;
     public static short PlayClip = (int)Type.PlayClip;
+    public static short PlayerName = (int)Type.PlayerName;
 
     public static void RegisterClientHandlers(NetworkClient client)
     {
@@ -32,5 +34,11 @@ public class Message
         client.RegisterHandler(Alert, AlertMessage.Handler);
         client.RegisterHandler(CloseAlert, AlertMessage.CloseAlertHandler);
         client.RegisterHandler(PlayClip, PlayClipMessage.Handler);
+        //client.RegisterHandler(PlayerName, PlayerDataMessage.PlayerNameHandler);
+    }
+
+    public static void RegisterServerHandlers()
+    {
+        NetworkServer.RegisterHandler(PlayerName, PlayerDataMessage.ChangeNameHandler);
     }
 }

@@ -39,7 +39,7 @@ public class GameController : NetworkBehaviour
 
     private void Awake()
     {
-        Utils.CreateSingleton(ref singleton, this, true);  
+        Utils.CreateSingleton(ref singleton, this);  
     }    
 
     private void InitServer()
@@ -51,10 +51,7 @@ public class GameController : NetworkBehaviour
     private void InitClient()
     {
         //OnChangeTime = delegate { };
-        OnChangeTime = GameGUI.SetTime;
-
-        if (!isServer)
-            ScoreTable.Init();
+        OnChangeTime = GameGUI.SetTime;        
     }
 
     private void Update()

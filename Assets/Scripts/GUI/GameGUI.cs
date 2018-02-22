@@ -106,6 +106,16 @@ public static void RefreshCooldown(Cooldown cooldown)
         singleton.ScoreText.text = value.ToString();
     }
 
+    public static void ShowRespawnTimer(bool v)
+    {
+        Utils.SetActive(singleton.RespawnAlert, v);
+    }
+
+    public static void SetRespawnTimer(int second)
+    {
+        singleton.RespawnAlertText.text = "Respawn za " + second + " sekund.";
+    }
+
     private static GameGUI singleton;
 
     #endregion
@@ -122,6 +132,9 @@ public static void RefreshCooldown(Cooldown cooldown)
     public Image Crosshair;
     public Image MuteIcon;
 
+    public Image RespawnAlert;
+    public Text RespawnAlertText;
+
     private int maxHealth;
     private float max = 2;
     private float time = 0;
@@ -130,7 +143,8 @@ public static void RefreshCooldown(Cooldown cooldown)
 
     private void Awake()
     {
-        Utils.CreateSingleton(ref singleton, this);
+        //Utils.CreateSingleton(ref singleton, this);
+        singleton = this;
 
         InitProperties();
     }

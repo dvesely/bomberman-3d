@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Networking;
 
@@ -11,20 +13,49 @@ public class NetworkManager : UnityEngine.Networking.NetworkManager
         get { return NetworkServer.active; }
     }
 
+    public static string GetPlayerNameServer(NetworkConnection conn)
+    {
+        Debug.LogFormat("GetPlayerNameServer: {0}", conn);
+        return Singleton.clients[conn.connectionId].Nickname;
+    }
+
+    public static string ChangePlayerNameServer(NetworkConnection conn, string newName)
+    {
+        Debug.Log("Change player name: {0}" + conn);
+        return Singleton.clients[conn.connectionId].Nickname = newName;
+    }
+
+    public static void ChangePlayerPrefab(PlayerEnum playerType)
+    {
+        _singleton.playerPrefab = Player.Load(playerType).gameObject;
+    }
+
+    public static void DestroyAllPlayers()
+    {
+        foreach (var conn in NetworkServer.connections)
+        {
+            NetworkServer.DestroyPlayersForConnection(conn);
+        }
+    }
+
     public static NetworkManager Singleton
     {
         get
         {
             return _singleton;
         }
-    }    
+    }
 
+    private Dictionary<int, PlayerData> clients;
     //public event Action OnCreateServer = delegate { };
     
 
     void Awake()
     {        
         Utils.CreateSingleton(ref _singleton, this, true);
+
+        SceneManager.Init();
+        autoCreatePlayer = true;
         //dontDestroyOnLoad = true;
     }
 
@@ -33,63 +64,54 @@ public class NetworkManager : UnityEngine.Networking.NetworkManager
         SpawnablePrefabs.Init();
     }
 
-    public override void OnServerAddPlayer(NetworkConnection conn, short playerControllerId)
-    {
-        base.OnServerAddPlayer(conn, playerControllerId);
-
-        //conn.playerControllers[0].gameObject.GetComponent<Player>().OnAddPlayerServer();        
-
-        //SpawnController.MovePlayerToHisSpawn(player);
-
-        //conn.playerControllers[0].gameObject.transform.position += Vector3.up * .3f;
-        //var player = Instantiate(playerPrefab, Vector3.zero, Quaternion.identity) as GameObject;        
-        //NetworkServer.AddPlayerForConnection(conn, player, playerControllerId);
-    }
-
     public override void OnServerSceneChanged(string sceneName)
     {
         base.OnServerSceneChanged(sceneName);
         SceneManager.OnServerSceneChanged(sceneName);
     }
 
+    public override void OnServerAddPlayer(NetworkConnection conn, short playerControllerId)
+    {
+        //base.OnServerAddPlayer(conn, playerControllerId);
+        var playerPrefab = SceneManager.GetPlayerPrefabByCurrentScene();
+
+        var player = Instantiate(playerPrefab);
+
+        NetworkServer.AddPlayerForConnection(conn, player.gameObject, playerControllerId);
+
+        Debug.LogFormat("PlayerAdd: conn: {0} ____ controllerID: {1}", conn, playerControllerId);
+    }
+
     public override void OnStartHost()
     {
         base.OnStartHost();
-        ScoreTable.Init();
-        Player.InitPlayersServer();
+
+        Player.InitPlayersServer();        
     }
 
     public override void OnStartServer()
     {
-        base.OnStartServer();        
+        base.OnStartServer();
+        clients = new Dictionary<int, PlayerData>();
     }
 
     public override void OnServerConnect(NetworkConnection conn)
     {
         base.OnServerConnect(conn);
-        //print(Server.GetPlayers().Length);
+        clients[conn.connectionId] = new PlayerData();        
     }
 
-    public override void OnClientConnect(NetworkConnection conn)
+    public override void OnServerDisconnect(NetworkConnection conn)
     {
-        base.OnClientConnect(conn);
-
-        AlertWindow.StaticHide();
-        //Game.ShowLobbyGUI();
-        //Game.ShowGameGUI();        
+        base.OnServerDisconnect(conn);
+        clients.Remove(conn.connectionId);
     }
 
     public override void OnStartClient(NetworkClient client)
     {
-        base.OnStartClient(client);
-
-        Message.RegisterClientHandlers(client);                
-    }
-
-    public override void OnStopClient()
-    {
-        base.OnStopClient();        
-    }
+        base.OnStartClient(client);        
+        Message.RegisterClientHandlers(client);        
+    }    
 
     public override void OnClientDisconnect(NetworkConnection conn)
     {

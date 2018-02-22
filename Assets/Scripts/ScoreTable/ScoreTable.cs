@@ -9,11 +9,6 @@ public class ScoreTable : MonoBehaviour
 {
     private static ScoreTable singleton;
 
-    public static void Init()
-    {
-        //Utils.DestroyAllChildren(singleton.PlayerListVBox.gameObject);
-    }
-
     public static void Toggle(bool show)
     {
         Utils.SetActive(singleton.gameObject, show);
@@ -69,8 +64,9 @@ public class ScoreTable : MonoBehaviour
     private Dictionary<GamePlayer, ScoreTableItem> players = new Dictionary<GamePlayer, ScoreTableItem>();
 
     private void Awake()
-    {        
-        Utils.CreateSingleton(ref singleton, this);
+    {
+        //Utils.CreateSingleton(ref singleton, this);
+        singleton = this;
     }
 
     private void addPlayer(GamePlayer gamePlayer, int kills, int deaths, int score)

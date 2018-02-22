@@ -107,10 +107,16 @@ public static class Game
 
     public static void StartGameServer()
     {
-        SceneManager.ChangeSceneServer(SceneEnum.Prostredi);
         //if (TrySwitchLobbyPlayersForGamePlayersServer())
+        //{
+
+        //}
+        
+        SceneManager.ChangeSceneServer(SceneEnum.Prostredi);
+
+        //if ()
         //{            
-            //StartGameMessage.SendToAll();            
+        //StartGameMessage.SendToAll();            
         //}        
     }
 

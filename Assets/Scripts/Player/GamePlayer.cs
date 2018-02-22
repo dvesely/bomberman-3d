@@ -18,7 +18,7 @@ public class GamePlayer : NetworkBehaviour
     public const float MAX_PLANT_DISTANCE = 4f;
 
     const int MIN_DISTACE_OF_OTHER_PLAYER_FOR_RESPAWN = 1;
-    const int RESPAWN_AFTER_DEATH = 1;//seconds
+    const int RESPAWN_AFTER_DEATH = 3;//seconds
 
     private static readonly System.Random SpawnRadom = new System.Random();
 
@@ -1160,11 +1160,12 @@ void Update () {
 
     private void RespawnTimer(int second)
     {
-        AlertWindow.ShowBottom("RESPAWN za "+second+" sec.");
+        GameGUI.ShowRespawnTimer(true);
+        GameGUI.SetRespawnTimer(second);        
 
         if (second == 0)
         {
-            AlertWindow.CloseBottom();
+            GameGUI.ShowRespawnTimer(false);
         }
     }
     #endregion;  

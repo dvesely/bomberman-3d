@@ -6,5 +6,12 @@ using UnityEngine;
 
 public class AlertContainer : MonoBehaviour
 {
+    private static AlertContainer Singleton;
 
+    public AlertWindow alertBottom;
+
+    private void Awake()
+    {
+        Utils.CreateSingleton(ref Singleton, this, true);
+    }
 }

@@ -36,7 +36,7 @@ public class LobbyPlayer : NetworkBehaviour
         if (isLocalPlayer)
         {
             InitLocalPlayer();
-            //CmdSetReady(true);
+            CmdSetReady(true);
         }
 
         SwapButtonAndText(isLocalPlayer);
@@ -54,7 +54,7 @@ public class LobbyPlayer : NetworkBehaviour
     }
 
     private void InitHost()
-    {   
+    {
         LobbyController.InitStartGameButton(Game.StartGameServer);
         LobbyController.AddRemovePlayerListener(RefreshStartGameButtonServer);
         LobbyController.AddNewPlayerListener(RefreshStartGameButtonServer);
@@ -134,9 +134,9 @@ public class LobbyPlayer : NetworkBehaviour
         return LobbyController.Players().All(x => x.IsReady);
     }
 
-    private void OnDestroy()
-    {
-        if (gameObject != null)
-            OnRemove();
-    }
+    //private void OnDestroy()
+    //{
+    //    if (gameObject != null && !isServer)
+    //        OnRemove();
+    //}
 }

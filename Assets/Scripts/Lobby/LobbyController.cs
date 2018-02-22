@@ -36,8 +36,9 @@ public class LobbyController : MonoBehaviour
     public static void InitStartGameButton(UnityAction handler)
     {
         SetInteractableStartButton(false);
-        Utils.SetActive(Singleton.StartGame, true);
+        Utils.SetActive(Singleton.StartGame, true);        
         Singleton.StartGame.onClick.AddListener(handler);
+        
     }
 
     public static void HideStartGameButton()
@@ -46,7 +47,7 @@ public class LobbyController : MonoBehaviour
     }
 
     public static void SetInteractableStartButton(bool value)
-    {
+    {        
         Singleton.StartGame.interactable = value;
     }
 
@@ -66,12 +67,11 @@ public class LobbyController : MonoBehaviour
     private event Action OnRemovePlayer = delegate { };
     private event Action OnAddPlayer = delegate { };
 
-    private List<LobbyPlayer> players = new List<LobbyPlayer>();
-    
+    private List<LobbyPlayer> players = new List<LobbyPlayer>();    
 
     private void Awake()
     {
-        Utils.CreateSingleton(ref _singleton, this);
+        _singleton = this;
         
         StartGame = Utils.FindComponentByName<Button>("StartGameButton");
         PlayerListTransform = Utils.FindComponentByName<Transform>("PlayerList");
@@ -88,6 +88,7 @@ public class LobbyController : MonoBehaviour
     {
         player.OnRemove += () =>
         {
+            print("REMOVE PLAYER");
             players.Remove(player);
             OnRemovePlayer();
         };
