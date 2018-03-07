@@ -2,7 +2,7 @@
 using UnityEngine.UI;
 using UnityEngine.Networking;
 using System.Collections.Generic;
-using Inventory;
+using CustomInventory;
 using System;
 using System.Collections;
 using System.Linq;
@@ -118,6 +118,7 @@ public class GamePlayer : NetworkBehaviour
     public float plantDistance = 2.0f;    
     
     public Player Player { get { return _player; } }
+    public int Health { get { return _healthServer; } }
 
     public uint MinRangeServer
     {
@@ -148,6 +149,11 @@ public class GamePlayer : NetworkBehaviour
         {
             return inventory.Current.Data;
         }
+    }
+
+    public Inventory Inventory
+    {
+        get { return inventory; }
     }
 
     public bool IsDeadServer
@@ -197,7 +203,7 @@ public class GamePlayer : NetworkBehaviour
     private Camera playerCamera;    
     private CharacterController charController;    
     //private CharacterMovement characterMovement;
-    private Inventory.Inventory inventory;
+    private CustomInventory.Inventory inventory;
     private Player _player;
     private Animator animator;
     private NetworkAnimator netAnimator;
@@ -276,10 +282,8 @@ public class GamePlayer : NetworkBehaviour
         activeCamera = playerCamera;
         charController = GetComponentInChildren<CharacterController>(true);
         //characterMovement = GetComponent<CharacterMovement>();
-
-        //OnChangeCanPlantBomb += GameGUI.SetCrosshairColor;
-        CanPlantBombLocal = false;        
-        //InitGameGUI();
+        
+        CanPlantBombLocal = false;                
         InitInventoryLocal();        
         OnInitLocalPlayer();
     }    
@@ -298,7 +302,7 @@ public class GamePlayer : NetworkBehaviour
 
         if (isLocalPlayer)
         {
-            InitGameGUI();            
+            GameGUI.Init(this);        
         }
         else
         {
@@ -350,7 +354,7 @@ public class GamePlayer : NetworkBehaviour
         playerKills = new Dictionary<NetworkInstanceId, uint>();
         buffsServer = new Dictionary<DurationAbility, DurationAbilityController>(new DurationAbilityComparer());
 
-        inventory = new Inventory.Inventory();
+        inventory = new CustomInventory.Inventory();
 
         inventory.OnRemoveItem += (item) =>
         {
@@ -358,53 +362,10 @@ public class GamePlayer : NetworkBehaviour
         };
     }
 
-    private void InitGameGUI()
-    {
-        //GameGUI.InitHealth(_healthServer, MAX_HEALTH);
-        //GameGUI.SetScore(_scoreServer);
-
-        //Player.ChangeNicknameEvent += GameGUI.SetPlayerName;        
-        //OnChangeHealth += GameGUI.SetHealth;
-        //OnChangeScore += GameGUI.SetScore;
-
-        //Player.ChangeMuteEvent += (value) =>
-        //{
-        //    print("OK");
-        //    AudioListener.pause = value;
-        //    //CanvasController.ShowMuteIcon(value);
-        //    GameGUI.ShowMuteIcon(value);
-        //};
-    }    
-
     private void InitInventoryLocal()
     {
         if (!isServer)
-            inventory = new Inventory.Inventory();
-
-        //inventory.ChangeCurrent += (obj, evt) =>
-        //{
-        //    var item = inventory.Current;
-        //    var data = item.Data;
-
-        //    int count = item.Count;
-            
-        //    GameGUI.SetAmmo(count);
-        //    GameGUI.SetInventoryItem(data);
-        //};
-        //inventory.ChangeCurrentCount += (item) =>
-        //{
-        //    int count = item.Count;
-            
-        //    GameGUI.SetAmmo(count);
-        //};
-
-        //var current = inventory.Current;
-
-        //if (current != null)
-        //{
-        //    GameGUI.SetInventoryItem(current.Data);
-        //    GameGUI.SetAmmo(current.Count);
-        //}
+            inventory = new CustomInventory.Inventory();
     }
 
     private void InitAnimator()
@@ -579,7 +540,7 @@ public class GamePlayer : NetworkBehaviour
 
     public void AddToInventoryServer(Bomb bomb)
     {
-        AddToInventoryServer(bomb, Inventory.Inventory.COUNT_INFINITE);
+        AddToInventoryServer(bomb, Inventory.COUNT_INFINITE);
     }
 
     public void AddToInventoryServer(Bomb bomb, int count)
@@ -1375,6 +1336,8 @@ void Update () {
     private void OnChangeHealthHook(int amount)
     {
         OnChangeHealth(amount);
+        if (!isServer)
+            _healthServer = amount;
     }
 
     private void OnChangeKillsHook(int kills)

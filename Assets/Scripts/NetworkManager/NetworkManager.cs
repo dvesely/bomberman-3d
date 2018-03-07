@@ -53,15 +53,14 @@ public class NetworkManager : UnityEngine.Networking.NetworkManager
     void Awake()
     {        
         Utils.CreateSingleton(ref _singleton, this, true);
-
-        SceneManager.Init();
-        autoCreatePlayer = true;
+        autoCreatePlayer = false;
         //dontDestroyOnLoad = true;
     }
 
     private void Start()
     {
         SpawnablePrefabs.Init();
+        SceneManager.Init();
     }
 
     public override void OnServerSceneChanged(string sceneName)
@@ -76,10 +75,16 @@ public class NetworkManager : UnityEngine.Networking.NetworkManager
         var playerPrefab = SceneManager.GetPlayerPrefabByCurrentScene();
 
         var player = Instantiate(playerPrefab);
-
+        
         NetworkServer.AddPlayerForConnection(conn, player.gameObject, playerControllerId);
 
-        Debug.LogFormat("PlayerAdd: conn: {0} ____ controllerID: {1}", conn, playerControllerId);
+        //Debug.LogFormat("PlayerAdd: conn: {0} ____ controllerID: {1}", conn, playerControllerId);
+    }
+
+    public override void OnClientSceneChanged(NetworkConnection conn)
+    {
+        //base.OnClientSceneChanged(conn);
+        SetReadyAndAddPlayer(conn);
     }
 
     public override void OnStartHost()
@@ -111,7 +116,13 @@ public class NetworkManager : UnityEngine.Networking.NetworkManager
     {
         base.OnStartClient(client);        
         Message.RegisterClientHandlers(client);        
-    }    
+    }
+
+    public override void OnClientConnect(NetworkConnection conn)
+    {
+        base.OnClientConnect(conn);                
+        SetReadyAndAddPlayer(conn);
+    }
 
     public override void OnClientDisconnect(NetworkConnection conn)
     {
@@ -136,5 +147,14 @@ public class NetworkManager : UnityEngine.Networking.NetworkManager
     {
         AlertWindow.StaticHide();
         AlertWindow.Show("Server nebyl nalezen.");        
+    }
+
+    private void SetReadyAndAddPlayer(NetworkConnection conn)
+    {
+        print("ADdd aplyer");
+        if (!ClientScene.ready)
+            ClientScene.Ready(conn);
+
+        ClientScene.AddPlayer(0);
     }
 }

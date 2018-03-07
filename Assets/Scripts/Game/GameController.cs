@@ -39,7 +39,8 @@ public class GameController : NetworkBehaviour
 
     private void Awake()
     {
-        Utils.CreateSingleton(ref singleton, this);  
+        //Utils.CreateSingleton(ref singleton, this);  
+        singleton = this;
     }    
 
     private void InitServer()

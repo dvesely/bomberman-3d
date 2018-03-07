@@ -12,6 +12,56 @@ public class GameGUI : MonoBehaviour
 
     #region Static
 
+    public static void Init(GamePlayer player)
+    {
+        var inventory = player.Inventory;
+
+        //InitHealth(player. GamePlayer.MAX_HEALTH)
+        //GameGUI.InitHealth(_healthServer, MAX_HEALTH);
+        //GameGUI.SetScore(_scoreServer);
+
+        player.Player.ChangeNicknameEvent += SetPlayerName;
+        player.OnChangeHealth += SetHealth;
+        player.OnChangeScore += SetScore;
+        player.OnChangeCanPlantBomb += SetCrosshairColor;
+
+        player.Player.ChangeMuteEvent += (value) =>
+        {
+            AudioListener.pause = value;
+            //CanvasController.ShowMuteIcon(value);
+            ShowMuteIcon(value);
+        };
+
+        inventory.ChangeCurrent += (obj, evt) =>
+        {
+            var item = inventory.Current;
+            var data = item.Data;
+
+            int count = item.Count;
+
+            SetAmmo(count);
+            SetInventoryItem(data);
+        };
+
+        inventory.ChangeCurrentCount += (item) =>
+        {
+            int count = item.Count;
+
+            SetAmmo(count);
+        };
+
+        //init
+        InitHealth(player.Health, GamePlayer.MAX_HEALTH);
+
+        var current = inventory.Current;
+
+        if (current != null)
+        {
+            SetInventoryItem(current.Data);
+            SetAmmo(current.Count);
+        }
+    }
+
     public static void Show()
     {
         singleton.Show(true);

@@ -2,7 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 
-namespace Inventory
+namespace CustomInventory
 {
     public class Inventory : Inventory<InventoryItem>
     {

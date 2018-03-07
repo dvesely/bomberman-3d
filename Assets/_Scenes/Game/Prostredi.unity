@@ -9384,6 +9384,66 @@ Prefab:
       propertyPath: m_SizeDelta.y
       value: 20.058996
       objectReference: {fileID: 0}
+    - target: {fileID: 224817213976742534, guid: 337bbd1edf317514f861b8500184b30d,
+        type: 2}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 224817213976742534, guid: 337bbd1edf317514f861b8500184b30d,
+        type: 2}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 224817213976742534, guid: 337bbd1edf317514f861b8500184b30d,
+        type: 2}
+      propertyPath: m_AnchoredPosition.x
+      value: 250
+      objectReference: {fileID: 0}
+    - target: {fileID: 224817213976742534, guid: 337bbd1edf317514f861b8500184b30d,
+        type: 2}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 224817213976742534, guid: 337bbd1edf317514f861b8500184b30d,
+        type: 2}
+      propertyPath: m_SizeDelta.x
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 224817213976742534, guid: 337bbd1edf317514f861b8500184b30d,
+        type: 2}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 224558489338569160, guid: 337bbd1edf317514f861b8500184b30d,
+        type: 2}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 224558489338569160, guid: 337bbd1edf317514f861b8500184b30d,
+        type: 2}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 224558489338569160, guid: 337bbd1edf317514f861b8500184b30d,
+        type: 2}
+      propertyPath: m_AnchoredPosition.x
+      value: 250
+      objectReference: {fileID: 0}
+    - target: {fileID: 224558489338569160, guid: 337bbd1edf317514f861b8500184b30d,
+        type: 2}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 224558489338569160, guid: 337bbd1edf317514f861b8500184b30d,
+        type: 2}
+      propertyPath: m_SizeDelta.x
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 224558489338569160, guid: 337bbd1edf317514f861b8500184b30d,
+        type: 2}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 100100000, guid: 337bbd1edf317514f861b8500184b30d, type: 2}
   m_IsPrefabParent: 0
