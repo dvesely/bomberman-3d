@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using UnityEngine;
 using UnityEngine.Networking;
 
 public class Message
@@ -16,6 +17,7 @@ public class Message
         CloseAlert,
         PlayClip,
         PlayerName,
+        Disconnect,
     }
 
     public static short SetParent = (int)Type.SetParent;
@@ -27,6 +29,8 @@ public class Message
     public static short PlayClip = (int)Type.PlayClip;
     public static short PlayerName = (int)Type.PlayerName;
 
+    public static short Disconnect = (int)Type.Disconnect;
+
     public static void RegisterClientHandlers(NetworkClient client)
     {
         client.RegisterHandler(StartGame, StartGameMessage.Handler);
@@ -34,11 +38,36 @@ public class Message
         client.RegisterHandler(Alert, AlertMessage.Handler);
         client.RegisterHandler(CloseAlert, AlertMessage.CloseAlertHandler);
         client.RegisterHandler(PlayClip, PlayClipMessage.Handler);
+
+        client.RegisterHandler(Disconnect, OnDisconnect);
         //client.RegisterHandler(PlayerName, PlayerDataMessage.PlayerNameHandler);
     }
 
     public static void RegisterServerHandlers()
     {
         NetworkServer.RegisterHandler(PlayerName, PlayerDataMessage.ChangeNameHandler);
+    }
+
+    private static void OnDisconnect(NetworkMessage netMsg)
+    {
+        DisconnectMessage msg = netMsg.ReadMessage<DisconnectMessage>();
+        string message;
+
+        switch (msg.reason)
+        {
+            case DisconnectReason.FullServer:
+                message = "Server je plný.";
+                break;
+            default:
+                message = "Byl jste odpojen ze serveru.";
+                break;
+        }
+
+        if (msg.isHost)
+            NetworkManager.Singleton.StopHost();
+        else
+            NetworkManager.Singleton.StopClient();
+
+        AlertWindow.Show(message);
     }
 }

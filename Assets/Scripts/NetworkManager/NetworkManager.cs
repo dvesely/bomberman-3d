@@ -6,6 +6,8 @@ using UnityEngine.Networking;
 
 public class NetworkManager : UnityEngine.Networking.NetworkManager
 {
+    const int MAX_CONNECTIONS = 2;
+
     private static NetworkManager _singleton;
 
     public static bool IsServer
@@ -46,14 +48,17 @@ public class NetworkManager : UnityEngine.Networking.NetworkManager
         }
     }
 
-    private Dictionary<int, PlayerData> clients;
+    private Dictionary<int, PlayerData> clients;    
     //public event Action OnCreateServer = delegate { };
     
+
 
     void Awake()
     {        
         Utils.CreateSingleton(ref _singleton, this, true);
         autoCreatePlayer = false;
+
+        maxConnections = MAX_CONNECTIONS;
         //dontDestroyOnLoad = true;
     }
 
@@ -63,22 +68,19 @@ public class NetworkManager : UnityEngine.Networking.NetworkManager
         SceneManager.Init();
     }
 
-    public override void OnServerSceneChanged(string sceneName)
+    #region "Client methods"
+    public override void OnStartClient(NetworkClient client)
     {
-        base.OnServerSceneChanged(sceneName);
-        SceneManager.OnServerSceneChanged(sceneName);
+        base.OnStartClient(client);
+        Message.RegisterClientHandlers(client);
     }
 
-    public override void OnServerAddPlayer(NetworkConnection conn, short playerControllerId)
+    public override void OnClientConnect(NetworkConnection conn)
     {
-        //base.OnServerAddPlayer(conn, playerControllerId);
-        var playerPrefab = SceneManager.GetPlayerPrefabByCurrentScene();
-
-        var player = Instantiate(playerPrefab);
-        
-        NetworkServer.AddPlayerForConnection(conn, player.gameObject, playerControllerId);
-
-        //Debug.LogFormat("PlayerAdd: conn: {0} ____ controllerID: {1}", conn, playerControllerId);
+        //base.OnClientConnect(conn);
+        //SetReadyAndAddPlayer(conn);
+        if (NetworkServer.connections.Count >= maxConnections)
+            DisconnectFromServer(conn, DisconnectReason.FullServer);
     }
 
     public override void OnClientSceneChanged(NetworkConnection conn)
@@ -87,11 +89,33 @@ public class NetworkManager : UnityEngine.Networking.NetworkManager
         SetReadyAndAddPlayer(conn);
     }
 
+    public override void OnClientDisconnect(NetworkConnection conn)
+    {
+        print("CLIENT DISCONNECT");
+        if (IsServer)
+        {
+            StopHost();
+            //Server.Clear();
+        }
+        else
+        {
+            StopClient();
+            //Server.removePlayer(conn);
+        }
+
+        if (conn.lastError == NetworkError.Timeout)
+        {
+            OnTimeout();
+        }
+    }
+
+    #endregion
+
+    #region "Server methods"
     public override void OnStartHost()
     {
-        base.OnStartHost();
-
-        Player.InitPlayersServer();        
+        base.OnStartHost();        
+        Player.InitPlayersServer();
     }
 
     public override void OnStartServer()
@@ -106,42 +130,42 @@ public class NetworkManager : UnityEngine.Networking.NetworkManager
         clients[conn.connectionId] = new PlayerData();        
     }
 
+    //onStartClient - Client Region
+    //onClientConnect - Client Region
+
+    public override void OnServerSceneChanged(string sceneName)
+    {
+        base.OnServerSceneChanged(sceneName);
+        SceneManager.OnServerSceneChanged(sceneName);
+    }
+
+    public override void OnServerReady(NetworkConnection conn)
+    {
+        base.OnServerReady(conn);
+    }
+
+    public override void OnServerAddPlayer(NetworkConnection conn, short playerControllerId)
+    {
+        //base.OnServerAddPlayer(conn, playerControllerId);
+        var playerPrefab = SceneManager.GetPlayerPrefabByCurrentScene();
+
+        var player = Instantiate(playerPrefab);
+
+        NetworkServer.AddPlayerForConnection(conn, player.gameObject, playerControllerId);
+
+        //Debug.LogFormat("PlayerAdd: conn: {0} ____ controllerID: {1}", conn, playerControllerId);
+    }
+
+    //onClientSceneChanged - Client Region
+
     public override void OnServerDisconnect(NetworkConnection conn)
     {
         base.OnServerDisconnect(conn);
         clients.Remove(conn.connectionId);
+        print("SERVER DISCONNECT");
     }
 
-    public override void OnStartClient(NetworkClient client)
-    {
-        base.OnStartClient(client);        
-        Message.RegisterClientHandlers(client);        
-    }
-
-    public override void OnClientConnect(NetworkConnection conn)
-    {
-        base.OnClientConnect(conn);                
-        SetReadyAndAddPlayer(conn);
-    }
-
-    public override void OnClientDisconnect(NetworkConnection conn)
-    {
-        if (IsServer)
-        {
-            StopHost();
-            //Server.Clear();
-        }
-        else
-        {
-            StopClient();
-            //Server.removePlayer(conn);
-        }        
-
-        if (conn.lastError == NetworkError.Timeout)
-        {
-            OnTimeout();            
-        }             
-    }
+    #endregion
 
     private void OnTimeout()
     {
@@ -149,9 +173,15 @@ public class NetworkManager : UnityEngine.Networking.NetworkManager
         AlertWindow.Show("Server nebyl nalezen.");        
     }
 
+    private void DisconnectFromServer(NetworkConnection conn, DisconnectReason reason)
+    {
+        DisconnectMessage.SendToClient(conn, reason);        
+    }
     private void SetReadyAndAddPlayer(NetworkConnection conn)
     {
+        if (!conn.isConnected) return;
         print("ADdd aplyer");
+
         if (!ClientScene.ready)
             ClientScene.Ready(conn);
 

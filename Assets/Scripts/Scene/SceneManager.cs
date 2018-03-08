@@ -23,7 +23,8 @@ public static class SceneManager
     public static void Init()
     {
         Debug.Log("Init Server Scene");
-        CurrentScene = Utils.EnumValue<SceneEnum>(NetworkManager.Singleton.onlineScene);        
+        CurrentScene =  Utils.EnumValue<SceneEnum>(NetworkManager.Singleton.onlineScene);
+        //ChangeSceneServer(CurrentScene);
     }
 
     public static void OnServerSceneChanged(string sceneName)
@@ -38,8 +39,7 @@ public static class SceneManager
     public static void ChangeSceneServer(SceneEnum scene)
     {
         //NetworkServer.ClearLocalObjects();
-        CurrentScene = scene;
-        Debug.Log("ChangeSceneServer: " + CurrentScene);
+        Debug.Log("ChangeSceneServer: " + scene);
         //Player.TrySwitchLocalPlayersAndGamePlayersServer(PlayerEnum.Loading);
         //foreach (var conn in NetworkServer.connections)
         //{
@@ -55,7 +55,12 @@ public static class SceneManager
         }
 
         NetworkManager.Singleton.playerPrefab = Prefab.Load<GamePlayer>("player/gameplayer").gameObject;
-        NetworkManager.Singleton.ServerChangeScene(scene.ToString());        
+
+        if (scene != CurrentScene)
+        {
+            NetworkManager.Singleton.ServerChangeScene(scene.ToString());
+            CurrentScene = scene;
+        }
     }
 
     public static Player GetPlayerPrefabByCurrentScene()

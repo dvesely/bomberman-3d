@@ -68,7 +68,7 @@ public class AlertWindow : MonoBehaviour
     {
         var alert = Prefab.Instantiate<AlertWindow>("alert/Alert");
 
-        CanvasController.AddUI(alert.gameObject);
+        AlertContainer.AddAlert(alert);
 
         alert.SetText(text);
         alert.SetActiveCloseButton(closeable);
@@ -79,7 +79,7 @@ public class AlertWindow : MonoBehaviour
         }
 
         return alert;
-    }    
+    }
 
     public Text Text;
     public Button CloseButton;
