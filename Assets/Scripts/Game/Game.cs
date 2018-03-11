@@ -74,6 +74,7 @@ public static class Game
     {
         HideAll();
         AlertWindow.StaticShow("Vytváření lobby...");
+        NetworkServer.Reset();
         NetworkManager.Singleton.StartHost();
     }
 

@@ -15,6 +15,14 @@ public class NetworkManager : UnityEngine.Networking.NetworkManager
         get { return NetworkServer.active; }
     }
 
+    public static void SetReadyAndAddPlayer(NetworkConnection conn)
+    {
+        if (!ClientScene.ready)
+            ClientScene.Ready(conn);
+
+        ClientScene.AddPlayer(0);
+    }
+
     public static string GetPlayerNameServer(NetworkConnection conn)
     {
         Debug.LogFormat("GetPlayerNameServer: {0}", conn);
@@ -77,21 +85,20 @@ public class NetworkManager : UnityEngine.Networking.NetworkManager
 
     public override void OnClientConnect(NetworkConnection conn)
     {
+        if (!clients.ContainsKey(conn.connectionId)) return;
         //base.OnClientConnect(conn);
-        //SetReadyAndAddPlayer(conn);
-        if (NetworkServer.connections.Count >= maxConnections)
-            DisconnectFromServer(conn, DisconnectReason.FullServer);
+        SetReadyAndAddPlayer(conn);        
     }
 
     public override void OnClientSceneChanged(NetworkConnection conn)
     {
         //base.OnClientSceneChanged(conn);
+
         SetReadyAndAddPlayer(conn);
     }
 
     public override void OnClientDisconnect(NetworkConnection conn)
     {
-        print("CLIENT DISCONNECT");
         if (IsServer)
         {
             StopHost();
@@ -126,8 +133,16 @@ public class NetworkManager : UnityEngine.Networking.NetworkManager
 
     public override void OnServerConnect(NetworkConnection conn)
     {
-        base.OnServerConnect(conn);
-        clients[conn.connectionId] = new PlayerData();        
+        base.OnServerConnect(conn);       
+
+        if (NetworkServer.connections.Count >= maxConnections)
+        {
+            DisconnectFromServer(conn, DisconnectReason.FullServer);
+            return;
+        }
+            
+
+        clients[conn.connectionId] = new PlayerData();
     }
 
     //onStartClient - Client Region
@@ -176,15 +191,5 @@ public class NetworkManager : UnityEngine.Networking.NetworkManager
     private void DisconnectFromServer(NetworkConnection conn, DisconnectReason reason)
     {
         DisconnectMessage.SendToClient(conn, reason);        
-    }
-    private void SetReadyAndAddPlayer(NetworkConnection conn)
-    {
-        if (!conn.isConnected) return;
-        print("ADdd aplyer");
-
-        if (!ClientScene.ready)
-            ClientScene.Ready(conn);
-
-        ClientScene.AddPlayer(0);
     }
 }
