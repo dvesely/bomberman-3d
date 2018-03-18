@@ -21,7 +21,7 @@ public class LobbyController : MonoBehaviour
     
     private void OnGUI()
     {
-        GUI.Label(new Rect(150, 150, 200, 50), players.Count.ToString());
+        //GUI.Label(new Rect(150, 150, 200, 50), players.Count.ToString());
     }
 
     public static void AddPlayer(LobbyPlayer player)
