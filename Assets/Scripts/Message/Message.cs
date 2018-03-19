@@ -58,6 +58,9 @@ public class Message
             case DisconnectReason.FullServer:
                 message = "Server je plný.";
                 break;
+            case DisconnectReason.Kicked:
+                message = "Byl jste vyhozen ze serveru.";
+                break;
             default:
                 message = "Byl jste odpojen ze serveru.";
                 break;

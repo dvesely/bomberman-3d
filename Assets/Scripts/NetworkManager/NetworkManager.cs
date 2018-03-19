@@ -6,7 +6,7 @@ using UnityEngine.Networking;
 
 public class NetworkManager : UnityEngine.Networking.NetworkManager
 {
-    const int MAX_CONNECTIONS = 2;
+    const int MAX_CONNECTIONS = 3;
 
     private static NetworkManager _singleton;
 
@@ -65,9 +65,6 @@ public class NetworkManager : UnityEngine.Networking.NetworkManager
     {        
         Utils.CreateSingleton(ref _singleton, this, true);
         autoCreatePlayer = false;
-
-        maxConnections = MAX_CONNECTIONS;
-        //dontDestroyOnLoad = true;
     }
 
     private void Start()
@@ -85,7 +82,7 @@ public class NetworkManager : UnityEngine.Networking.NetworkManager
 
     public override void OnClientConnect(NetworkConnection conn)
     {
-        if (!clients.ContainsKey(conn.connectionId)) return;
+        //if (!clients.ContainsKey(conn.connectionId)) return;
         //base.OnClientConnect(conn);
         SetReadyAndAddPlayer(conn);        
     }
@@ -135,7 +132,7 @@ public class NetworkManager : UnityEngine.Networking.NetworkManager
     {
         base.OnServerConnect(conn);       
 
-        if (NetworkServer.connections.Count >= maxConnections)
+        if (NetworkServer.connections.Count > MAX_CONNECTIONS)
         {
             DisconnectFromServer(conn, DisconnectReason.FullServer);
             return;

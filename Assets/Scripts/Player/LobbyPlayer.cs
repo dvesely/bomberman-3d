@@ -21,6 +21,8 @@ public class LobbyPlayer : NetworkBehaviour
     public Button ReadyButton;
     public Text ReadyStatus;
 
+    public Button KickButton;
+
     public event Action OnRemove = delegate { };
 
     [SyncVar(hook = "OnChangeReadyHook")]
@@ -39,6 +41,8 @@ public class LobbyPlayer : NetworkBehaviour
             CmdSetReady(true);
         }
 
+        InitKickButton();
+
         SwapButtonAndText(isLocalPlayer);
         UpdateReadyText(isReadyServer);
     }
@@ -51,6 +55,15 @@ public class LobbyPlayer : NetworkBehaviour
             HideStartGameButton();
 
         ReadyButton.onClick.AddListener(ToggleReady);
+    }
+
+    private void InitKickButton()
+    {
+        KickButton.gameObject.SetActive(isServer && !isLocalPlayer);
+
+        if (!KickButton.gameObject.activeSelf) return;
+
+        KickButton.onClick.AddListener( () => KickPlayerServer(connectionToClient) );
     }
 
     private void InitHost()
@@ -86,6 +99,11 @@ public class LobbyPlayer : NetworkBehaviour
 
         RefreshStartGameButtonServer();
     }   
+
+    private void KickPlayerServer(NetworkConnection conn)
+    {
+        DisconnectMessage.SendToClient(conn, DisconnectReason.Kicked);
+    }
 
     private void SwapButtonAndText(bool showButton)
     {
