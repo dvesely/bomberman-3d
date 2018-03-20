@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using UnityEngine;
 using UnityEngine.Networking;
+using UnityEngine.SceneManagement;
 
 public enum SceneEnum
 {
@@ -16,30 +17,41 @@ public static class SceneManager
 {
     public static event Action<SceneEnum> ServerSceneChangeEvent = delegate { };
     
-    public static SceneEnum CurrentScene { get; private set; }
-    
+    public static SceneEnum CurrentSceneServer { get; private set; }
+    public static SceneEnum CurrentSceneLocal { get; private set; }
+            
     public static Dictionary<NetworkConnection, short> controllers = new Dictionary<NetworkConnection, short>();
+
+    //public static event Action<Scene, LoadSceneMode> OnLoadedLocal;
+    //public static event Action<Scene> OnUnloadedLocal;
 
     public static void Init()
     {
-        Debug.Log("Init Server Scene");
-        CurrentScene =  Utils.EnumValue<SceneEnum>(NetworkManager.Singleton.onlineScene);
+        CurrentSceneServer =  NetworkManager.Singleton.onlineScene.ToSceneEnum();
         //ChangeSceneServer(CurrentScene);
+    }
+
+    public static void InitEvents()
+    {
+        UnityEngine.SceneManagement.SceneManager.sceneLoaded += (scene, mode) =>
+        {
+            CurrentSceneLocal = scene.ToSceneEnum();            
+        };
     }
 
     public static void OnServerSceneChanged(string sceneName)
     {
         var sceneType = Utils.EnumValue<SceneEnum>(sceneName);
         //NetworkManager.DestroyAllPlayers();
-        Debug.Log("OnServerSceneChanged: "+CurrentScene);
-        CurrentScene = sceneType;
+        //Debug.Log("OnServerSceneChanged: "+CurrentSceneServer);
+        CurrentSceneServer = sceneType;
         ServerSceneChangeEvent(sceneType);
     }
 
     public static void ChangeSceneServer(SceneEnum scene)
     {
         //NetworkServer.ClearLocalObjects();
-        Debug.Log("ChangeSceneServer: " + scene);
+        //Debug.Log("ChangeSceneServer: " + scene);
         //Player.TrySwitchLocalPlayersAndGamePlayersServer(PlayerEnum.Loading);
         //foreach (var conn in NetworkServer.connections)
         //{
@@ -56,26 +68,25 @@ public static class SceneManager
 
         NetworkManager.Singleton.playerPrefab = Prefab.Load<GamePlayer>("player/gameplayer").gameObject;
 
-        if (scene != CurrentScene)
+        if (scene != CurrentSceneServer)
         {
             NetworkManager.Singleton.ServerChangeScene(scene.ToString());
-            CurrentScene = scene;
+            CurrentSceneServer = scene;
         }
     }
 
     public static Player GetPlayerPrefabByCurrentScene()
     {
         Player prefab;        
-        Debug.Log(CurrentScene);
 
-        switch (CurrentScene)
+        switch (CurrentSceneServer)
         {
             case SceneEnum.Lobby:
                 return Player.Load(PlayerEnum.Lobby);
             case SceneEnum.Prostredi:
                 return Player.Load(PlayerEnum.Game);
             default:
-                throw new NotImplementedException(string.Format("Pro scenu '{0}' jeste neni nastavena prefab.", CurrentScene));
+                throw new NotImplementedException(string.Format("Pro scenu '{0}' jeste neni nastavena prefab.", CurrentSceneServer));
         }        
     }
 
@@ -89,5 +100,15 @@ public static class SceneManager
     private static void ChangeSceneClient(string sceneName)
     {
         UnityEngine.SceneManagement.SceneManager.LoadScene(sceneName);
+    }
+
+    public static SceneEnum ToSceneEnum(this Scene scene)
+    {
+        return scene.name.ToSceneEnum();
+    }
+
+    public static SceneEnum ToSceneEnum(this string sceneName)
+    {
+        return Utils.EnumValue<SceneEnum>(sceneName);
     }
 }
