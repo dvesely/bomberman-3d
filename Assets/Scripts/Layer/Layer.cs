@@ -4,10 +4,12 @@ using System.Linq;
 using System.Text;
 using UnityEngine;
 
-public enum LayerEnum { LocalPlayer, RemotePlayer, Default, Wall, Ground }
+public enum LayerEnum { LocalPlayer, RemotePlayer, SpectatorPlayer, Default, Wall, Ground }
 
 public class Layer
 {
+    public const int EVERYTHING_LAYER_MASK = -1;
+
     public static string GetLayerName(GameObject go)
     {
         return LayerMask.LayerToName(go.layer);

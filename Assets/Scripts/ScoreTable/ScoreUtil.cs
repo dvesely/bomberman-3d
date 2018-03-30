@@ -7,7 +7,7 @@ public enum ScoreType
     DEATH
 }
 
-public class Score
+public class ScoreUtil
 {
     public static int ToNumber(ScoreType scoreType)
     {

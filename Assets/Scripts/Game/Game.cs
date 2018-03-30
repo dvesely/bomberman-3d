@@ -25,6 +25,8 @@ public static class Game
         }
     }
 
+    public static bool IsGameStarted { get; private set; }
+
     //public static Player[] Players { get { return GameController.Singleton.GetPlayers(); } }
     //public static GamePlayer GamePlayer(NetworkInstanceId netId)
     //{
@@ -32,7 +34,7 @@ public static class Game
     //}
 
     private static bool pause;
-    private static bool gameOver;    
+    private static bool gameOver;
     
     //public static void ShowGameGUI()
     //{
@@ -106,13 +108,26 @@ public static class Game
         gameOver = false;
     }
 
+    public static void StartServer()
+    {
+        IsGameStarted = false;
+        SceneManager.Init();
+        Message.RegisterServerHandlers();
+        Player.InitPlayersServer();
+    }
+
+    public static void StopServer()
+    {
+        IsGameStarted = false;
+    }
+
     public static void StartGameServer()
     {
         //if (TrySwitchLobbyPlayersForGamePlayersServer())
         //{
 
         //}
-        
+        IsGameStarted = true;
         SceneManager.ChangeSceneServer(SceneEnum.Prostredi);
 
         //if ()
@@ -143,7 +158,8 @@ public static class Game
 
     public static void RemovePlayer(GamePlayer player)
     {
-        GameController.Singleton.RemovePlayer(player);
+        if (GameController.Singleton != null)
+            GameController.Singleton.RemovePlayer(player);
     }
 
     //public static void ToggleGameMenu()

@@ -19,4 +19,6 @@ public static class Keymap
     public static string SwitchCamera = "1";
 
     public static string Mute = "m";
+
+    public static string SpecatorNextPlayer = "o";
 }

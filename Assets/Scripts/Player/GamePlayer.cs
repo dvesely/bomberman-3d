@@ -10,17 +10,15 @@ using System.Linq;
 [RequireComponent(typeof(Player), typeof(CharacterController), typeof(AudioSource))]
 public class GamePlayer : NetworkBehaviour
 {
-    public const float BASE_SPEED = 5f;    
+    public const float BASE_SPEED = 5f;
     public const int MAX_HEALTH = 500;
     public const int START_HEALTH = 10;
     public const uint RANGE_INIT_VALUE = 0;
 
     public const float MAX_PLANT_DISTANCE = 4f;
 
-    const int MIN_DISTACE_OF_OTHER_PLAYER_FOR_RESPAWN = 1;
-    const int RESPAWN_AFTER_DEATH = 3;//seconds
-
-    private static readonly System.Random SpawnRadom = new System.Random();
+    //const int MIN_DISTACE_OF_OTHER_PLAYER_FOR_RESPAWN = 1;
+    //const int RESPAWN_AFTER_DEATH = 3;//seconds
 
     private static readonly Color FREEZE_BODY_COLOR = Color.blue;
     private static readonly Color NORMAL_BODY_COLOR = Color.white;
@@ -46,24 +44,29 @@ public class GamePlayer : NetworkBehaviour
         }
     }
 
+    public static IEnumerable<GamePlayer> GetAllPlayers()
+    {
+        return FindObjectsOfType<GamePlayer>();
+    }
+
     public static IEnumerable<GamePlayer> GetAlivePlayers()
     {
-        return FindObjectsOfType<GamePlayer>().Where(x => !x.IsDead);
+        return GetAllPlayers().Where(x => !x.IsDead);
     }
 
     public class CooldownItem
     {
-        public float Cooldown { get; private set; }        
+        public float Cooldown { get; private set; }
         public bool Ready { get { return Cooldown == 0; } }
 
         private float maxValue;
 
-        public CooldownItem() 
-            : this(0){ }
+        public CooldownItem()
+            : this(0) { }
 
         public CooldownItem(float cooldown)
         {
-            SetCooldown(cooldown);            
+            SetCooldown(cooldown);
         }
 
         public float Percent()
@@ -78,7 +81,7 @@ public class GamePlayer : NetworkBehaviour
 
         public void SetCooldown(float cooldown)
         {
-            maxValue = Cooldown = cooldown < 0 ? 0 : cooldown;            
+            maxValue = Cooldown = cooldown < 0 ? 0 : cooldown;
         }
     }
 
@@ -91,15 +94,15 @@ public class GamePlayer : NetworkBehaviour
     #region Server Variables
     [SyncVar(hook = "OnChangeSpeedHook")]
     public float _speedServer;
-        
+
     //[SyncVar]
     private uint _minRangeServer;
 
-    [SyncVar(hook="OnChangeHealthHook")]
+    [SyncVar(hook = "OnChangeHealthHook")]
     private int _healthServer;
-    [SyncVar(hook="OnChangeScoreHook")]
+    [SyncVar(hook = "OnChangeScoreHook")]
     private int _scoreServer;
-    [SyncVar(hook="OnChangeKillsHook")]
+    [SyncVar(hook = "OnChangeKillsHook")]
     private int _killsServer;
     [SyncVar(hook = "OnChangeDeathsHook")]
     private int _deathsServer;
@@ -110,15 +113,45 @@ public class GamePlayer : NetworkBehaviour
     //private int cooldownValue;
     [SyncVar(hook = "OnChangeIsDamageableHook")]
     private bool _isDamageableServer;
+    [SyncVar]
+    private bool _canMoveAndPlantBombServer;
 
     private Dictionary<NetworkInstanceId, uint> playerKills;
 
     #endregion
 
-    public float plantDistance = 2.0f;    
-    
+    public float plantDistance = 2.0f;
+
     public Player Player { get { return _player; } }
     public int Health { get { return _healthServer; } }
+
+    public Camera PlayerCamera { get { return playerCamera; } }
+
+    public CameraController CameraController { get { return cameraController; } }
+
+
+    public void SetLayerForPlayerAndCamera(LayerEnum layer)
+    {
+        int cullingMask;
+        switch (layer)
+        {
+            case LayerEnum.RemotePlayer:
+                cullingMask = -1;
+                break;
+            default:
+                cullingMask = Layer.ExcludeLayer(layer);
+                break;
+        }
+
+        Layer.SetLayerRecursively(gameObject, layer);
+        PlayerCamera.cullingMask = cullingMask;
+    }
+
+    //public void SetLayerForPlayerAndCamera(LayerEnum layer, int cameraCullingMask)
+    //{
+    //    Layer.SetLayerRecursively(gameObject, layer);
+    //    PlayerCamera.cullingMask = cameraCullingMask;
+    //}
 
     public uint MinRangeServer
     {
@@ -172,7 +205,7 @@ public class GamePlayer : NetworkBehaviour
             //if (value) SetAnimation(AnimationEnum.Smrt);
             //else SetAnimation(AnimationEnum.Respawn);
 
-            _isDeadServer = value;  
+            _isDeadServer = value;
         }
     }
 
@@ -181,27 +214,44 @@ public class GamePlayer : NetworkBehaviour
         get { return _isDeadServer; }
     }
 
+    public int Score { get { return _scoreServer; } }
+    public int Kills { get { return _killsServer; } }
+    public int Deaths { get { return _deathsServer; } }
+
+    public bool CanMoveAndPlant
+    {
+        get { return !IsDead && _canMoveAndPlantBombServer; }        
+    }
+
     public bool IsFreezed
     {
         get { return _isFreezeServer; }
     }
 
+#region "Events"
     public event Action<int> OnChangeHealth = delegate { };
     public event Action<int> OnChangeKills = delegate { };
     public event Action<int> OnChangeDeaths = delegate { };
     public event Action<int> OnChangeScore = delegate { };
-    public event Action<float> OnChangeCooldown = delegate { };
-    public event Action<bool> OnChangeIsDead = delegate { };
+
+    public event Action<float> OnChangeCooldown = delegate { };    
     public event Action<bool> OnChangeCanPlantBomb = delegate { };
     public event Action<bool> OnChangeIsDamageable = delegate { };
+
+    public event Action OnDestroyEvent = delegate { };
+
+    public event Action<bool> OnChangeIsDead = delegate { };
+    public event Action OnDieEvent = delegate { };
+    public event Action OnAliveEvent = delegate { };    
 
     public event Action OnFreeze = delegate { };
     public event Action OnUnFreeze = delegate { };
 
-    public event Action OnInitLocalPlayer = delegate { };
-    
-    private Camera playerCamera;    
-    private CharacterController charController;    
+    public event Action OnInitLocalPlayer = delegate { };    
+#endregion
+
+    private Camera playerCamera;
+    private CharacterController charController;
     //private CharacterMovement characterMovement;
     private CustomInventory.Inventory inventory;
     private Player _player;
@@ -210,9 +260,9 @@ public class GamePlayer : NetworkBehaviour
     private Transform bodyTransform;
 
     private FloorController activeFloor;
-    
-    private SkinnedMeshRenderer playerBodyMesh; 
-    
+
+    private SkinnedMeshRenderer playerBodyMesh;
+
     //private bool _isDeadLocal;
 
     //private float speed;
@@ -224,7 +274,7 @@ public class GamePlayer : NetworkBehaviour
         private set
         {
             _canPlantBomb = value;
-            OnChangeCanPlantBomb(value);            
+            OnChangeCanPlantBomb(value);
         }
     }
 
@@ -242,19 +292,21 @@ public class GamePlayer : NetworkBehaviour
 
     private List<NetworkInstanceId> hitByBombs;
     private Dictionary<DurationAbility, DurationAbilityController> buffsServer;
-    
+
     private bool _canPlantBomb;
     private bool _waitForAnswerByServer;
 
     private Vector3 positionToPlantBombLocal;
 
-    private GameObject gameOverGUI;    
-    private CameraController cameraController;    
+    private GameObject gameOverGUI;
+    private CameraController cameraController;
 
     private void Awake()
     {
         _player = GetComponent<Player>();
         playerBodyMesh = GetComponentInChildren<SkinnedMeshRenderer>();
+        charController = GetComponentInChildren<CharacterController>(true);
+
 
         InitCameras();
         bodyTransform = transform.FindChild("Postava");
@@ -274,23 +326,22 @@ public class GamePlayer : NetworkBehaviour
 
     public void InitLocalplayer()
     {
-        if (Camera.main != null)
-            Utils.SetActive(Camera.main, false);
-        
-        cameraController.enabled = true;       
+        //if (Camera.main != null)
+        //Utils.SetActive(Camera.main, false);
+
+        cameraController.enabled = true;
         SetActiveCamera(true);
-        activeCamera = playerCamera;
-        charController = GetComponentInChildren<CharacterController>(true);
+        activeCamera = playerCamera;        
         //characterMovement = GetComponent<CharacterMovement>();
-        
-        CanPlantBombLocal = false;                
-        InitInventoryLocal();        
+
+        CanPlantBombLocal = false;
+        InitInventoryLocal();
         OnInitLocalPlayer();
-    }    
+    }
 
     public override void OnStartClient()
     {
-        InitAnimator();        
+        InitAnimator();
     }
 
     private void Start()
@@ -302,23 +353,28 @@ public class GamePlayer : NetworkBehaviour
 
         if (isLocalPlayer)
         {
-            GameGUI.Init(this);        
+            GameGUI.Init(this);
         }
         else
         {
-            InitRemotePlayer();            
+            InitRemotePlayer();
         }
 
         if (isServer)
         {
             InitInventoryServer();
         }
-        
+
     }
 
     private void InitRemotePlayer()
     {
-        SetActiveCamera(false);        
+        SetActiveCamera(false);
+    }
+
+    private void InitNewRound()
+    {
+
     }
 
     private void ChangeBodyToFreezeColor()
@@ -349,6 +405,8 @@ public class GamePlayer : NetworkBehaviour
         _deathsServer = 0;
         _isDamageableServer = true;
         _speedServer = BASE_SPEED;
+        _canMoveAndPlantBombServer = true;
+
         MinRangeServer = RANGE_INIT_VALUE;
         hitByBombs = new List<NetworkInstanceId>();
         playerKills = new Dictionary<NetworkInstanceId, uint>();
@@ -358,7 +416,14 @@ public class GamePlayer : NetworkBehaviour
 
         inventory.OnRemoveItem += (item) =>
         {
-            Utils.DestroyServer(item.gameObject);            
+            Utils.DestroyServer(item.gameObject);
+        };
+
+        Game.AddPlayer(this);
+        OnDestroyEvent += () =>
+        {
+            Game.RemovePlayer(this);
+            ScoreTable.RemovePlayer(this);
         };
     }
 
@@ -452,7 +517,7 @@ public class GamePlayer : NetworkBehaviour
 
     public DurationAbilityController GetBuffServer(DurationAbilityEnum durationAbilityType)
     {
-        return buffsServer.Where(x => DurationAbilityComparer.Compare(x.Key, durationAbilityType)).Select(x=>x.Value).FirstOrDefault();
+        return buffsServer.Where(x => DurationAbilityComparer.Compare(x.Key, durationAbilityType)).Select(x => x.Value).FirstOrDefault();
     }
 
     public DurationAbilityController GetBuffServer(DurationAbility buff)
@@ -488,7 +553,7 @@ public class GamePlayer : NetworkBehaviour
 
         _speedServer += amount;
     }
-    
+
     public void FreezeServer()
     {
         if (!isServer) return;
@@ -552,17 +617,17 @@ public class GamePlayer : NetworkBehaviour
             newItem = InventoryItem.SpawnServer(bomb, this);
 
             if (newItem == null) return;
-        }                
-        
+        }
+
         if (connectionToClient.hostId == -1)
         {//host
-            AddToInventory(newItem, count);            
+            AddToInventory(newItem, count);
         }
         else
         {
             inventory.Add(newItem, count);//pridani i na server
-            TargetAddToInventory(connectionToClient, newItem.netId, count);            
-        }        
+            TargetAddToInventory(connectionToClient, newItem.netId, count);
+        }
     }
 
     [TargetRpc]
@@ -575,7 +640,7 @@ public class GamePlayer : NetworkBehaviour
     private void AddToInventory(InventoryItem item, int count)
     {
         //GameGUI.AppendToInventory(item);        
-        inventory.Add(item, count);        
+        inventory.Add(item, count);
     }
 
     private void Update()
@@ -584,7 +649,9 @@ public class GamePlayer : NetworkBehaviour
 
         //Debug.LogFormat("Dead: {0} Grounded: {1}", IsDead, charController.isGrounded);
 
-        if (IsDead)
+        ToggleScoreTable();
+
+        if (!CanMoveAndPlant)
         {
             //charController.Move(Vector3.zero);            
             return;
@@ -594,8 +661,6 @@ public class GamePlayer : NetworkBehaviour
         {
             SwitchCamera();
         }
-
-        ToggleScoreTable();
 
         if (IsFreezed) return;
 
@@ -648,7 +713,7 @@ public class GamePlayer : NetworkBehaviour
 
     private void LateUpdate()
     {
-        if (!isLocalPlayer) return;
+        if (!isLocalPlayer || !CanMoveAndPlant) return;
 
         InActiveFloor();
 
@@ -662,7 +727,7 @@ public class GamePlayer : NetworkBehaviour
 #if DEBUG
                 //print("Raycast HIT (TAG): "+hit.transform.tag);
 #endif
-                if (Utils.CompareTag(hit.transform, TagEnum.Ground)                    
+                if (Utils.CompareTag(hit.transform, TagEnum.Ground)
                     && hit.distance <= MAX_PLANT_DISTANCE
                     && BombController.IsPositionValidForBomb(hit.point, out closestFloor)
                     )//miri na policko do urcite vzdalenosti
@@ -672,15 +737,15 @@ public class GamePlayer : NetworkBehaviour
                         CanPlantBombLocal = true;
                     }
 
-                    ActiveFloor(closestFloor);                    
+                    ActiveFloor(closestFloor);
                     return;
-                }                
+                }
             }
         }
 
         if (CanPlantBombLocal)
         {
-            CanPlantBombLocal = false;            
+            CanPlantBombLocal = false;
         }
     }
 
@@ -832,7 +897,7 @@ void Update () {
                     newAngle = forward ? -45 : 45;
                 else
                     newAngle = backward ? -45 : 45;
-            }            
+            }
         }
 
         if (newAngle != 0 || bodyTransform.rotation != transform.rotation)
@@ -848,12 +913,13 @@ void Update () {
 
         if (animationSpeed == 0)
         {
-            animator.SetTrigger("Postoje");
+            SetAnimation(AnimationEnum.Postoje);
         }
         else
         {
-            animator.SetTrigger("Chuze");
-            animator.SetFloat("Rychlost", animationSpeed);
+            SetAnimation(AnimationEnum.Chuze);
+            SetAnimation(AnimationEnum.Rychlost, animationSpeed);
+            //animator.SetFloat("Rychlost", animationSpeed);            
         }
 
         //if (Input.GetKeyDown(Keymap.Forward))
@@ -909,7 +975,7 @@ void Update () {
 
     private void SetAnimation(string name)
     {
-        animator.SetTrigger(name);
+        netAnimator.SetTrigger(name);
     }
 
     private void SetAnimation(AnimationEnum animation)
@@ -917,18 +983,21 @@ void Update () {
         SetAnimation(animation.ToString());
     }
 
-    private void SetAnimation(AnimationEnum animation, bool value)
-    {
-        animator.SetBool(animation.ToString(), value);
-    }
+    //private void SetAnimation(AnimationEnum animation, bool value)
+    //{
+    //    netAnimator.SetBool(animation.ToString(), value);
+    //}
 
     private void SetAnimation(AnimationEnum animation, float value)
     {
-        animator.SetFloat(animation.ToString(), value);
+        var animationString = animation.ToString();
+        animator.SetFloat(animationString, value);
+        netAnimator.SetParameterAutoSend(animator.GetLayerIndex(animationString), true);        
     }
 
     private void SetAnimationServerToAllClients(AnimationEnum animation)
     {
+        SetAnimation(animation);
         RpcSetAnimation(animation.ToString());
     }
 
@@ -953,6 +1022,33 @@ void Update () {
         if (amount < 0) throw new ArgumentException("Hodnota zdraví nemůže být menší než nula.");
 
         _healthServer = amount;
+    }
+
+    private void TakeDamageServer(int amount)
+    {
+        TakeDamageServer(amount, null);
+    }
+
+    private void TakeDamageServer(int amount, Action action)
+    {
+        if (_healthServer - amount <= 0)
+        {
+            _healthServer = 0;
+            _deathsServer++;
+
+            DieServer();
+
+            if (action != null)
+            {
+                action();
+            }
+        }
+        else
+        {
+            _healthServer -= amount;
+            //PlayClipMessage.SendToAll(SoundEnum.Hurt, transform.position, 5);
+            RpcPlaySound(SoundEnum.Hurt);
+        }
     }
 
     public void TakeDamageServer(BombController bomb)
@@ -980,22 +1076,24 @@ void Update () {
             }
         }
 
-        if (_healthServer - amount <= 0)
-        {
-            _healthServer = 0;
-            _deathsServer++;
+        TakeDamageServer(bomb.Damage, () => GiveKillByBombServer(Utils.FindComponentOnServerByNetId<BombController>(bombNetId)));
 
-            DieServer();
+        //if (_healthServer - amount <= 0)
+        //{
+        //    _healthServer = 0;
+        //    _deathsServer++;
 
-            GiveKillByBombServer(Utils.FindComponentOnServerByNetId<BombController>(bombNetId));
-        }
-        else
-        {
-            _healthServer -= amount;
-            //PlayClipMessage.SendToAll(SoundEnum.Hurt, transform.position, 5);
-            RpcPlaySound(SoundEnum.Hurt);
-        }
-            
+        //    DieServer();
+
+        //    GiveKillByBombServer(Utils.FindComponentOnServerByNetId<BombController>(bombNetId));
+        //}
+        //else
+        //{
+        //    _healthServer -= amount;
+        //    //PlayClipMessage.SendToAll(SoundEnum.Hurt, transform.position, 5);
+        //    RpcPlaySound(SoundEnum.Hurt);
+        //}
+
     }
 
     public void PlaySoundStep()
@@ -1014,7 +1112,7 @@ void Update () {
     {
         var audio = GetComponent<AudioSource>();
         audio.clip = Sound.Load(sound);
-        audio.Play();        
+        audio.Play();
     }
 
     public bool GetHitByBombServer(NetworkInstanceId bombNetId)
@@ -1028,7 +1126,21 @@ void Update () {
         hitByBombs.Add(bombNetId);
 
         return false;
-    }    
+    }
+
+    [Command]
+    public void CmdKill()
+    {
+        TakeDamageServer(Health);
+    }
+    
+    public void CanMoveAndPlantServer(bool value)
+    {
+        if (!isServer)
+            throw new NotSupportedException("GamePlayer.CanMoveAndPlantServer je volana na strane klienta.");
+
+        _canMoveAndPlantBombServer = value;
+    }
 
     private void GiveKillByBombServer(BombController bomb)
     {
@@ -1039,7 +1151,7 @@ void Update () {
         if (gamePlayer != this)
         {
             gamePlayer._killsServer++;
-        }       
+        }
 
         GiveScoreForPlayerServer(gamePlayer);
     }
@@ -1058,79 +1170,101 @@ void Update () {
         {
             scoreType = ScoreType.KILL;
         }
-        
-        gamePlayer._scoreServer += Score.ToNumber(scoreType);
+
+        gamePlayer._scoreServer += ScoreUtil.ToNumber(scoreType);
     }
 
     private void DieServer()
     {
         IsDeadServer = true;
         SetAnimationServerToAllClients(AnimationEnum.Smrt);
-        
+
         if (connectionToClient != null)
         {
-            TargetDie(connectionToClient);            
+            TargetDie(connectionToClient);
         }
-            
+
         RemoveAllBuffsServer();
         //PlayClipMessage.SendToAll(SoundEnum.Die, transform.position);
         RpcPlaySound(SoundEnum.Die);
-
-        TryRespawnFor(RESPAWN_AFTER_DEATH);
+        //TryRespawnFor(RESPAWN_AFTER_DEATH);
     }
 
     [TargetRpc]
     private void TargetDie(NetworkConnection conn)
     {
-        ScoreTable.Toggle(true);
-        StartRespawnTimer();
+        InActiveFloor();
     }
 
-    private void StartRespawnTimer()
-    {
-        StartCoroutine(Utils.ActionEverySecondCoroutine(RESPAWN_AFTER_DEATH, RespawnTimer));
-    }
+    //private void StartRespawnTimer()
+    //{
+    //    StartCoroutine(Utils.ActionEverySecondCoroutine(RESPAWN_AFTER_DEATH, RespawnTimer));
+    //}
 
     #region "Respawn"
-    private void TryRespawnFor(int seconds)
+    public void RespawnServer(Transform transform)
     {
-        StartCoroutine(Utils.ActionForCoroutine(seconds, RespawnServer));
-    }
-
-    private void RespawnServer()
-    {
-        const int NEXT_TRY = 5;
-
-        var freeSpawns = SpawnController.GetAllFreeSpawns();
-
-        if (freeSpawns.Length == 0)
-        {
-            AlertWindow.ShowForPlayer("Zatím neexistuje žádné bezpečné místo na zrození. Chvilku strpení...", this);
-            TryRespawnFor(NEXT_TRY);
-        }
+        RpcSetPosition(transform.position, transform.rotation);
+        //SetAnimation(AnimationEnum.Respawn);
+        SetAnimationServerToAllClients(AnimationEnum.Respawn);
+        AlertWindow.CloseForPlayer(this);
+        InitAliveServer();
+        if (connectionToClient != null)
+            TargetRespawn(connectionToClient);
         else
-        {            
-            var i = SpawnRadom.Next(freeSpawns.Length);
-            var newSpawn = freeSpawns[i].transform;
-            RpcSetPosition(newSpawn.position, newSpawn.rotation);
-            SetAnimationServerToAllClients(AnimationEnum.Respawn);
-            AlertWindow.CloseForPlayer(this);
-            InitAliveServer();
-        }
+            RespawnClient();
     }
 
-    private void RespawnTimer(int second)
+    [TargetRpc]
+    private void TargetRespawn(NetworkConnection conn)
     {
-        GameGUI.ShowRespawnTimer(true);
-        GameGUI.SetRespawnTimer(second);        
-
-        if (second == 0)
-        {
-            GameGUI.ShowRespawnTimer(false);
-        }
+        RespawnClient();
     }
+
+    private void RespawnClient()
+    {
+        //CameraHelper.SetupCurrent(PlayerCamera);
+        CameraController.SetFirstPersonView();
+    }
+
+    //private void TryRespawnFor(int seconds)
+    //{
+    //    StartCoroutine(Utils.ActionForCoroutine(seconds, RespawnServer));
+    //}
+    //private void RespawnServer()
+    //{
+    //    const int NEXT_TRY = 5;
+
+    //    var freeSpawns = SpawnController.GetAllFreeSpawns();
+
+    //    if (freeSpawns.Length == 0)
+    //    {
+    //        AlertWindow.ShowForPlayer("Zatím neexistuje žádné bezpečné místo na zrození. Chvilku strpení...", this);
+    //        TryRespawnFor(NEXT_TRY);
+    //    }
+    //    else
+    //    {            
+    //        var i = SpawnRadom.Next(freeSpawns.Length);
+    //        var newSpawn = freeSpawns[i].transform;
+    //        RpcSetPosition(newSpawn.position, newSpawn.rotation);
+    //        SetAnimationServerToAllClients(AnimationEnum.Respawn);
+    //        AlertWindow.CloseForPlayer(this);
+    //        InitAliveServer();
+    //    }
+    //}
+
+    //private void RespawnTimer(int second)
+    //{
+    //    GameGUI.ShowRespawnTimer(true);
+    //    GameGUI.SetRespawnTimer(second);        
+
+    //    if (second == 0)
+    //    {
+    //        GameGUI.ShowRespawnTimer(false);
+    //    }
+    //}
     #endregion;  
-    
+
     private void InitAliveServer()
     {
         InitInventoryServer();
@@ -1170,7 +1304,7 @@ void Update () {
         Vector3 playerPosition = transform.position;
         //Vector3 bombPosition = new Vector3(playerPosition.x, BombController.BOMB_SPAWN_Y, playerPosition.z) + transform.forward * 2;
         InventoryItem item = inventory.Current.Data;
-        BombController bomb = item.Bomb;        
+        BombController bomb = item.Bomb;
 
         if (!item.IsReady || !CanPlantBombLocal)
         {//bomb ma jeste stale cooldown nebo na miste kde ma byt polozena je prekazka (bomba, explosionBox, zed, atd.)
@@ -1184,7 +1318,7 @@ void Update () {
 
         CmdSpawnBomb(bombName, positionToPlantBombLocal, bombRotation);
 
-        return true;        
+        return true;
     }
 
     private void SpawnBombServer(string bombName, Vector3 bombPosition, Quaternion rotation)
@@ -1199,7 +1333,7 @@ void Update () {
             TargetBombWasNotPlanted(connectionToClient);
             return;
         }
-        
+
         BombController.InstantiateAndSpawnServer(item.Bomb, closestFloor.transform.position, closestFloor.transform.rotation, this);
 
         if (connectionToClient.hostId != -1)//neni host
@@ -1228,14 +1362,14 @@ void Update () {
 
     [Command]
     private void CmdSpawnBomb(string bombName, Vector3 bombPosition, Quaternion rotation)
-    {        
+    {
         SpawnBombServer(bombName, bombPosition, rotation);
     }
 
     [Command]
     private void CmdGiveScore(int amount)
     {
-        this._scoreServer += amount; 
+        this._scoreServer += amount;
     }
 
     [Command]
@@ -1287,7 +1421,7 @@ void Update () {
     private void InitCameras()
     {
         cameraController = GetComponentInChildren<CameraController>(true);
-        playerCamera = cameraController.GetComponent<Camera>();        
+        playerCamera = cameraController.GetComponent<Camera>();
     }
 
     private Camera activeCamera;
@@ -1304,22 +1438,27 @@ void Update () {
 
         activeCamera = isActive1stPerson ? camera3rdPerson : playerCamera;
 
-        Utils.SetActive(playerCamera, !isActive1stPerson);
-        Utils.SetActive(camera3rdPerson, isActive1stPerson);
+        CameraHelper.SetupCurrent(activeCamera, true);
+
+        //Utils.SetActive(playerCamera, !isActive1stPerson);
+        //Utils.SetActive(camera3rdPerson, isActive1stPerson);
     }
 
     private void SetActiveCamera(bool active)
     {
-        Utils.SetActive(playerCamera, active);        
-    }    
+        if (active)
+            CameraHelper.SetupCurrent(playerCamera, true);
+
+        Utils.SetActive(playerCamera, active);
+    }
 
     private void gameOver()
     {
-        Game.GameOver();        
+        Game.GameOver();
         gameOverGUI.SetActive(true);
-        
+
     }
-    
+
     private GamePlayer FindGamePlayerByNetId(NetworkInstanceId netId)
     {
         var player = Utils.FindComponentOnServerByNetId<GamePlayer>(netId);
@@ -1327,12 +1466,12 @@ void Update () {
         if (player == null)
             throw new ArgumentException(
                         String.Format("Object s NetId({0}) neobsahuje komponentu '{1}'.",
-                            netId, 
+                            netId,
                             typeof(GamePlayer)
                         ));
         return player;
     }
-    
+
     private void OnChangeHealthHook(int amount)
     {
         OnChangeHealth(amount);
@@ -1343,16 +1482,22 @@ void Update () {
     private void OnChangeKillsHook(int kills)
     {
         OnChangeKills(kills);
+        if (!isServer)
+            _killsServer = kills;
     }
-    
+
     private void OnChangeDeathsHook(int amount)
     {
         OnChangeDeaths(amount);
+        if (!isServer)
+            _deathsServer = amount;
     }
 
     private void OnChangeScoreHook(int score)
     {
         OnChangeScore(score);
+        if (!isServer)
+            _scoreServer = score;
     }
 
     private void OnChangeSpeedHook(float speed)
@@ -1365,6 +1510,16 @@ void Update () {
     private void OnChangeIsDeadHook(bool value)
     {
         OnChangeIsDead(value);
+        if (value)
+        {
+            OnDieEvent();
+        }            
+        else
+        {
+            OnAliveEvent();
+        }
+
+        charController.enabled = !value;
 
         if (!isServer) _isDeadServer = value;
     }
@@ -1389,6 +1544,6 @@ void Update () {
 
     private void OnDestroy()
     {
-        ScoreTable.RemovePlayer(this);        
+        OnDestroyEvent();        
     }
 }

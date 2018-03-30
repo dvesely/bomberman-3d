@@ -39,16 +39,19 @@ public class Message
         client.RegisterHandler(CloseAlert, AlertMessage.CloseAlertHandler);
         client.RegisterHandler(PlayClip, PlayClipMessage.Handler);
 
-        client.RegisterHandler(Disconnect, OnDisconnect);
+        client.RegisterHandler(Disconnect, OnDisconnectClient);
         //client.RegisterHandler(PlayerName, PlayerDataMessage.PlayerNameHandler);
     }
 
     public static void RegisterServerHandlers()
     {
-        NetworkServer.RegisterHandler(PlayerName, PlayerDataMessage.ChangeNameHandler);
+        //NetworkServer.RegisterHandler(PlayerName, PlayerDataMessage.ChangeNameHandler);
+        NetworkServer.RegisterHandler(MsgType.Disconnect, OnDisconnectServer);
     }
 
-    private static void OnDisconnect(NetworkMessage netMsg)
+    private static void OnDisconnectServer(NetworkMessage netMsg) { }
+
+    private static void OnDisconnectClient(NetworkMessage netMsg)
     {
         DisconnectMessage msg = netMsg.ReadMessage<DisconnectMessage>();
         string message;
@@ -61,6 +64,9 @@ public class Message
             case DisconnectReason.Kicked:
                 message = "Byl jste vyhozen ze serveru.";
                 break;
+            case DisconnectReason.GameAlreadyStarted:
+                message = "Nelze se připojit do již spuštěné hry.";
+                break;
             default:
                 message = "Byl jste odpojen ze serveru.";
                 break;
@@ -71,6 +77,6 @@ public class Message
         else
             NetworkManager.Singleton.StopClient();
 
-        AlertWindow.Show(message);
+        AlertWindow.ShowClose(message);
     }
 }

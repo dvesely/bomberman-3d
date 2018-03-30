@@ -28,7 +28,7 @@ public class AlertContainer : MonoBehaviour
         windowsWaitingToShow.Enqueue(alert);
     }
 
-    public AlertWindow alertBottom;
+    //public AlertWindow alertBottom;
 
     private void Awake()
     {

@@ -43,6 +43,16 @@ public class CameraController : MonoBehaviour {
             throw new System.NullReferenceException(string.Format("{0} neni potomkem '{1}'.", GetType(), typeof(GamePlayer)));
     }
 
+    private void OnEnable()
+    {
+        gamePlayer.OnChangeIsDead += OnPlayerChangeDeadState;        
+    }
+
+    private void OnDisable()
+    {
+        gamePlayer.OnChangeIsDead -= OnPlayerChangeDeadState;
+    }
+
     private void ToggleKeyboardAndMouse()
     {
         SwitchToKeyboard(!controlWithKeyboard);
@@ -63,31 +73,29 @@ public class CameraController : MonoBehaviour {
     {
         SwitchToKeyboard(false);
     }
-
-    private void OnEnable()
-    {
-        gamePlayer.OnChangeIsDead += OnPlayerChangeDeadState;     
-    }
-
-    private void OnDisable()
-    {
-        gamePlayer.OnChangeIsDead -= OnPlayerChangeDeadState;
-    }
+    
     private void Start()
     {
         if (gamePlayer.isLocalPlayer)
             InitLocal();
+        else
+            InitRemote();
     }
 
     private void InitLocal()
     {
         transform.localPosition = FIRST_PERSON_POSITION;
-        
-        Layer.SetLayerRecursively(gamePlayer.gameObject, LayerEnum.LocalPlayer);
-        RenderPlayerBody(false);
+
+        //Layer.SetLayerRecursively(gamePlayer.gameObject, LayerEnum.LocalPlayer);
+        gamePlayer.SetLayerForPlayerAndCamera(LayerEnum.LocalPlayer);        
 
         canRotate = true;
         transformToRotate = gamePlayer.transform;
+    }
+
+    private void InitRemote()
+    {
+        gamePlayer.SetLayerForPlayerAndCamera(LayerEnum.RemotePlayer);
     }
 
     private void OnPlayerChangeDeadState(bool isDead)
@@ -98,15 +106,14 @@ public class CameraController : MonoBehaviour {
         }
         else
         {
-            SetFirstPersonView();
-            canRotate = true;
+            SetFirstPersonView();            
         }
     }
 
     private void RenderPlayerBody(bool value)
     {
         if (value)
-            camera.cullingMask = -1;            
+            camera.cullingMask = Layer.EVERYTHING_LAYER_MASK;
         else
             camera.cullingMask = Layer.ExcludeLayer(LayerEnum.LocalPlayer);
     }
@@ -132,12 +139,13 @@ public class CameraController : MonoBehaviour {
         } while (newPosition != currentPos);
     }
 
-    private void SetFirstPersonView()
+    public void SetFirstPersonView()
     {
-        StopAllCoroutines();
+        StopAllCoroutines();        
         transform.rotation = gamePlayer.transform.rotation;
         transform.localPosition = FIRST_PERSON_POSITION;
         RenderPlayerBody(false);
+        canRotate = true;
     }
 
     void Update()

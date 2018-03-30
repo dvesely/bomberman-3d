@@ -10,7 +10,8 @@ public enum SceneEnum
 {
     MainMenu,
     Lobby,
-    Prostredi
+    Prostredi,
+    Testing
 };
 
 public static class SceneManager
@@ -60,14 +61,14 @@ public static class SceneManager
         //        controller.gameObject.SetActive(false);
         //    }
         //}
-        foreach (var conn in NetworkServer.connections)
-        {
-            //ClientScene.read
-            conn.isReady = false;
-        }
-
-        NetworkManager.Singleton.playerPrefab = Prefab.Load<GamePlayer>("player/gameplayer").gameObject;
-
+        //foreach (var conn in NetworkServer.connections)
+        //{
+        //    //ClientScene.read
+        //    conn.isReady = false;
+        //}
+        NetworkServer.SetAllClientsNotReady();
+        //NetworkManager.Singleton.playerPrefab = Prefab.Load<GamePlayer>("player/gameplayer").gameObject;
+        
         if (scene != CurrentSceneServer)
         {
             NetworkManager.Singleton.ServerChangeScene(scene.ToString());
@@ -84,7 +85,8 @@ public static class SceneManager
             case SceneEnum.Lobby:
                 return Player.Load(PlayerEnum.Lobby);
             case SceneEnum.Prostredi:
-                return Player.Load(PlayerEnum.Game);
+            case SceneEnum.Testing:
+                return Player.Load(PlayerEnum.Game);                
             default:
                 throw new NotImplementedException(string.Format("Pro scenu '{0}' jeste neni nastavena prefab.", CurrentSceneServer));
         }        

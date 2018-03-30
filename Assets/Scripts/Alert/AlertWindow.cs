@@ -21,7 +21,17 @@ public class AlertWindow : MonoBehaviour
 
     public static void Show(string text)
     {
-        Show(text, null);
+        Show(text, false);
+    }
+
+    public static void ShowClose(string text)
+    {
+        Show(text, true);
+    }
+
+    private static void Show(string text, bool close)
+    {
+        showCenter(text, close, null);
     }
 
     public static void Show(string text, UnityAction onClose)
@@ -66,45 +76,49 @@ public class AlertWindow : MonoBehaviour
 
     private static AlertWindow showCenter(string text, bool closeable, UnityAction onClose)
     {
-        var alert = Prefab.Instantiate<AlertWindow>("alert/Alert");
+        AlertWindow alert;
+
+        if (closeable)
+        {
+            alert = Prefab.Instantiate<CloseAlertWindow>("alert/CloseAlert");
+
+            if (onClose != null)
+                (alert as CloseAlertWindow).OnClose(onClose);
+        }
+        else
+        {
+            alert = Prefab.Instantiate<AlertWindow>("alert/Alert");
+        }       
 
         AlertContainer.AddAlert(alert);
 
         alert.SetText(text);
-        alert.SetActiveCloseButton(closeable);
-
-        if (onClose != null)
-        {
-            alert.CloseButton.onClick.AddListener(onClose);
-        }
+        //alert.SetActiveCloseButton(closeable);        
 
         return alert;
     }
 
-    public Text Text;
-    public Button CloseButton;
-    private bool CloseAble;
+    public Text Text;    
 
     private void Awake()
     {
-        Text = transform.Find("Window/Message").GetComponent<Text>();
-        CloseButton = transform.Find("Window/Close").GetComponent<Button>();
-
-        CloseButton.onClick.AddListener(() =>
-        {
-            Close();
-        });
-        SetActiveCloseButton(CloseAble);
-    }
-
-    public void SetActiveCloseButton(bool active)
-    {
-        CloseButton.gameObject.SetActive(active);
+        Text = transform.Find("Window/MessageText").GetComponent<Text>();
+        
     }
 
     public void SetText(string str)
     {
         Text.text = str;
+    }
+
+    public void Show()
+    {
+        gameObject.SetActive(true);
+    }
+
+    public void Hide()
+    {
+        gameObject.SetActive(false);
     }
 
     public void Close()

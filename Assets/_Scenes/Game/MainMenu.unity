@@ -214,7 +214,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 5
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &645603552
 GameObject:
@@ -329,7 +329,7 @@ MonoBehaviour:
   showGUI: 1
   offsetX: 0
   offsetY: 0
---- !u!1001 &775329420
+--- !u!1001 &846945524
 Prefab:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -374,7 +374,7 @@ Prefab:
     - target: {fileID: 224494645721638442, guid: f41a5bda3baaf34469a7fe5cded19e25,
         type: 2}
       propertyPath: m_RootOrder
-      value: 2
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 224494645721638442, guid: f41a5bda3baaf34469a7fe5cded19e25,
         type: 2}
@@ -429,12 +429,12 @@ Prefab:
     - target: {fileID: 114655748562927628, guid: f41a5bda3baaf34469a7fe5cded19e25,
         type: 2}
       propertyPath: m_Text
-      value: 
+      value: localhost
       objectReference: {fileID: 0}
     - target: {fileID: 114809047621313986, guid: f41a5bda3baaf34469a7fe5cded19e25,
         type: 2}
       propertyPath: m_Text
-      value: 
+      value: username
       objectReference: {fileID: 0}
     - target: {fileID: 224751643594109876, guid: f41a5bda3baaf34469a7fe5cded19e25,
         type: 2}
@@ -604,7 +604,7 @@ Prefab:
     - target: {fileID: 224100154079825430, guid: a66bfb5e41737a24d8570d5469c38592,
         type: 2}
       propertyPath: m_RootOrder
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 224100154079825430, guid: a66bfb5e41737a24d8570d5469c38592,
         type: 2}
@@ -704,7 +704,7 @@ Prefab:
     - target: {fileID: 224799233180952820, guid: eaf87ed05b85c5a498caff0ba8be536a,
         type: 2}
       propertyPath: m_RootOrder
-      value: 6
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 224799233180952820, guid: eaf87ed05b85c5a498caff0ba8be536a,
         type: 2}
@@ -844,5 +844,5 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 4
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

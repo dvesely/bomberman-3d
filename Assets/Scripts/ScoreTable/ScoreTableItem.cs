@@ -16,6 +16,13 @@ public class ScoreTableItem : MonoBehaviour
     
     //public bool IsLocal { get; set; }
     
+    public void Init(int kills, int deaths, int score)
+    {
+        killsText.text = kills.ToString();
+        deathsText.text = deaths.ToString();
+        scoreText.text = score.ToString();
+    }
+
     public void Init(GamePlayer gamePlayer, int kills, int deaths, int score)
     {
         gamePlayer.OnInitLocalPlayer += InitLocalPlayer;

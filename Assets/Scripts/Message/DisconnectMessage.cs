@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using UnityEngine.Networking;
 
-public enum DisconnectReason { FullServer, Kicked}
+public enum DisconnectReason { FullServer, Kicked, GameAlreadyStarted}
 
 public class DisconnectMessage : MessageBase
 {

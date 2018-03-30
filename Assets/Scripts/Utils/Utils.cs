@@ -128,11 +128,11 @@ public static class Utils
         return go.GetComponent<T>();
     }
 
-    public static GameObject FindComponentOnServerByNetId(NetworkInstanceId netId)
+    public static GameObject FindComponentOnServerByNetId(NetworkInstanceId netId, bool throwException)
     {
         var go = NetworkServer.FindLocalObject(netId);
 
-        if (go == null)
+        if (throwException && go == null)
             throw new MissingReferenceException(string.Format("Object s netId '{0}' nebyl nalezen. (Server)", netId.Value));
 
         return go;
@@ -140,7 +140,12 @@ public static class Utils
 
     public static T FindComponentOnServerByNetId<T>(NetworkInstanceId netId)
     {
-        return FindComponentOnServerByNetId(netId).GetComponent<T>();
+        return FindComponentOnServerByNetId<T>(netId, true);
+    }
+
+    public static T FindComponentOnServerByNetId<T>(NetworkInstanceId netId, bool throwException)
+    {
+        return FindComponentOnServerByNetId(netId, throwException).GetComponent<T>();
     }
 
     public static GameObject FindComponentOnClientByNetId(NetworkInstanceId netId)
@@ -380,12 +385,32 @@ public static class Utils
         NetworkServer.Destroy(go);
     }
 
+    public static string TimeToText(int seconds)
+    {
+        string text;
+        int abs = Mathf.Abs(seconds);
+        
+        if (abs == 1)
+            text = "sekundu";
+        else if (abs > 1 && abs <= 4)
+            text = "sekundy";
+        else
+            text = "sekund";
+
+        return seconds + " " + text;
+    }
+
     public static IEnumerator ActionEverySecondCoroutine(int seconds, System.Action<int> action)
     {
+        return ActionEverySecondCoroutine(seconds, action, null);
+    }
+
+    public static IEnumerator ActionEverySecondCoroutine(int seconds, System.Action<int> action, System.Action done)
+    {        
         if (action == null) yield return null;
 
         action(seconds);
-
+        
         while (seconds > 0)
         {
             yield return new WaitForSeconds(1);
@@ -393,6 +418,14 @@ public static class Utils
             seconds -= 1;
             action(seconds);
         }
+        if (done != null) done();
+    }
+
+    public static IEnumerator ActionForCoroutine<T>(int seconds, System.Action<T> action, T param)
+    {
+        yield return new WaitForSeconds(seconds);
+        if (action != null)
+            action.Invoke(param);
     }
 
     public static IEnumerator ActionForCoroutine(int seconds, System.Action action)
