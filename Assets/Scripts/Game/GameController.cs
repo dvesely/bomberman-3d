@@ -9,7 +9,7 @@ using UnityEngine.SceneManagement;
 public class GameController : NetworkBehaviour
 {
     const int DELAY_AFTER_END_ROUND = 5;
-    const int DELAY_START_START_ROUND = 2;
+    const int DELAY_START_START_ROUND = 10;
 
     const int DELAY_ENTER_TO_SPECTATOR_MODE = DELAY_AFTER_END_ROUND - 2;
 
@@ -60,24 +60,24 @@ public class GameController : NetworkBehaviour
 
     private Coroutine roundTimerCoroutine;
 
-    private void OnGUI()
-    {
-        if (!isServer) return;
+    //private void OnGUI()
+    //{
+    //    if (!isServer) return;
 
-        var itemHeight = 20;
-        var itemWidth = 100;
-        var startX = (Screen.width - itemWidth) / 2;
-        var startY = Screen.height - (players.Count() * itemHeight);
-        var i = 0;
+    //    var itemHeight = 20;
+    //    var itemWidth = 100;
+    //    var startX = (Screen.width - itemWidth) / 2;
+    //    var startY = Screen.height - (players.Count() * itemHeight);
+    //    var i = 0;
 
-        foreach (var p in players)
-        {
-            var result = p==null ? "Player is null" : p.name + ": " + p.IsDead;
+    //    foreach (var p in players)
+    //    {
+    //        var result = p==null ? "Player is null" : p.name + ": " + p.IsDead;
 
-            GUI.Label(new Rect(startX, startY + (i*itemHeight), itemWidth, itemHeight), result);
-            i++;
-        }
-    }
+    //        GUI.Label(new Rect(startX, startY + (i*itemHeight), itemWidth, itemHeight), result);
+    //        i++;
+    //    }
+    //}
 
     public override void OnStartServer()
     {
@@ -90,22 +90,14 @@ public class GameController : NetworkBehaviour
     {
         base.OnStartClient();
         InitClient();
-
-        //OnNewRound += () => Debug.LogError("NEW ROUND");
-        //OnEndRound += () => Debug.LogError("END ROUND");
-        //OnGameOver += () => Debug.LogError("GAME OVER");
-        //OnChangeRound += (x, y) => Debug.LogError("ROUND "+x + " / " + y);
-        //OnChangeTime += (t) => Debug.LogError("TIME: " + t);
-        //SceneManager.LoadScene("Level");        
-        //Game.ShowGameGUI();
     }
 
     private void Awake()
     {
         //Utils.CreateSingleton(ref singleton, this);  
         singleton = this;
-        
-        SpectatorController.gameObject.SetActive(true);
+                
+        SpectatorController.IsSpectatorMode = false;
     }
 
     private void Start()
@@ -130,14 +122,14 @@ public class GameController : NetworkBehaviour
     }
 
     private void InitClient()
-    {
-        //OnChangeTime = delegate { };        
-        OnChangeTime += GameGUI.SetTime;
-        OnChangeRound += GameGUI.SetRound;        
-        OnEndRound += () => ShowAlert("Konec kola");
-        OnGameOver += HideAlert;
+    {        
+        OnChangeTime = GameGUI.SetTime;
+        OnChangeRound = GameGUI.SetRound;        
+        OnEndRound = () => ShowAlert("Konec kola");
+        OnGameOver = HideAlert;
 
-        GameGUI.SetRound(roundServer, ROUNDS);
+        GameGUI.SetTime(roundTimeServer);
+        GameGUI.SetRound(roundServer, ROUNDS);        
     }
 
     private void ShowAlert(string text)
@@ -171,7 +163,7 @@ public class GameController : NetworkBehaviour
             {
                 isRoundRunningServer = true;
                 RpcNewRound();
-                players.ForEach(p => p.CanMoveAndPlantServer(true));
+                players.ForEach(p => p.CanMoveAndPlantServer(isRoundRunningServer));
                 StartRoundTimer();
             };
 
@@ -255,17 +247,36 @@ public class GameController : NetworkBehaviour
     
     private void OnDiePlayerServer(GamePlayer player)
     {
-        var isEndRound = players.Where(x => x.netId != player.netId && !x.IsDead).Count() < 1;
-        
-        if (isEndRound)
+        if (IsEnoughPlayersDeadToEndRound(player))
         {
-            EndRoundServer();            
+            EndRoundServer();
         }
         else
         {
             EnterToSpectatorModeForServer(player);
         }
     }
+
+    private void OnDestroyPlayerServer(GamePlayer player)
+    {
+        if (IsEnoughPlayersDeadToEndRound())
+        {
+            EndRoundServer();
+        }
+
+        if (player != null)
+            players.Remove(player);
+    }
+
+    private bool IsEnoughPlayersDeadToEndRound()
+    {
+        return IsEnoughPlayersDeadToEndRound(null);
+    }
+
+    private bool IsEnoughPlayersDeadToEndRound(GamePlayer ignorePlayer)
+    {
+        return players.Where(x => (ignorePlayer == null || x.netId != ignorePlayer.netId) && !x.IsDead).Count() < 1;
+    }    
 
     #region "Spectator Mode"
     private IEnumerator EnterToSpectatorModeCoroutineClient()
@@ -323,7 +334,9 @@ public class GameController : NetworkBehaviour
         //var players = GamePlayer.GetAlivePlayers();        
 
         if (spawns.Count < players.Count())
-            throw new InvalidOperationException(string.Format("Neexistuje dostatek pozic ({0}) pro respawn všech hráčů ({1}).", spawns.Count, players.Count()));
+            throw new InvalidOperationException(
+                string.Format("Neexistuje dostatek pozic ({0}) pro respawn všech hráčů ({1}).", 
+                spawns.Count, players.Count()));
 
         foreach (var player in players)
         {            
@@ -355,11 +368,6 @@ public class GameController : NetworkBehaviour
         roundServer++;                
     }
 
-    public void RefreshPlayerList()
-    {
-        print("refresh");
-    }
-
     public void AddPlayer(GamePlayer player)
     {
         CmdAddPlayer(player.netId);        
@@ -368,12 +376,14 @@ public class GameController : NetworkBehaviour
     [Command]
     private void CmdAddPlayer(NetworkInstanceId netId)
     {
-        var newPlayer = Utils.FindComponentOnServerByNetId<GamePlayer>(netId, false);
+        var newPlayer = Utils.FindComponentOnServerByNetId<GamePlayer>(netId, null);
 
         if (newPlayer == null) return;
 
         newPlayer.CanMoveAndPlantServer(isRoundRunningServer);
-        newPlayer.OnDieEvent += () => OnDiePlayerServer(newPlayer);        
+        newPlayer.OnDieEvent += () => OnDiePlayerServer(newPlayer);
+        newPlayer.OnDestroyEvent += () => OnDestroyPlayerServer(newPlayer);
+
         players.Add(newPlayer);        
     }
     
@@ -387,7 +397,7 @@ public class GameController : NetworkBehaviour
 
     private void RemovePlayer(NetworkInstanceId netId)
     {
-        var player = Utils.FindComponentOnServerByNetId<GamePlayer>(netId, false);
+        var player = Utils.FindComponentOnServerByNetId<GamePlayer>(netId, null);
         if (player != null)
             players.Remove(player);
     }

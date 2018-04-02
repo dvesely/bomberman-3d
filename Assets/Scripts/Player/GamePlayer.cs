@@ -11,8 +11,8 @@ using System.Linq;
 public class GamePlayer : NetworkBehaviour
 {
     public const float BASE_SPEED = 5f;
-    public const int MAX_HEALTH = 500;
-    public const int START_HEALTH = 10;
+    public const int MAX_HEALTH = 100;
+    public const int START_HEALTH = 100;
     public const uint RANGE_INIT_VALUE = 0;
 
     public const float MAX_PLANT_DISTANCE = 4f;
@@ -346,7 +346,7 @@ public class GamePlayer : NetworkBehaviour
 
     private void Start()
     {
-        ScoreTable.AddPlayer(this, _killsServer, _deathsServer, _scoreServer);
+        ScoreTable.AddPlayer(this, _killsServer, _deathsServer, _scoreServer);        
 
         InitCameras();
         SetEventsForAllPlayers();
@@ -370,11 +370,6 @@ public class GamePlayer : NetworkBehaviour
     private void InitRemotePlayer()
     {
         SetActiveCamera(false);
-    }
-
-    private void InitNewRound()
-    {
-
     }
 
     private void ChangeBodyToFreezeColor()
@@ -421,9 +416,8 @@ public class GamePlayer : NetworkBehaviour
 
         Game.AddPlayer(this);
         OnDestroyEvent += () =>
-        {
+        {   
             Game.RemovePlayer(this);
-            ScoreTable.RemovePlayer(this);
         };
     }
 
@@ -1544,6 +1538,6 @@ void Update () {
 
     private void OnDestroy()
     {
-        OnDestroyEvent();        
+        OnDestroyEvent();
     }
 }

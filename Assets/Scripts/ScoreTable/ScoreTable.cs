@@ -25,8 +25,8 @@ public class ScoreTable : MonoBehaviour
         if (itemGO != null)
         {
             Destroy(itemGO.gameObject);
+            singleton.players.Remove(gamePlayer);
         }
-        
     }
 
     public static void SetKills(int amount, GamePlayer gamePlayer)
@@ -52,7 +52,7 @@ public class ScoreTable : MonoBehaviour
 
     public VerticalLayoutGroup PlayerListVBox;
     public ScoreTableItem scoreTableItemPrefab;
-    
+
     public ScoreTableItem this[GamePlayer gamePlayer]
     {
         get
@@ -77,39 +77,48 @@ public class ScoreTable : MonoBehaviour
         //Utils.SetParent(scoreTableItem.transform, PlayerListVBox.transform, false);
 
         players[gamePlayer] = scoreTableItem;
+        gamePlayer.OnDestroyEvent += () => RemovePlayer(gamePlayer);
+
+        redrawTable();
 
         scoreTableItem.Init(gamePlayer, kills, deaths, score);
-
-        if (players.Count % 2 == 0)
-            SetEven(scoreTableItem);
-        else
-            SetOdd(scoreTableItem);
     }
+
+    private void redrawTable()
+    {
+        var i = 0;
+        foreach (var item in players.Values)
+        {
+            SetItemByOrder(item, i++);
+        }
+    }
+
+    
 
     private void sortPlayers()
     {
         Utils.StableSortChildren<ScoreTableItem, int>(
-            PlayerListVBox.transform,           
-            
-            x => x.Score,
-            
-            (item, index) => {
-                if (index % 2 == 0)
-                    SetEven(item);
+            PlayerListVBox.transform,
 
-                else
-                    SetOdd(item);
+            x => x.Score,
+
+            (item, index) =>
+            {
+                SetItemByOrder(item, index);
             }
         );
     }
 
-    private void SetOdd(ScoreTableItem item)
+    private void SetItemByOrder(ScoreTableItem item, int order)
     {
-        item.HasBackgroundColor(true);
-    }
-
-    private void SetEven(ScoreTableItem item)
-    {
-        item.HasBackgroundColor(false);
+        if (order % 2 == 0)
+        {//even
+            item.HasBackgroundColor(false);
+        }
+        else
+        {//odd
+            item.HasBackgroundColor(true);
+        }
+            
     }
 }

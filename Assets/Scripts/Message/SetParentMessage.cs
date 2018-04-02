@@ -14,13 +14,15 @@ public class SetParentMessage : MessageBase
     }
 
     public static void Handler(NetworkMessage netMsg)
-    {
-        SetParentMessage msg = netMsg.ReadMessage<SetParentMessage>();
+    {        
+        try
+        {
+            SetParentMessage msg = netMsg.ReadMessage<SetParentMessage>();
+            var child = Utils.FindGameObjectOnClientByNetId(msg.netId).transform;
+            var parent = Utils.FindGameObjectOnClientByNetId(msg.parentNetId).transform;
 
-        var child = Utils.FindComponentOnClientByNetId(msg.netId).transform;
-        var parent = Utils.FindComponentOnClientByNetId(msg.parentNetId).transform;
-
-        Utils.SetParent(child, parent);
+            Utils.SetParent(child, parent);
+        }catch (MissingReferenceException){}
     }
 
     public NetworkInstanceId netId;

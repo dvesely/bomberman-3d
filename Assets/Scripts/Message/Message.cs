@@ -72,10 +72,7 @@ public class Message
                 break;
         }
 
-        if (msg.isHost)
-            NetworkManager.Singleton.StopHost();
-        else
-            NetworkManager.Singleton.StopClient();
+        Game.Disconnect();
 
         AlertWindow.ShowClose(message);
     }

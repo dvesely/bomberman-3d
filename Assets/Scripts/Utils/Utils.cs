@@ -128,7 +128,12 @@ public static class Utils
         return go.GetComponent<T>();
     }
 
-    public static GameObject FindComponentOnServerByNetId(NetworkInstanceId netId, bool throwException)
+    public static GameObject FindGameObjectOnServerByNetId(NetworkInstanceId netId)
+    {
+        return FindGameObjectOnServerByNetId(netId, true);
+    }
+
+    public static GameObject FindGameObjectOnServerByNetId(NetworkInstanceId netId, bool throwException)
     {
         var go = NetworkServer.FindLocalObject(netId);
 
@@ -140,19 +145,29 @@ public static class Utils
 
     public static T FindComponentOnServerByNetId<T>(NetworkInstanceId netId)
     {
-        return FindComponentOnServerByNetId<T>(netId, true);
+        return FindGameObjectOnServerByNetId(netId, true).GetComponent<T>();
     }
 
-    public static T FindComponentOnServerByNetId<T>(NetworkInstanceId netId, bool throwException)
+    public static T FindComponentOnServerByNetId<T>(NetworkInstanceId netId, T defaultValue)
     {
-        return FindComponentOnServerByNetId(netId, throwException).GetComponent<T>();
+        var go = FindGameObjectOnServerByNetId(netId, false);
+
+        if (go == null)
+            return defaultValue;
+
+        return go.GetComponent<T>();
     }
 
-    public static GameObject FindComponentOnClientByNetId(NetworkInstanceId netId)
+    public static GameObject FindGameObjectOnClientByNetId(NetworkInstanceId netId)
+    {
+        return FindGameObjectOnClientByNetId(netId, true);
+    }
+
+    public static GameObject FindGameObjectOnClientByNetId(NetworkInstanceId netId, bool throwException)
     {
         var go = ClientScene.FindLocalObject(netId);
 
-        if (go == null)
+        if (throwException && go == null)
             throw new MissingReferenceException(string.Format("Object s netId '{0}' nebyl nalezen. (Client)", netId.Value));
 
         return go;
@@ -160,7 +175,17 @@ public static class Utils
 
     public static T FindComponentOnClientByNetId<T>(NetworkInstanceId netId)
     {
-        return FindComponentOnClientByNetId(netId).GetComponent<T>();
+        return FindGameObjectOnClientByNetId(netId, true).GetComponent<T>();
+    }
+
+    private static T FindComponentOnClientByNetId<T>(NetworkInstanceId netId, T defaultValue)
+    {
+        var go = FindGameObjectOnClientByNetId(netId, false);
+
+        if (go == null)
+            return defaultValue;
+
+        return go.GetComponent<T>();
     }
 
     public static bool StableSortChildren<T, TResult>(Transform parent, System.Func<T, TResult> keySelector) where T : Behaviour

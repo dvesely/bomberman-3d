@@ -9,9 +9,15 @@ public class SummaryTable : MonoBehaviour
 {
     public Text WinnerText;
     public Text GameTimeText;
+    public Button DisconnectButton;
 
     public Transform PlayerList;
     public ScoreTableItem PlayerItemPrefab;
+
+    private void Awake()
+    {
+        DisconnectButton.onClick.AddListener(Game.Disconnect);
+    }
 
     public void Show()
     {

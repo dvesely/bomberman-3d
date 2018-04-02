@@ -12,8 +12,10 @@ public class SpectatorController : MonoBehaviour
     {
         get { return enabled; }
         set
-        {
-            enabled = value;                
+        {            
+            enabled = value;
+            if (!isActiveAndEnabled)
+                gameObject.SetActive(true);
         }
     }
 
@@ -33,11 +35,7 @@ public class SpectatorController : MonoBehaviour
 
     private void OnDisable()
     {
-        LeaveFromSpectatingPlayer();
-        SpectatorAlert.Hide();
-        ShowPlayerBodyInSpectatorMode(spectatorPlayer, true);        
-        SetActiveCameraController(true);
-        SetupCamera(cameraBeforeSpectator);
+        RevertToLocalPlayer();
     }
 
     private void Awake()
@@ -55,6 +53,15 @@ public class SpectatorController : MonoBehaviour
             NextPlayer();
             //GamePlayer[] players = Resources.FindObjectsOfTypeAll(typeof(GamePlayer));
         }
+    }
+
+    private void RevertToLocalPlayer()
+    {
+        LeaveFromSpectatingPlayer();
+        SpectatorAlert.Hide();
+        ShowPlayerBodyInSpectatorMode(spectatorPlayer, true);
+        SetActiveCameraController(true);
+        SetupCamera(cameraBeforeSpectator);
     }
 
     private void SetActiveCameraController(bool value)
@@ -75,8 +82,22 @@ public class SpectatorController : MonoBehaviour
         GameGUI.SpectatePlayer(newPlayer);
         ShowPlayerBodyInSpectatorMode(newPlayer, false);
         SetupCamera(newPlayer.PlayerCamera);
-        newPlayer.OnDestroyEvent += OnDestroyCurrentSpecatingPlayer;
+
+        AddOrRemoveEvents(newPlayer, true);        
         //newPlayer.PlayerCamera.gameObject.SetActive(true);        
+    }
+
+    private void AddOrRemoveEvents(GamePlayer newPlayer, bool add)
+    {
+        if (add)
+        {
+            newPlayer.OnDestroyEvent += OnDestroyCurrentSpectatingPlayer;
+            newPlayer.OnDieEvent += OnDieCurrentSpectatingPlayer;
+        }
+        else
+        {
+            newPlayer.OnDestroyEvent -= OnDestroyCurrentSpectatingPlayer;
+        }
     }
 
     private void SetupCamera(Camera camera)
@@ -93,7 +114,7 @@ public class SpectatorController : MonoBehaviour
             GameGUI.UnSpectatePlayer(player);
             //player.PlayerCamera.gameObject.SetActive(false);
             ShowPlayerBodyInSpectatorMode(player, true);
-            player.OnDestroyEvent -= OnDestroyCurrentSpecatingPlayer;
+            AddOrRemoveEvents(player, false);
         }
     }
 
@@ -114,8 +135,13 @@ public class SpectatorController : MonoBehaviour
         
         player.SetLayerForPlayerAndCamera(layer);
     }
-
+    
     private void NextPlayer()
+    {
+        NextPlayer(true);
+    }
+
+    private void NextPlayer(bool ifAllDeadRevertToLocal)
     {
         var alivePlayers = GamePlayer.GetAlivePlayers().ToArray();
         var index = spectatorPlayerIndex;
@@ -134,9 +160,18 @@ public class SpectatorController : MonoBehaviour
             }
             spectatorPlayerIndex = index;            
         }
+        else if (ifAllDeadRevertToLocal && spectatorPlayer != GamePlayer.Local)
+        {
+            RevertToLocalPlayer();
+        }
     }
 
-    private void OnDestroyCurrentSpecatingPlayer()
+    private void OnDieCurrentSpectatingPlayer()
+    {
+        NextPlayer(false);
+    }
+
+    private void OnDestroyCurrentSpectatingPlayer()
     {
         NextPlayer();
     }
