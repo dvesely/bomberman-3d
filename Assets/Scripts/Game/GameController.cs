@@ -11,6 +11,8 @@ public class GameController : NetworkBehaviour
     const int DELAY_AFTER_END_ROUND = 5;
     const int DELAY_START_START_ROUND = 10;
 
+    const int PLAYERS_ALIVE_TO_END_ROUND = 1;
+
     const int DELAY_ENTER_TO_SPECTATOR_MODE = DELAY_AFTER_END_ROUND - 2;
 
     const int ROUND_TIME = 360;//seconds
@@ -275,7 +277,7 @@ public class GameController : NetworkBehaviour
 
     private bool IsEnoughPlayersDeadToEndRound(GamePlayer ignorePlayer)
     {
-        return players.Where(x => (ignorePlayer == null || x.netId != ignorePlayer.netId) && !x.IsDead).Count() < 1;
+        return players.Where(x => (ignorePlayer == null || x.netId != ignorePlayer.netId) && !x.IsDead).Count() <= PLAYERS_ALIVE_TO_END_ROUND;
     }    
 
     #region "Spectator Mode"

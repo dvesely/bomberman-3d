@@ -66,7 +66,7 @@ public static class Game
 
     public static void JoinLobby(string ipAddress)
     {
-        AlertWindow.StaticShow("Navazuje se spojení se serverem...");
+        ShowAlert("Navazuje se spojení se serverem...");
 
         NetworkManager.Singleton.networkAddress = ipAddress;
         NetworkManager.Singleton.StartClient();
@@ -75,7 +75,7 @@ public static class Game
     public static void CreateLobby()
     {
         HideAll();
-        AlertWindow.StaticShow("Vytváření lobby...");
+        ShowAlert("Vytváření lobby...");
         NetworkServer.Reset();
         NetworkManager.Singleton.StartHost();
     }
@@ -138,7 +138,7 @@ public static class Game
 
     public static void StartGameClient()
     {
-        //SceneManager.
+        ShowAlert("Spouštění hry...");
     }
 
     public static void GameOver()
@@ -196,6 +196,16 @@ public static class Game
         if (!LocalPlayer.IsLobby) return false;
 
         return Player.TrySwitchLocalPlayersAndGamePlayersServer(PlayerEnum.Game);
+    }
+
+    public static void ShowAlert(string msg)
+    {
+        AlertWindow.StaticShow(msg);
+    }
+
+    public static void HideAlert()
+    {
+        AlertWindow.StaticHide();
     }
 
     private static void HideAll()

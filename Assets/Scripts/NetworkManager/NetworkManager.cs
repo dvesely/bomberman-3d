@@ -6,7 +6,8 @@ using UnityEngine.Networking;
 
 public class NetworkManager : UnityEngine.Networking.NetworkManager
 {
-    const int MAX_CONNECTIONS = 10;
+    const bool SHOW_HUD = true;
+    const int MAX_CONNECTIONS = 2;
 
     private static NetworkManager _singleton;
 
@@ -17,6 +18,7 @@ public class NetworkManager : UnityEngine.Networking.NetworkManager
 
     public static void SetReadyAndAddPlayer(NetworkConnection conn)
     {
+        Debug.LogError("ADD PLAYER");
         if (!ClientScene.ready)
             ClientScene.Ready(conn);
 
@@ -27,7 +29,7 @@ public class NetworkManager : UnityEngine.Networking.NetworkManager
         }
 
         if (ClientScene.localPlayers.Count == 0)
-            ClientScene.AddPlayer(0);
+            ClientScene.AddPlayer(0);        
     }
 
     public static string GetPlayerNameServer(NetworkConnection conn)
@@ -81,6 +83,13 @@ public class NetworkManager : UnityEngine.Networking.NetworkManager
             Destroy(gameObject);
         }
     }
+    
+    private void OnEnable()
+    {
+        var netHUD = GetComponent<NetworkManagerHUD>();
+        if (netHUD != null)
+            netHUD.enabled = SHOW_HUD;
+    }
 
     private void Start()
     {
@@ -109,9 +118,10 @@ public class NetworkManager : UnityEngine.Networking.NetworkManager
     {
         base.OnStartClient(client);
         Message.RegisterClientHandlers(client);        
-        clientConnectedToServer = false;        
+        clientConnectedToServer = false;
         //Debug.LogError("Start Client");
-        //SceneManager.Init();
+        //SceneManager.Init();  
+        //SetReadyAndAddPlayer(client.connection);
     }
 
     public override void OnStopHost()
@@ -124,22 +134,25 @@ public class NetworkManager : UnityEngine.Networking.NetworkManager
     {
         //Debug.LogError("Client Connect");
         //if (!clients.ContainsKey(conn.connectionId)) return;
-        //base.OnClientConnect(conn);
-        clientConnectedToServer = true;
-        onClientConnectFired = true;        
-        SetReadyAndAddPlayer(conn);        
+        //base.OnClientConnect(conn);           
+        if (!clientConnectedToServer)
+        {            
+            clientConnectedToServer = true;
+            SetReadyAndAddPlayer(conn);
+        }            
+        onClientConnectFired = true; 
     }
 
     public override void OnClientNotReady(NetworkConnection conn)
     {
         base.OnClientNotReady(conn);
-        Debug.LogFormat("CLIENT READY " + conn);
+        //Debug.LogFormat("CLIENT READY " + conn);
     }
 
     public override void OnServerReady(NetworkConnection conn)
     {
         base.OnServerReady(conn);
-        Debug.LogFormat("SERVER READY " + conn);
+        //Debug.LogFormat("SERVER READY " + conn);
     }
 
     public override void OnClientSceneChanged(NetworkConnection conn)
@@ -152,6 +165,7 @@ public class NetworkManager : UnityEngine.Networking.NetworkManager
         else
         {
             onClientConnectFired = false;
+            print("Not Add player");
         }
 
         //Debug.LogError("OnClientSceneChange: " + onClientConnectFired);
@@ -220,14 +234,24 @@ public class NetworkManager : UnityEngine.Networking.NetworkManager
         //base.OnServerAddPlayer(conn, playerControllerId);
         var playerPrefab = SceneManager.GetPlayerPrefabByCurrentScene();
 
-        var freeSpawn = SpawnController.GetFreeSpawn();
+        var isGamePlayer = playerPrefab.GamePlayer != null;
+        SpawnController freeSpawn = null;
+        
+        if (isGamePlayer)
+        {
+            freeSpawn = SpawnController.GetFreeSpawn();
 
-        if (freeSpawn == null)
-            throw new InvalidOperationException("Pro hráče neexistuje volné místo pro spawn.");
+            if (freeSpawn == null)
+                throw new InvalidOperationException("Pro hráče neexistuje volné místo pro spawn.");
+        }
 
         var player = Instantiate(playerPrefab);
-        player.transform.position = freeSpawn.transform.position;
-        player.transform.rotation = freeSpawn.transform.rotation;
+        
+        if (isGamePlayer)
+        {
+            player.transform.position = freeSpawn.transform.position;
+            player.transform.rotation = freeSpawn.transform.rotation;
+        }
 
         NetworkServer.AddPlayerForConnection(conn, player.gameObject, playerControllerId);
 
@@ -252,7 +276,9 @@ public class NetworkManager : UnityEngine.Networking.NetworkManager
         switch (errorType)
         {
             case NetworkError.Timeout:
-                msg = clientConnectedToServer ? "Spojení se serverem bylo přerušeno." : "Server nebyl nalezen. Zkontrolujte IP adresu.";                
+                msg = clientConnectedToServer ? 
+                    "Spojení se serverem bylo přerušeno." : 
+                    "Server nebyl nalezen. Zkontrolujte IP adresu.";                
                 break;
             default:
                 msg = null;
@@ -262,7 +288,7 @@ public class NetworkManager : UnityEngine.Networking.NetworkManager
         if (msg != null)
         {
             AlertWindow.StaticHide();
-            AlertWindow.Show(msg);
+            AlertWindow.ShowClose(msg);            
         }
     }
 

@@ -38,7 +38,8 @@ public class LobbyPlayer : NetworkBehaviour
         if (isLocalPlayer)
         {
             InitLocalPlayer();
-            CmdSetReady(true);
+            //CmdSetReady(true);
+            Game.HideAlert();
         }
 
         InitKickButton();

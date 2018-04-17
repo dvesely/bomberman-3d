@@ -11,6 +11,8 @@ public static class Keymap
     public static string TriggerBomb = "Fire2";
     public static string SwitchKeyboardAndMouse = "q";
 
+    public static string GameMenu = "escape";
+
     public static string CameraUp = "up";
     public static string CameraDown = "down";
     public static string CameraLeft = "left";

@@ -12,7 +12,7 @@ public class GamePlayer : NetworkBehaviour
 {
     public const float BASE_SPEED = 5f;
     public const int MAX_HEALTH = 100;
-    public const int START_HEALTH = 100;
+    public const int START_HEALTH = 1;
     public const uint RANGE_INIT_VALUE = 0;
 
     public const float MAX_PLANT_DISTANCE = 4f;
@@ -335,6 +335,9 @@ public class GamePlayer : NetworkBehaviour
         //characterMovement = GetComponent<CharacterMovement>();
 
         CanPlantBombLocal = false;
+
+        Player.ChangeNicknameEvent += GameGUI.SetNicknameInGameMenu;
+
         InitInventoryLocal();
         OnInitLocalPlayer();
     }
@@ -643,7 +646,29 @@ public class GamePlayer : NetworkBehaviour
 
         //Debug.LogFormat("Dead: {0} Grounded: {1}", IsDead, charController.isGrounded);
 
-        ToggleScoreTable();
+        if (Input.GetKeyDown(Keymap.GameMenu))
+        {
+            GameGUI.ToggleGameMenu();
+        }
+
+        if (!GameGUI.IsOpenGameMenu)
+        {
+            ToggleScoreTable();
+
+            if (Input.GetAxis("Mouse ScrollWheel") != 0)
+            {
+                if (Input.GetAxis("Mouse ScrollWheel") < 0)
+                {
+                    inventory.ToPrev();
+                }
+                else
+                {
+                    inventory.ToNext();
+                }
+
+                //zkouska(ref transform.rotation);
+            }
+        }
 
         if (!CanMoveAndPlant)
         {
@@ -657,51 +682,16 @@ public class GamePlayer : NetworkBehaviour
         }
 
         if (IsFreezed) return;
-
-        if (Input.GetButtonDown(Keymap.Fire) && CanPlantBombLocal && InventoryItem.IsReady)
-        {
-            TryPlantBomb();
-        }
-
+        
         Move();
         MoveAnimation();
 
-        //if (charController.isGrounded || true)
-        //{
-        //    if (Input.GetButtonDown(Keymap.Fire) && CanPlantBomb && InventoryItem.IsReady)
-        //    {
-        //        TryPlantBomb();
-        //    }
-
-        //    Move();
-        //    MoveAnimation();
-        //}
-        //else
-        //{
-        //    charController.Move( -Vector3.up * Time.deltaTime);
-        //    //charController.transform.position -= Vector3.up * Time.deltaTime;
-        //    //charController.attachedRigidbody.transform.position -= Vector3.up * Time.deltaTime;
-        //}
-
-        //if (IsDeadLocal) return;
-
-        if (Input.GetAxis("Mouse ScrollWheel") != 0)
+        if (!GameGUI.IsOpenGameMenu)
         {
-            if (Input.GetAxis("Mouse ScrollWheel") < 0)
+            if (Input.GetButtonDown(Keymap.Fire) && CanPlantBombLocal && InventoryItem.IsReady)
             {
-                inventory.ToPrev();
+                TryPlantBomb();
             }
-            else
-            {
-                inventory.ToNext();
-            }
-
-            //zkouska(ref transform.rotation);
-        }
-
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            GameMenu.ToggleGameMenu();
         }
     }
 

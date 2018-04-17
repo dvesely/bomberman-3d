@@ -118,6 +118,11 @@ public class GameGUI : MonoBehaviour
         SetCrosshairColor(valid ? CROSSHAIR_COLOR_VALID : CORSSHAIR_COLOR_INVALID);
     }
 
+    public static void SetNicknameInGameMenu(string value)
+    {
+        singleton.GameMenu.SetNickname(value);
+    }
+
     public static void SetCrosshairColor(Color color)
     {
         singleton.Crosshair.color = color;
@@ -138,6 +143,29 @@ public class GameGUI : MonoBehaviour
         singleton.TimeText.text = string.Format("{0}:{1:00}", seconds / 60, seconds % 60);
         //To display a float number of seconds, timer, as mm:ss, you could use a string.Format as follows:
         //string minSec = string.Format("{0}:{1:00}", (int)timer / 60, (int)timer % 60); guiText.text = minSec;
+    }
+
+    public static bool IsOpenGameMenu
+    {
+        get
+        {
+            return singleton.GameMenu!=null && singleton.GameMenu.IsOpen;
+        }
+    }
+
+    public static void ShowGameMenu()
+    {
+        singleton.GameMenu.Show();
+    }
+
+    public static void HideGameMenu()
+    {
+        singleton.GameMenu.Hide();
+    }
+
+    public static void ToggleGameMenu()
+    {
+        singleton.GameMenu.Toggle();
     }
 
     public static void SetRound(int currentRound, int maxRounds)
@@ -300,6 +328,8 @@ public static void RefreshCooldown(Cooldown cooldown)
     public AlertWindow AlertBottom;
 
     public Text GameRoundsText;
+
+    public GameMenu GameMenu;
 
     private int maxHealth;
     private float max = 2;

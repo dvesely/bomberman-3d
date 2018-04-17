@@ -134,7 +134,6 @@ public class Player : NetworkBehaviour
 
     public override void OnStartLocalPlayer()
     {
-        ChangeNicknameEvent += GameMenu.SetNicknameTextField;
         SetLocalPlayer();
         MuteSoundLocal = false;        
         ChangeMuteEvent(MuteSoundLocal);

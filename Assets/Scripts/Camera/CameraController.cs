@@ -3,7 +3,8 @@ using System.Collections;
 using System;
 
 [RequireComponent(typeof(Camera))]
-public class CameraController : MonoBehaviour {
+public class CameraController : MonoBehaviour
+{
 
     const float DEAD_CAMERA_DISTANCE_BY_PLAYER = 5f;
 
@@ -16,16 +17,16 @@ public class CameraController : MonoBehaviour {
     public float minimumX = -300f;
     public float maximumX = 360F;
     public float minimumY = -60F;
-    public float maximumY = 60F;    
+    public float maximumY = 60F;
 
-    private Camera camera;    
+    private Camera camera;
     private Camera mainCamera;
     private GamePlayer gamePlayer;
     private Transform transformToRotate;
     private SkinnedMeshRenderer playerBody;
 
     private float rotationY = 0f;
-    
+
     private bool canRotate;
     private bool controlWithKeyboard;
     private float sensitivity;
@@ -45,7 +46,7 @@ public class CameraController : MonoBehaviour {
 
     private void OnEnable()
     {
-        gamePlayer.OnChangeIsDead += OnPlayerChangeDeadState;        
+        gamePlayer.OnChangeIsDead += OnPlayerChangeDeadState;
     }
 
     private void OnDisable()
@@ -73,7 +74,7 @@ public class CameraController : MonoBehaviour {
     {
         SwitchToKeyboard(false);
     }
-    
+
     private void Start()
     {
         if (gamePlayer.isLocalPlayer)
@@ -87,7 +88,7 @@ public class CameraController : MonoBehaviour {
         transform.localPosition = FIRST_PERSON_POSITION;
 
         //Layer.SetLayerRecursively(gamePlayer.gameObject, LayerEnum.LocalPlayer);
-        gamePlayer.SetLayerForPlayerAndCamera(LayerEnum.LocalPlayer);        
+        gamePlayer.SetLayerForPlayerAndCamera(LayerEnum.LocalPlayer);
 
         canRotate = true;
         transformToRotate = gamePlayer.transform;
@@ -106,7 +107,7 @@ public class CameraController : MonoBehaviour {
         }
         else
         {
-            SetFirstPersonView();            
+            SetFirstPersonView();
         }
     }
 
@@ -141,7 +142,7 @@ public class CameraController : MonoBehaviour {
 
     public void SetFirstPersonView()
     {
-        StopAllCoroutines();        
+        StopAllCoroutines();
         transform.rotation = gamePlayer.transform.rotation;
         transform.localPosition = FIRST_PERSON_POSITION;
         RenderPlayerBody(false);
@@ -155,6 +156,10 @@ public class CameraController : MonoBehaviour {
 
         if (Input.GetKeyDown(Keymap.SwitchKeyboardAndMouse))
             ToggleKeyboardAndMouse();
+
+        if (GameGUI.IsOpenGameMenu)
+            return;
+
             /*
             if (Input.GetKeyDown(KeyCode.Alpha1))
             {//view camera
@@ -169,9 +174,9 @@ public class CameraController : MonoBehaviour {
             }*/
 
 
-        if (controlWithKeyboard)
+            if (controlWithKeyboard)
             KeyboardRotation();
-        else            
+        else
             MouseRotation();
 
 
@@ -227,11 +232,11 @@ public class CameraController : MonoBehaviour {
     }
 
     private void SetCameraRotation(float x, float y)
-    {        
+    {
         rotationY += y * sensitivity;
         rotationY = Mathf.Clamp(rotationY, minimumY, maximumY);
-        
-        transform.localEulerAngles = new Vector3(-rotationY, 0, 0);        
+
+        transform.localEulerAngles = new Vector3(-rotationY, 0, 0);
         transformToRotate.Rotate(new Vector3(0, x * sensitivity, 0));
     }
 }
