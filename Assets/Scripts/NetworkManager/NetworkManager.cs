@@ -6,8 +6,8 @@ using UnityEngine.Networking;
 
 public class NetworkManager : UnityEngine.Networking.NetworkManager
 {
-    const bool SHOW_HUD = true;
-    const int MAX_CONNECTIONS = 2;
+    const bool SHOW_HUD = Game.DEBUG;
+    const int MAX_CONNECTIONS = 10;
 
     private static NetworkManager _singleton;
 
@@ -18,7 +18,6 @@ public class NetworkManager : UnityEngine.Networking.NetworkManager
 
     public static void SetReadyAndAddPlayer(NetworkConnection conn)
     {
-        Debug.LogError("ADD PLAYER");
         if (!ClientScene.ready)
             ClientScene.Ready(conn);
 
@@ -234,7 +233,7 @@ public class NetworkManager : UnityEngine.Networking.NetworkManager
         //base.OnServerAddPlayer(conn, playerControllerId);
         var playerPrefab = SceneManager.GetPlayerPrefabByCurrentScene();
 
-        var isGamePlayer = playerPrefab.GamePlayer != null;
+        var isGamePlayer = playerPrefab.GetComponent<GamePlayer>() != null;
         SpawnController freeSpawn = null;
         
         if (isGamePlayer)

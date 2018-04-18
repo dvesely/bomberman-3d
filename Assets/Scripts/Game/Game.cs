@@ -8,6 +8,8 @@ public enum GuiEnum { MainMenu, Game, Lobby }
 
 public static class Game
 {
+    public const bool DEBUG = true;
+
     const string MAP_SCENE = "Prostredi";
 
     public static event Action OnCreateServer = delegate { };

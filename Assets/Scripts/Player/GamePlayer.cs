@@ -12,7 +12,7 @@ public class GamePlayer : NetworkBehaviour
 {
     public const float BASE_SPEED = 5f;
     public const int MAX_HEALTH = 100;
-    public const int START_HEALTH = 1;
+    public const int START_HEALTH = 100;
     public const uint RANGE_INIT_VALUE = 0;
 
     public const float MAX_PLANT_DISTANCE = 4f;
@@ -981,14 +981,14 @@ void Update () {
 
     private void SetAnimationServerToAllClients(AnimationEnum animation)
     {
-        SetAnimation(animation);
+        //animator.SetTrigger(animation.ToString());
         RpcSetAnimation(animation.ToString());
     }
 
     [ClientRpc]
     private void RpcSetAnimation(string name)
     {
-        SetAnimation(name);
+        animator.SetTrigger(name);
     }
 
     public void GiveHealthServer(int amount)

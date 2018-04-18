@@ -50,6 +50,12 @@ public class SpawnController : MonoBehaviour {
 
     //private HashSet<GameObject> blockingObjects = new HashSet<GameObject>(); 
 
+    private void Awake()
+    {
+        GetComponentsInChildren<Renderer>()
+            .ToList().ForEach(x => x.enabled = false);
+    }
+
     public bool IsSpawnFree()
     {        
         var position = transform.position;

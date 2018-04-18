@@ -51,9 +51,11 @@ public class LobbyPlayer : NetworkBehaviour
     public void InitLocalPlayer()
     {
         if (isServer)
+        {
             InitHost();
-        else
-            HideStartGameButton();
+        }
+
+        ShowStartGameButton(isServer);
 
         ReadyButton.onClick.AddListener(ToggleReady);
     }
@@ -133,9 +135,9 @@ public class LobbyPlayer : NetworkBehaviour
         ReadyButton.interactable = true;
     }
 
-    private void HideStartGameButton()
+    private void ShowStartGameButton(bool value)
     {
-        LobbyController.HideStartGameButton();
+        LobbyController.ShowStartGameButton(value);
     }
 
     private void DisableStartGameButton()
@@ -151,6 +153,12 @@ public class LobbyPlayer : NetworkBehaviour
     private bool IsAllPlayersReadyServer()
     {
         return LobbyController.Players().All(x => x.IsReady);
+    }
+
+    private void OnDestroy()
+    {
+        if (!isLocalPlayer && !isServer)
+            OnRemove();
     }
 
     //private void OnDestroy()

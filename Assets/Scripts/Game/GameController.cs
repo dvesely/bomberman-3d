@@ -9,13 +9,13 @@ using UnityEngine.SceneManagement;
 public class GameController : NetworkBehaviour
 {
     const int DELAY_AFTER_END_ROUND = 5;
-    const int DELAY_START_START_ROUND = 10;
+    const int DELAY_START_START_ROUND = 3;
 
     const int PLAYERS_ALIVE_TO_END_ROUND = 1;
 
     const int DELAY_ENTER_TO_SPECTATOR_MODE = DELAY_AFTER_END_ROUND - 2;
 
-    const int ROUND_TIME = 360;//seconds
+    const int ROUND_TIME = 60;//seconds
     const int ROUNDS = 2;
 
     public static GameController Singleton { get { return singleton; } }
@@ -165,11 +165,16 @@ public class GameController : NetworkBehaviour
             {
                 isRoundRunningServer = true;
                 RpcNewRound();
-                players.ForEach(p => p.CanMoveAndPlantServer(isRoundRunningServer));
+                StopAllPlayersServer();
                 StartRoundTimer();
             };
 
         return Utils.ActionEverySecondCoroutine(DELAY_START_START_ROUND, (s) => RpcRoundBeginTimer(s), onStartNewRound);
+    }
+
+    private void StopAllPlayersServer()
+    {
+        players.ForEach(p => p.CanMoveAndPlantServer(isRoundRunningServer));
     }
 
     [ClientRpc]
@@ -211,6 +216,7 @@ public class GameController : NetworkBehaviour
         isEndedRoundServer = true;
         isRoundRunningServer = false;        
         StopAllCoroutines();
+        StopAllPlayersServer();
         RpcEndRound();
         roundTimes[roundServer - 1] = ROUND_TIME - RoundTime;        
 
@@ -261,6 +267,8 @@ public class GameController : NetworkBehaviour
 
     private void OnDestroyPlayerServer(GamePlayer player)
     {
+        if (!isServer) return;
+
         if (IsEnoughPlayersDeadToEndRound())
         {
             EndRoundServer();
