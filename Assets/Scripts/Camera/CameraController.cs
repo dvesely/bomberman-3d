@@ -160,6 +160,9 @@ public class CameraController : MonoBehaviour
         if (GameGUI.IsOpenGameMenu)
             return;
 
+        if (!gamePlayer.CanRotateWithCamera)
+            return;
+
             /*
             if (Input.GetKeyDown(KeyCode.Alpha1))
             {//view camera

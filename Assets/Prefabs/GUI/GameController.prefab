@@ -38,7 +38,7 @@ GameObject:
   - component: {fileID: 114600239825070646}
   - component: {fileID: 114606302094350918}
   m_Layer: 5
-  m_Name: Label
+  m_Name: WinnerTextLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -380,7 +380,7 @@ GameObject:
   - component: {fileID: 114834354653744010}
   - component: {fileID: 114406285173198436}
   m_Layer: 5
-  m_Name: WinnerText
+  m_Name: WinnerTextName
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1028,7 +1028,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe4c1f0c92ad8b24ba36e1c3e91e665c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  WinnerText: {fileID: 114834354653744010}
+  WinnerTextLabel: {fileID: 114600239825070646}
+  WinnerTextName: {fileID: 114834354653744010}
   GameTimeText: {fileID: 114824320108179490}
   DisconnectButton: {fileID: 114124805029780668}
   PlayerList: {fileID: 224094651395690764}
@@ -1131,10 +1132,10 @@ MonoBehaviour:
     m_Alignment: 1
     m_AlignByGeometry: 0
     m_RichText: 1
-    m_HorizontalOverflow: 0
+    m_HorizontalOverflow: 1
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "Vyhr\xE1l hr\xE1\u010D "
+  m_Text: "Vyhr\xE1l hr\xE1\u010D"
 --- !u!114 &114606302094350918
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -1707,7 +1708,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 100
+  m_SortingOrder: 50
   m_TargetDisplay: 0
 --- !u!224 &224094651395690764
 RectTransform:

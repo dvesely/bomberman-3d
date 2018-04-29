@@ -4,15 +4,18 @@ public enum ScoreType
 {
     KILL,
     SELF_KILL,
-    DEATH
+    DEATH,
+    WinRound,
 }
 
-public class ScoreUtil
+public static class ScoreUtil
 {
-    public static int ToNumber(ScoreType scoreType)
+    public static int ToNumber(this ScoreType scoreType)
     {
         switch (scoreType)
         {
+            case ScoreType.WinRound:
+                return 100;
             case ScoreType.KILL:
                 return 200;
             case ScoreType.SELF_KILL:

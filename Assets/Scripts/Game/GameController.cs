@@ -9,14 +9,23 @@ using UnityEngine.SceneManagement;
 public class GameController : NetworkBehaviour
 {
     const int DELAY_AFTER_END_ROUND = 5;
-    const int DELAY_START_START_ROUND = 3;
+    const int DELAY_START_START_ROUND = 1;
 
     const int PLAYERS_ALIVE_TO_END_ROUND = 1;
 
     const int DELAY_ENTER_TO_SPECTATOR_MODE = DELAY_AFTER_END_ROUND - 2;
 
-    const int ROUND_TIME = 60;//seconds
-    const int ROUNDS = 2;
+    const int ROUND_TIME = 30;//seconds
+    const int ROUNDS = 1;
+
+    public static bool GameOver
+    {
+        get
+        {
+            return Singleton == null ||
+                Singleton.IsGameOver;
+        }
+    }
 
     public static GameController Singleton { get { return singleton; } }
 
@@ -33,7 +42,7 @@ public class GameController : NetworkBehaviour
     public event Action<int> OnChangeTimeBeforeNewRound = delegate { };
     public event Action<int, int> OnChangeRound = delegate { };
 
-    public event Action OnInitRound = delegate { };
+    public event Action OnInitRoundServer = delegate { };
     public event Action OnNewRound = delegate { };    
     public event Action OnEndRound = delegate { };
     public event Action OnGameOver = delegate { };
@@ -45,7 +54,14 @@ public class GameController : NetworkBehaviour
     public int CurrentRound { get { return roundServer; } }
     public int MaxRounds { get { return ROUNDS; } }
     //public float GameTime { get { return gameTimeServer; } }    
-    public bool IsGameOver { get { return roundServer >= MaxRounds; } }
+    public bool IsGameOver
+    {
+        get
+        {
+            return _isGameOverServer;
+        }        
+    }
+
 
     [SyncVar(hook = "OnChangeTimeHook")]
     private int roundTimeServer;
@@ -59,6 +75,8 @@ public class GameController : NetworkBehaviour
     private bool isEndedRoundServer;
     private bool isRoundRunningServer;
     private float[] roundTimes;
+    [SyncVar]
+    private bool _isGameOverServer;
 
     private Coroutine roundTimerCoroutine;
 
@@ -99,7 +117,7 @@ public class GameController : NetworkBehaviour
         //Utils.CreateSingleton(ref singleton, this);  
         singleton = this;
                 
-        SpectatorController.IsSpectatorMode = false;
+        SpectatorController.IsSpectatorMode = false;        
     }
 
     private void Start()
@@ -107,8 +125,17 @@ public class GameController : NetworkBehaviour
         if (isServer)
         {
             roundServer = 0;
-            NewRoundServer();            
+            StartCoroutine(StartGameAfterAllPlayersIsConnected());
         }
+    }
+
+    private IEnumerator StartGameAfterAllPlayersIsConnected()
+    {
+        while (players.Any(x => !x.IsConnectedToGameServer))
+        {
+            yield return new WaitForSeconds(2);            
+        }
+        NewRoundServer();            
     }
 
     private void InitServer()
@@ -117,9 +144,10 @@ public class GameController : NetworkBehaviour
 
         isEndedRoundServer = true;
         isRoundRunningServer = false;
+        _isGameOverServer = false;
         roundTimes = new float[MaxRounds];
 
-        OnInitRound += RespawnAllPlayersServer;        
+        OnInitRoundServer += RespawnAllPlayersServer;        
         //gameTimeServer = 0;        
     }
 
@@ -131,7 +159,9 @@ public class GameController : NetworkBehaviour
         OnGameOver = HideAlert;
 
         GameGUI.SetTime(roundTimeServer);
-        GameGUI.SetRound(roundServer, ROUNDS);        
+        GameGUI.SetRound(roundServer, ROUNDS);
+
+        ShowAlert("Čeká se na připojení všech hráčů...");
     }
 
     private void ShowAlert(string text)
@@ -155,7 +185,8 @@ public class GameController : NetworkBehaviour
         isEndedRoundServer = false;
         roundTimeServer = ROUND_TIME;
         roundServer++;
-        OnInitRound();
+        OnInitRoundServer();
+        RpcInitNewRound();        
         StartCoroutine(RoundBeginForCoroutineServer());
     }
 
@@ -165,17 +196,46 @@ public class GameController : NetworkBehaviour
             {
                 isRoundRunningServer = true;
                 RpcNewRound();
-                StopAllPlayersServer();
+                SetAllPlayers(true);
                 StartRoundTimer();
             };
 
         return Utils.ActionEverySecondCoroutine(DELAY_START_START_ROUND, (s) => RpcRoundBeginTimer(s), onStartNewRound);
     }
 
-    private void StopAllPlayersServer()
+    private void SetAllPlayers(bool canMoveAndBeDamageable, bool canRotateWithCamera = true)
     {
-        players.ForEach(p => p.CanMoveAndPlantServer(isRoundRunningServer));
+        players.ForEach(
+            p => 
+            {
+                p.SetDamageableServer(canMoveAndBeDamageable);
+                p.CanMoveAndPlantServer(canMoveAndBeDamageable);
+                p.SetCanRotateWithCameraServer(canRotateWithCamera);
+            }
+        );
     }
+
+    //private void SetWinRoundPlayerServer()
+    //{
+    //    var max = players
+    //        .Where(x => !x.IsDeadServer)
+    //        .Max(x => x.Health);
+
+    //    if (max > 0)
+    //    {
+    //        players
+    //            .Where(x => x.Score == max)
+    //            .ToList()
+    //            .ForEach(x => x.GiveScoreServer(ScoreType.WinRound));
+    //    }
+    //}
+
+    [ClientRpc]
+    private void RpcInitNewRound()
+    {
+        WoodBoxController.ShowAllWoodboxes();        
+    }
+
 
     [ClientRpc]
     private void RpcRoundBeginTimer(int seconds)
@@ -216,11 +276,11 @@ public class GameController : NetworkBehaviour
         isEndedRoundServer = true;
         isRoundRunningServer = false;        
         StopAllCoroutines();
-        StopAllPlayersServer();
+        SetAllPlayers(false, !IsGameOver);
         RpcEndRound();
         roundTimes[roundServer - 1] = ROUND_TIME - RoundTime;        
 
-        if (IsGameOver)
+        if (roundServer >= MaxRounds)
         {            
             GameOverServer();
         }
@@ -238,12 +298,17 @@ public class GameController : NetworkBehaviour
     [ClientRpc]
     private void RpcGameOver(float gameTime)
     {
+        if (GamePlayer.Local != null)
+            GamePlayer.Local.GameOver();
+
         SummaryTable.CreateSummaryTable(GamePlayer.GetAllPlayers(), gameTime);
+
         OnGameOver();
     }
 
     private void GameOverServer()
     {
+        _isGameOverServer = true;
         float gameTime = GameTimeServer();
         RpcGameOver(gameTime);
     }
@@ -257,6 +322,15 @@ public class GameController : NetworkBehaviour
     {
         if (IsEnoughPlayersDeadToEndRound(player))
         {
+            var lastAlivePlayer = players
+                .Where(x => !x.IsDeadServer)
+                .FirstOrDefault();
+
+            if (lastAlivePlayer != null)
+            {
+                lastAlivePlayer.GiveScoreServer(ScoreType.WinRound);
+            }
+
             EndRoundServer();
         }
         else
@@ -361,10 +435,10 @@ public class GameController : NetworkBehaviour
     }
 
     private IEnumerator RoundTimerCoroutine()
-    {        
+    {
         while (roundTimeServer > 0)
         {
-            yield return new WaitForSeconds(1);
+            yield return new WaitForSeconds(1);            
             roundTimeServer--;            
         }        
         EndRoundServer();

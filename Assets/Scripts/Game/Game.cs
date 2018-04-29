@@ -8,7 +8,7 @@ public enum GuiEnum { MainMenu, Game, Lobby }
 
 public static class Game
 {
-    public const bool DEBUG = true;
+    public const bool DEBUG = false;
 
     const string MAP_SCENE = "Prostredi";
 
@@ -78,7 +78,11 @@ public static class Game
     {
         HideAll();
         ShowAlert("Vytváření lobby...");
-        NetworkServer.Reset();
+
+        var result = Network.TestConnectionNAT();
+
+        Debug.Log(result);
+
         NetworkManager.Singleton.StartHost();
     }
 

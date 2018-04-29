@@ -12,7 +12,7 @@ public class GamePlayer : NetworkBehaviour
 {
     public const float BASE_SPEED = 5f;
     public const int MAX_HEALTH = 100;
-    public const int START_HEALTH = 100;
+    public const int START_HEALTH = 1;
     public const uint RANGE_INIT_VALUE = 0;
 
     public const float MAX_PLANT_DISTANCE = 4f;
@@ -115,6 +115,10 @@ public class GamePlayer : NetworkBehaviour
     private bool _isDamageableServer;
     [SyncVar]
     private bool _canMoveAndPlantBombServer;
+    [SyncVar]
+    private bool _canRotateWithCameraServer;
+    [SyncVar]
+    private bool _isConnectedToGameServer;
 
     private Dictionary<NetworkInstanceId, uint> playerKills;
 
@@ -223,6 +227,12 @@ public class GamePlayer : NetworkBehaviour
         get { return !IsDead && _canMoveAndPlantBombServer; }        
     }
 
+    public bool CanRotateWithCamera
+    {
+        get { return _canRotateWithCameraServer; }
+        //private set { _canRotateWithCameraServer = value; }
+    }
+
     public bool IsFreezed
     {
         get { return _isFreezeServer; }
@@ -287,6 +297,8 @@ public class GamePlayer : NetworkBehaviour
             //CanPlantBomb = Canl; !value;
         }
     }
+
+    public bool IsConnectedToGameServer { get { return _isConnectedToGameServer; } }
 
     public object Where { get; internal set; }
 
@@ -357,6 +369,7 @@ public class GamePlayer : NetworkBehaviour
         if (isLocalPlayer)
         {
             GameGUI.Init(this);
+            CmdConnectedToGame();
         }
         else
         {
@@ -404,6 +417,7 @@ public class GamePlayer : NetworkBehaviour
         _isDamageableServer = true;
         _speedServer = BASE_SPEED;
         _canMoveAndPlantBombServer = true;
+        _isConnectedToGameServer = false;
 
         MinRangeServer = RANGE_INIT_VALUE;
         hitByBombs = new List<NetworkInstanceId>();
@@ -568,6 +582,11 @@ public class GamePlayer : NetworkBehaviour
         IsDamageable = value;
     }
 
+    public void SetCanRotateWithCameraServer(bool value)
+    {
+        _canRotateWithCameraServer = value;
+    }
+
     private void SetEventsForAllPlayers()
     {
         OnFreeze += ChangeBodyToFreezeColor;
@@ -642,7 +661,7 @@ public class GamePlayer : NetworkBehaviour
 
     private void Update()
     {
-        if (!isLocalPlayer) return;
+        if (!isLocalPlayer || GameController.GameOver) return;
 
         //Debug.LogFormat("Dead: {0} Grounded: {1}", IsDead, charController.isGrounded);
 
@@ -682,17 +701,16 @@ public class GamePlayer : NetworkBehaviour
         }
 
         if (IsFreezed) return;
-        
+
+        if (GameGUI.IsOpenGameMenu) return;
+
+        if (Input.GetButtonDown(Keymap.Fire) && CanPlantBombLocal && InventoryItem.IsReady)
+        {
+            TryPlantBomb();
+        }
+
         Move();
         MoveAnimation();
-
-        if (!GameGUI.IsOpenGameMenu)
-        {
-            if (Input.GetButtonDown(Keymap.Fire) && CanPlantBombLocal && InventoryItem.IsReady)
-            {
-                TryPlantBomb();
-            }
-        }
     }
 
     private void LateUpdate()
@@ -852,6 +870,8 @@ void Update () {
 
     private void Move()
     {
+        if (!charController.enabled) return;
+
         var forward = Input.GetKey(Keymap.Forward);
         var backward = Input.GetKey(Keymap.Backward);
         var left = Input.GetKey(Keymap.Left);
@@ -865,6 +885,7 @@ void Update () {
         position += transform.right * horizontal * movement;
 
         charController.Move(position);
+
         //characterMovement.Move(position);
 
         float newAngle = 0;
@@ -954,7 +975,7 @@ void Update () {
     private void ToggleScoreTable()
     {
         var show = Input.GetKey(Keymap.ScoreTable);
-        ScoreTable.Toggle(show);
+        ScoreTable.Show(show);
     }
 
     private void SetAnimation(string name)
@@ -989,6 +1010,7 @@ void Update () {
     private void RpcSetAnimation(string name)
     {
         animator.SetTrigger(name);
+        netAnimator.SetTrigger(name);
     }
 
     public void GiveHealthServer(int amount)
@@ -1112,6 +1134,11 @@ void Update () {
         return false;
     }
 
+    private void CmdConnectedToGame()
+    {
+        _isConnectedToGameServer = true;
+    }
+
     [Command]
     public void CmdKill()
     {
@@ -1155,7 +1182,12 @@ void Update () {
             scoreType = ScoreType.KILL;
         }
 
-        gamePlayer._scoreServer += ScoreUtil.ToNumber(scoreType);
+        gamePlayer.GiveScoreServer(scoreType);
+    }
+
+    public void GiveScoreServer(ScoreType score)
+    {
+        _scoreServer += score.ToNumber();
     }
 
     private void DieServer()
@@ -1351,9 +1383,9 @@ void Update () {
     }
 
     [Command]
-    private void CmdGiveScore(int amount)
+    public void CmdGiveScore(ScoreType score)
     {
-        this._scoreServer += amount;
+        GiveScoreServer(score);
     }
 
     [Command]
@@ -1456,6 +1488,12 @@ void Update () {
         return player;
     }
 
+    public void GameOver()
+    {
+        GameGUI.HideGameMenu();
+        ScoreTable.Hide();
+    }
+
     private void OnChangeHealthHook(int amount)
     {
         OnChangeHealth(amount);
@@ -1528,6 +1566,9 @@ void Update () {
 
     private void OnDestroy()
     {
+        if (Network.connections.Count() == 0)
+            return;
+
         OnDestroyEvent();
     }
 }

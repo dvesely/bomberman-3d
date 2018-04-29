@@ -118,7 +118,7 @@ public class Player : NetworkBehaviour
 
         ChangeNicknameEvent += (name) =>
         {
-            gameObject.name = name;
+            gameObject.name = name;            
         };
 
         if (LobbyPlayer)
@@ -134,7 +134,8 @@ public class Player : NetworkBehaviour
 
     public override void OnStartLocalPlayer()
     {
-        SetLocalPlayer();
+        SetLocalPlayer();        
+        ChangeNicknameEvent += name => MainMenu.TextFieldValue = name;
         MuteSoundLocal = false;        
         ChangeMuteEvent(MuteSoundLocal);
     }
@@ -148,7 +149,7 @@ public class Player : NetworkBehaviour
     {
         if (isLocalPlayer)
         {
-            CmdGetNickname();
+            CmdChangeNickname(MainMenu.TextFieldValue);
         }
         /*
         if (isLocalPlayer)
@@ -156,7 +157,8 @@ public class Player : NetworkBehaviour
             //SetNickname("pako");
         }            
         else*/
-            ChangeNicknameEvent(Nickname);
+
+        ChangeNicknameEvent(Nickname);
     }
 
     private void SetLocalPlayer()
@@ -202,7 +204,7 @@ public class Player : NetworkBehaviour
         SetNicknameServer(value, true);
     }    
 
-    private bool ExistNickname(string name, Player[] players)
+    private bool ExistNickname(string name, IEnumerable<Player> players)
     {
         foreach (Player player in players)
         {
@@ -228,8 +230,9 @@ public class Player : NetworkBehaviour
         {
             var suffix = 1;
 
-            var players = FindObjectsOfType<Player>();
-
+            var players = FindObjectsOfType<Player>()
+                .Where( x => x != this);
+            //print(players.Count());
             while (ExistNickname(resultNickname, players))
             {
                 resultNickname = string.Format("{0} ({1})", value, suffix);

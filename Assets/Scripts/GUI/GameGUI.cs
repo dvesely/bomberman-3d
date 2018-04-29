@@ -348,7 +348,7 @@ public static void RefreshCooldown(Cooldown cooldown)
 
     private void InitProperties()
     {
-        PlayerNameText = Utils.FindComponentByName<Text>("PlayerNameText");
+        //PlayerNameText = Utils.FindComponentByName<Text>("PlayerNameText");
         AlertCenter.Hide();
         AlertBottom.Hide();
     }

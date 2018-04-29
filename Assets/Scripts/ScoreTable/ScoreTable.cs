@@ -8,8 +8,18 @@ using UnityEngine.UI;
 public class ScoreTable : MonoBehaviour
 {
     private static ScoreTable singleton;
+    
+    public static void Show()
+    {
+        Show(true);
+    }
 
-    public static void Toggle(bool show)
+    public static void Hide()
+    {
+        Show(false);
+    }
+
+    public static void Show(bool show)
     {
         Utils.SetActive(singleton.gameObject, show);
     }

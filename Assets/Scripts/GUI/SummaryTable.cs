@@ -7,7 +7,8 @@ using UnityEngine.UI;
 
 public class SummaryTable : MonoBehaviour
 {
-    public Text WinnerText;
+    public Text WinnerTextLabel;
+    public Text WinnerTextName;
     public Text GameTimeText;
     public Button DisconnectButton;
 
@@ -33,23 +34,42 @@ public class SummaryTable : MonoBehaviour
     {
         if (players != null)
         {
-            foreach (var p in players)
+            foreach (var p in players.OrderByDescending(x => x.Score))
             {
                 var item = Instantiate(PlayerItemPrefab);
-                item.Init(p.Kills, p.Deaths, p.Score);
+                item.Init(p.name, p.Kills, p.Deaths, p.Score);
                 //item.transform.parent = PlayerList;
                 Utils.SetParentInCanvas(item.transform, PlayerList.transform);
             }
 
-            WinnerText.text = GetWinner(players).name;
+            ShowWinnerPlayer(players);
+
         }
         GameTimeText.text = Utils.ToTime(gameTime);
 
         Show();
     }
 
-    public GamePlayer GetWinner(IEnumerable<GamePlayer> players)
+    public void ShowWinnerPlayer(IEnumerable<GamePlayer> players)
     {
-        return players.OrderBy(x => x.Score).FirstOrDefault();
+        var max = players.Max(x => x.Score);
+        var playersWithHighestScore = players.Where(x => x.Score == max);
+        GamePlayer gp;
+
+        if (playersWithHighestScore.Count() > 1)
+            gp = null;
+        else
+            gp = playersWithHighestScore.FirstOrDefault();
+
+        if (gp == null)
+        {
+            WinnerTextLabel.text = "Nebylo možné rozhodnout o vítězi.";
+            WinnerTextName.text = "";
+        }
+        else
+        {
+            WinnerTextLabel.text = "Vyhrál hráč";
+            WinnerTextName.text = gp.name;
+        }
     }
 }

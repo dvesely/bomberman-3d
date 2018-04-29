@@ -52,7 +52,15 @@ public class GameMenu : MonoBehaviour
     {
         Continue.onClick.AddListener(OnContinue);
         Exit.onClick.AddListener(OnExit);
-        NicknameTextField.onEndEdit.AddListener(OnChangeNickname);
+
+        NicknameTextField
+            .onEndEdit.AddListener(OnChangeNickname);        
+    }
+
+    private void Start()
+    {
+        Player.Local.ChangeNicknameEvent += 
+            x => NicknameTextField.text = x;
     }
 
     private void OnContinue()
