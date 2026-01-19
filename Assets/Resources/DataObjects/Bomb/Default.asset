@@ -14,6 +14,6 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: a31cb1016ae1f6140990e968e11e5491, type: 3}
   range: 1
   damage: 50
-  delayExplosion: 1
+  delayExplosion: 2
   durationExplosion: 2
   cooldown: 1

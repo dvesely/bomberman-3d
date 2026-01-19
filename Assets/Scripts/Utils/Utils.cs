@@ -54,6 +54,11 @@ public static class Utils
         return null;
     }
 
+    public static void ToggleActive(GameObject go)
+    {
+        go.SetActive(go.activeSelf);
+    }
+
     public static void SetActive(GameObject go, bool active)
     {
         go.SetActive(active);
@@ -123,11 +128,16 @@ public static class Utils
         return go.GetComponent<T>();
     }
 
-    public static GameObject FindComponentOnServerByNetId(NetworkInstanceId netId)
+    public static GameObject FindGameObjectOnServerByNetId(NetworkInstanceId netId)
+    {
+        return FindGameObjectOnServerByNetId(netId, true);
+    }
+
+    public static GameObject FindGameObjectOnServerByNetId(NetworkInstanceId netId, bool throwException)
     {
         var go = NetworkServer.FindLocalObject(netId);
 
-        if (go == null)
+        if (throwException && go == null)
             throw new MissingReferenceException(string.Format("Object s netId '{0}' nebyl nalezen. (Server)", netId.Value));
 
         return go;
@@ -135,14 +145,29 @@ public static class Utils
 
     public static T FindComponentOnServerByNetId<T>(NetworkInstanceId netId)
     {
-        return FindComponentOnServerByNetId(netId).GetComponent<T>();
+        return FindGameObjectOnServerByNetId(netId, true).GetComponent<T>();
     }
 
-    public static GameObject FindComponentOnClientByNetId(NetworkInstanceId netId)
+    public static T FindComponentOnServerByNetId<T>(NetworkInstanceId netId, T defaultValue)
+    {
+        var go = FindGameObjectOnServerByNetId(netId, false);
+
+        if (go == null)
+            return defaultValue;
+
+        return go.GetComponent<T>();
+    }
+
+    public static GameObject FindGameObjectOnClientByNetId(NetworkInstanceId netId)
+    {
+        return FindGameObjectOnClientByNetId(netId, true);
+    }
+
+    public static GameObject FindGameObjectOnClientByNetId(NetworkInstanceId netId, bool throwException)
     {
         var go = ClientScene.FindLocalObject(netId);
 
-        if (go == null)
+        if (throwException && go == null)
             throw new MissingReferenceException(string.Format("Object s netId '{0}' nebyl nalezen. (Client)", netId.Value));
 
         return go;
@@ -150,7 +175,17 @@ public static class Utils
 
     public static T FindComponentOnClientByNetId<T>(NetworkInstanceId netId)
     {
-        return FindComponentOnClientByNetId(netId).GetComponent<T>();
+        return FindGameObjectOnClientByNetId(netId, true).GetComponent<T>();
+    }
+
+    private static T FindComponentOnClientByNetId<T>(NetworkInstanceId netId, T defaultValue)
+    {
+        var go = FindGameObjectOnClientByNetId(netId, false);
+
+        if (go == null)
+            return defaultValue;
+
+        return go.GetComponent<T>();
     }
 
     public static bool StableSortChildren<T, TResult>(Transform parent, System.Func<T, TResult> keySelector) where T : Behaviour
@@ -338,6 +373,11 @@ public static class Utils
         return go;
     }
 
+    public static TEnum EnumValue<TEnum>(string name)
+    {
+        return (TEnum)System.Enum.Parse(typeof(TEnum), name);
+    }
+
     public static TEnum[] EnumValues<TEnum>()
     {
         return System.Enum.GetValues(typeof(TEnum))
@@ -370,12 +410,32 @@ public static class Utils
         NetworkServer.Destroy(go);
     }
 
+    public static string TimeToText(int seconds)
+    {
+        string text;
+        int abs = Mathf.Abs(seconds);
+        
+        if (abs == 1)
+            text = "sekundu";
+        else if (abs > 1 && abs <= 4)
+            text = "sekundy";
+        else
+            text = "sekund";
+
+        return seconds + " " + text;
+    }
+
     public static IEnumerator ActionEverySecondCoroutine(int seconds, System.Action<int> action)
     {
+        return ActionEverySecondCoroutine(seconds, action, null);
+    }
+
+    public static IEnumerator ActionEverySecondCoroutine(int seconds, System.Action<int> action, System.Action done)
+    {        
         if (action == null) yield return null;
 
         action(seconds);
-
+        
         while (seconds > 0)
         {
             yield return new WaitForSeconds(1);
@@ -383,6 +443,14 @@ public static class Utils
             seconds -= 1;
             action(seconds);
         }
+        if (done != null) done();
+    }
+
+    public static IEnumerator ActionForCoroutine<T>(int seconds, System.Action<T> action, T param)
+    {
+        yield return new WaitForSeconds(seconds);
+        if (action != null)
+            action.Invoke(param);
     }
 
     public static IEnumerator ActionForCoroutine(int seconds, System.Action action)

@@ -4,10 +4,15 @@ using UnityEngine.UI;
 
 public class MainMenu : MonoBehaviour
 {
-
     public static MainMenu Singleton { get { return singleton; } }
 
     private static MainMenu singleton;
+
+    public static string TextFieldValue
+    {
+        get;
+        set;
+    }
 
     public Button CreateButton { get; private set; }
     public Button JoinButton { get; private set; }
@@ -16,12 +21,16 @@ public class MainMenu : MonoBehaviour
 
     private void Awake()
     {
-        Utils.CreateSingleton(ref singleton, this);
+        //Utils.CreateSingleton(ref singleton, this);
+        singleton = this;
 
         InitProperties();
         
         CreateButton.onClick.AddListener(Game.CreateLobby);
         JoinButton.onClick.AddListener(JoinGame);
+
+        TextFieldValue = PlayerNameTextField.text;
+        PlayerNameTextField.onValueChanged.AddListener(x => TextFieldValue = x);
     }    
 
     public void JoinGame()

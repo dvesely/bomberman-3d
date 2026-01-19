@@ -23,12 +23,12 @@ public class SpawnController : MonoBehaviour {
         player.transform.rotation = spawn.transform.rotation;
     }
 
-    public static SpawnController[] GetAllSpawns()
+    public static IEnumerable<SpawnController> GetAllSpawns()
     {
-        if (spawns == null)
-            spawns = FindObjectsOfType<SpawnController>();
+        //if (spawns == null)
+        //    spawns = FindObjectsOfType<SpawnController>();
 
-        return spawns;
+        return FindObjectsOfType<SpawnController>();
     }
 
     public static SpawnController[] GetAllFreeSpawns()
@@ -37,7 +37,24 @@ public class SpawnController : MonoBehaviour {
             .Where( x => x.IsSpawnFree()).ToArray();
     }
 
+    public static SpawnController GetFreeSpawn()
+    {
+        var spawns = GetAllFreeSpawns().ToList();
+
+        var random = spawns.OrderBy(x => new Guid()).ToList();
+
+        return GetAllFreeSpawns()
+            .OrderBy(x => Guid.NewGuid())
+            .FirstOrDefault();
+    }
+
     //private HashSet<GameObject> blockingObjects = new HashSet<GameObject>(); 
+
+    private void Awake()
+    {
+        GetComponentsInChildren<Renderer>()
+            .ToList().ForEach(x => x.enabled = false);
+    }
 
     public bool IsSpawnFree()
     {        

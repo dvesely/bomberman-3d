@@ -25,10 +25,10 @@ public class CanvasController : MonoBehaviour
         go.transform.SetParent(_singleton.transform, false);
     }
 
-    public static void ShowMuteIcon(bool value)
-    {
-        Singleton.ShowMute(value);
-    }
+    //public static void ShowMuteIcon(bool value)
+    //{
+    //    Singleton.ShowMute(value);
+    //}
 
     public MainMenu MainMenu;
     public GameMenu GameMenu;
@@ -43,52 +43,52 @@ public class CanvasController : MonoBehaviour
         if (AlertBottom == null)
             throw new NullReferenceException("AlertBottom neni nastaven.");
 
-        Game.ShowMainMenuGUI();
+        //Game.ShowMainMenuGUI();
     }
 
-    public void ShowMainMenu()
-    {
-        Utils.SetActive(MainMenu, true);        
-    }
+    //public void ShowMainMenu()
+    //{
+    //    Utils.SetActive(MainMenu, true);        
+    //}
 
-    public void HideMainMenu()
-    {
-        Utils.SetActive(MainMenu, false);
-    }
+    //public void HideMainMenu()
+    //{
+    //    Utils.SetActive(MainMenu, false);
+    //}
 
-    public void ShowGameMenu()
-    {
-        Utils.SetActive(GameMenu, true);
-    }
+    //public void ShowGameMenu()
+    //{
+    //    Utils.SetActive(GameMenu, true);
+    //}
     
-    public void HideGameMenu()
-    {
-        Utils.SetActive(GameMenu, false);
-    }
+    //public void HideGameMenu()
+    //{
+    //    Utils.SetActive(GameMenu, false);
+    //}
 
-    public void ToggleGameMenu()
-    {
-        if (isActive(GameMenu))
-            HideGameMenu();
-        else
-            ShowGameMenu();
-    }
+    //public void ToggleGameMenu()
+    //{
+    //    if (isActive(GameMenu))
+    //        HideGameMenu();
+    //    else
+    //        ShowGameMenu();
+    //}
 
-    public void ShowLobby()
-    {
-        Utils.SetActive(Lobby, true);
-    }
+    //public void ShowLobby()
+    //{
+    //    Utils.SetActive(Lobby, true);
+    //}
 
-    public void HideLobby()
-    {
-        Utils.SetActive(Lobby, false);
+    //public void HideLobby()
+    //{
+    //    Utils.SetActive(Lobby, false);
         
-    }
+    //}
 
-    private void ShowMute(bool value)
-    {
-        Utils.SetActive(MuteIcon, value);
-    }
+    //private void ShowMute(bool value)
+    //{
+    //    Utils.SetActive(MuteIcon, value);
+    //}
 
     private bool isActive(MonoBehaviour mb)
     {

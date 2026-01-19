@@ -8,13 +8,18 @@ using UnityEngine.UI;
 public class ScoreTable : MonoBehaviour
 {
     private static ScoreTable singleton;
-
-    public static void Init()
+    
+    public static void Show()
     {
-        //Utils.DestroyAllChildren(singleton.PlayerListVBox.gameObject);
+        Show(true);
     }
 
-    public static void Toggle(bool show)
+    public static void Hide()
+    {
+        Show(false);
+    }
+
+    public static void Show(bool show)
     {
         Utils.SetActive(singleton.gameObject, show);
     }
@@ -30,8 +35,8 @@ public class ScoreTable : MonoBehaviour
         if (itemGO != null)
         {
             Destroy(itemGO.gameObject);
+            singleton.players.Remove(gamePlayer);
         }
-        
     }
 
     public static void SetKills(int amount, GamePlayer gamePlayer)
@@ -57,7 +62,7 @@ public class ScoreTable : MonoBehaviour
 
     public VerticalLayoutGroup PlayerListVBox;
     public ScoreTableItem scoreTableItemPrefab;
-    
+
     public ScoreTableItem this[GamePlayer gamePlayer]
     {
         get
@@ -69,8 +74,9 @@ public class ScoreTable : MonoBehaviour
     private Dictionary<GamePlayer, ScoreTableItem> players = new Dictionary<GamePlayer, ScoreTableItem>();
 
     private void Awake()
-    {        
-        Utils.CreateSingleton(ref singleton, this);
+    {
+        //Utils.CreateSingleton(ref singleton, this);
+        singleton = this;
     }
 
     private void addPlayer(GamePlayer gamePlayer, int kills, int deaths, int score)
@@ -81,39 +87,48 @@ public class ScoreTable : MonoBehaviour
         //Utils.SetParent(scoreTableItem.transform, PlayerListVBox.transform, false);
 
         players[gamePlayer] = scoreTableItem;
+        gamePlayer.OnDestroyEvent += () => RemovePlayer(gamePlayer);
+
+        redrawTable();
 
         scoreTableItem.Init(gamePlayer, kills, deaths, score);
-
-        if (players.Count % 2 == 0)
-            SetEven(scoreTableItem);
-        else
-            SetOdd(scoreTableItem);
     }
+
+    private void redrawTable()
+    {
+        var i = 0;
+        foreach (var item in players.Values)
+        {
+            SetItemByOrder(item, i++);
+        }
+    }
+
+    
 
     private void sortPlayers()
     {
         Utils.StableSortChildren<ScoreTableItem, int>(
-            PlayerListVBox.transform,           
-            
-            x => x.Score,
-            
-            (item, index) => {
-                if (index % 2 == 0)
-                    SetEven(item);
+            PlayerListVBox.transform,
 
-                else
-                    SetOdd(item);
+            x => x.Score,
+
+            (item, index) =>
+            {
+                SetItemByOrder(item, index);
             }
         );
     }
 
-    private void SetOdd(ScoreTableItem item)
+    private void SetItemByOrder(ScoreTableItem item, int order)
     {
-        item.HasBackgroundColor(true);
-    }
-
-    private void SetEven(ScoreTableItem item)
-    {
-        item.HasBackgroundColor(false);
+        if (order % 2 == 0)
+        {//even
+            item.HasBackgroundColor(false);
+        }
+        else
+        {//odd
+            item.HasBackgroundColor(true);
+        }
+            
     }
 }

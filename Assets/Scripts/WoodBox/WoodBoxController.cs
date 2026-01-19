@@ -1,8 +1,16 @@
 ﻿using UnityEngine;
 using System.Collections;
 using UnityEngine.Networking;
+using System.Linq;
 
 public class WoodBoxController : NetworkBehaviour {
+        
+    public static void ShowAllWoodboxes()
+    {
+        var boxes = Resources.FindObjectsOfTypeAll<WoodBoxController>();
+
+        boxes.ToList().ForEach(x => x.Show(true));
+    }
 
     public Ability ability;
 
@@ -15,27 +23,23 @@ public class WoodBoxController : NetworkBehaviour {
             pickup = PickUpController.InstantiateAndSpawnServer(ability, transform.position);             
         }
 
-        Utils.DestroyServer(gameObject);
+        //Utils.DestroyServer(gameObject);                
 
         PlayClipMessage.SendToAll(SoundEnum.WoodBoxCrack, transform.position, 5);
+
+        RpcHide();
 
         return pickup;
     }
 
-    //void OnTriggerEnter(Collider col)
-    //{
-    //    if (Utils.CompareTag(col, Tag.ExplodeBox))
-    //    {
-    //        GameObject smoke = Resources.Load("Prefabs/Wood_Smoke_Particle") as GameObject;
-    //        Destroy(Instantiate(smoke, transform.position, Quaternion.identity), 2.0f);
+    [ClientRpc]
+    private void RpcHide()
+    {
+        Show(false);
+    }
 
-    //        if (Random.value < PickUpController.SPAWN_CHANCE)
-    //        {//spawn pickup
-    //            PickUpController pickUp = PickUpController.GetRandom();
-    //            if (pickUp != null)
-    //                Instantiate(pickUp, transform.position, Quaternion.identity);
-    //        }
-    //        Destroy(gameObject);                       
-    //    }
-    //}
+    private void Show(bool value)
+    {
+        gameObject.SetActive(value);
+    }
 }

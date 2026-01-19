@@ -19,5 +19,14 @@ public class TestController : MonoBehaviour {
 
         if (p == null) return;
         GUI.Label(new Rect(20, 250, 100, 20), p._speedServer.ToString());
+        GUI.Label(new Rect(20, 280, 100, 20), "Kill: K");
+    }
+
+    private void Update()
+    {
+        if (Input.GetKeyDown("k"))
+        {
+            GamePlayer.Local.CmdKill();
+        }
     }
 }

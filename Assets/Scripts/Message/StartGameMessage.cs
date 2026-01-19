@@ -10,4 +10,10 @@ class StartGameMessage : MessageBase
     {
         NetworkServer.SendToAll(Message.StartGame, new StartGameMessage());
     }
+
+    public static void Handler(NetworkMessage netMsg)
+    {
+        var msg = netMsg.ReadMessage<StartGameMessage>();
+        Game.StartGameClient();
+    }
 }

@@ -80,8 +80,6 @@ public class AudioLooper : MonoBehaviour
         {
             audio1.Play();
 
-            print(audio1.clip);
-
             while (durationOfLoop > 0)
             {
                 yield return new WaitForEndOfFrame();

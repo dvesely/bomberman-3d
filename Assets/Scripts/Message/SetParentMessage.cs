@@ -13,6 +13,18 @@ public class SetParentMessage : MessageBase
         NetworkServer.SendToAll(Message.SetParent, new SetParentMessage(gameObject, parent));
     }
 
+    public static void Handler(NetworkMessage netMsg)
+    {        
+        try
+        {
+            SetParentMessage msg = netMsg.ReadMessage<SetParentMessage>();
+            var child = Utils.FindGameObjectOnClientByNetId(msg.netId).transform;
+            var parent = Utils.FindGameObjectOnClientByNetId(msg.parentNetId).transform;
+
+            Utils.SetParent(child, parent);
+        }catch (MissingReferenceException){}
+    }
+
     public NetworkInstanceId netId;
     public NetworkInstanceId parentNetId;
 

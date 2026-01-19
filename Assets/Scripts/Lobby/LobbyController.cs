@@ -36,18 +36,19 @@ public class LobbyController : MonoBehaviour
     public static void InitStartGameButton(UnityAction handler)
     {
         SetInteractableStartButton(false);
-        Utils.SetActive(Singleton.StartGame, true);
-        Singleton.StartGame.onClick.AddListener(handler);
+        Utils.SetActive(Singleton.StartGameButton, true);        
+        Singleton.StartGameButton.onClick.AddListener(handler);
+        
     }
 
-    public static void HideStartGameButton()
+    public static void ShowStartGameButton(bool value)
     {
-        Utils.SetActive(Singleton.StartGame.gameObject, false);
+        Utils.SetActive(Singleton.StartGameButton.gameObject, value);
     }
 
     public static void SetInteractableStartButton(bool value)
-    {
-        Singleton.StartGame.interactable = value;
+    {        
+        Singleton.StartGameButton.interactable = value;
     }
 
     public static void AddRemovePlayerListener(Action action)
@@ -60,21 +61,22 @@ public class LobbyController : MonoBehaviour
         Singleton.OnAddPlayer += action;
     }
 
-    public Button StartGame { get; private set; }
+    public Button StartGameButton { get; private set; }
     public Transform PlayerListTransform { get; private set; }
 
     private event Action OnRemovePlayer = delegate { };
     private event Action OnAddPlayer = delegate { };
 
-    private List<LobbyPlayer> players = new List<LobbyPlayer>();
-    
+    private List<LobbyPlayer> players = new List<LobbyPlayer>();    
 
     private void Awake()
     {
-        Utils.CreateSingleton(ref _singleton, this);
+        _singleton = this;
         
-        StartGame = Utils.FindComponentByName<Button>("StartGameButton");
+        StartGameButton = Utils.FindComponentByName<Button>("StartGameButton");
         PlayerListTransform = Utils.FindComponentByName<Transform>("PlayerList");
+
+        ShowStartGameButton(false);
     }
 
     private void addPlayer(LobbyPlayer player)

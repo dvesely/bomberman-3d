@@ -26,12 +26,12 @@ public class InventoryPanelController : MonoBehaviour {
         spinImage = transform.FindChild("BombIcon/Spin").GetComponent<Image>();        
     }
 
-    private void OnGUI()
-    {
-        var maxW = Screen.width;
-        var maxH = Screen.height;
-        GUI.Label(new Rect(maxW*.8f, maxH*.9f, maxW*.2f, maxH*.1f), inventoryTrasform.childCount.ToString());
-    }
+    //private void OnGUI()
+    //{
+    //    var maxW = Screen.width;
+    //    var maxH = Screen.height;
+    //    GUI.Label(new Rect(maxW*.8f, maxH*.9f, maxW*.2f, maxH*.1f), inventoryTrasform.childCount.ToString());
+    //}
 
     public void SetItem(InventoryItem newItem)
     {   

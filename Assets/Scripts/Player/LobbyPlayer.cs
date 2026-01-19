@@ -21,6 +21,8 @@ public class LobbyPlayer : NetworkBehaviour
     public Button ReadyButton;
     public Text ReadyStatus;
 
+    public Button KickButton;
+
     public event Action OnRemove = delegate { };
 
     [SyncVar(hook = "OnChangeReadyHook")]
@@ -30,7 +32,6 @@ public class LobbyPlayer : NetworkBehaviour
     
     void Start()
     {
-        Game.ShowLobbyGUI();
         LobbyController.AddPlayer(this);        
         _player = GetComponent<Player>();
 
@@ -38,7 +39,10 @@ public class LobbyPlayer : NetworkBehaviour
         {
             InitLocalPlayer();
             //CmdSetReady(true);
+            Game.HideAlert();
         }
+
+        InitKickButton();
 
         SwapButtonAndText(isLocalPlayer);
         UpdateReadyText(isReadyServer);
@@ -47,15 +51,26 @@ public class LobbyPlayer : NetworkBehaviour
     public void InitLocalPlayer()
     {
         if (isServer)
+        {
             InitHost();
-        else
-            HideStartGameButton();
+        }
+
+        ShowStartGameButton(isServer);
 
         ReadyButton.onClick.AddListener(ToggleReady);
     }
 
+    private void InitKickButton()
+    {
+        KickButton.gameObject.SetActive(isServer && !isLocalPlayer);
+
+        if (!KickButton.gameObject.activeSelf) return;
+
+        KickButton.onClick.AddListener( () => KickPlayerServer(connectionToClient) );
+    }
+
     private void InitHost()
-    {   
+    {
         LobbyController.InitStartGameButton(Game.StartGameServer);
         LobbyController.AddRemovePlayerListener(RefreshStartGameButtonServer);
         LobbyController.AddNewPlayerListener(RefreshStartGameButtonServer);
@@ -88,6 +103,11 @@ public class LobbyPlayer : NetworkBehaviour
         RefreshStartGameButtonServer();
     }   
 
+    private void KickPlayerServer(NetworkConnection conn)
+    {
+        DisconnectMessage.SendToClient(conn, DisconnectReason.Kicked);
+    }
+
     private void SwapButtonAndText(bool showButton)
     {
         ReadyStatus.gameObject.SetActive(!showButton);
@@ -115,9 +135,9 @@ public class LobbyPlayer : NetworkBehaviour
         ReadyButton.interactable = true;
     }
 
-    private void HideStartGameButton()
+    private void ShowStartGameButton(bool value)
     {
-        LobbyController.HideStartGameButton();
+        LobbyController.ShowStartGameButton(value);
     }
 
     private void DisableStartGameButton()
@@ -137,7 +157,13 @@ public class LobbyPlayer : NetworkBehaviour
 
     private void OnDestroy()
     {
-        if (gameObject != null)
+        if (!isLocalPlayer && !isServer)
             OnRemove();
     }
+
+    //private void OnDestroy()
+    //{
+    //    if (gameObject != null && !isServer)
+    //        OnRemove();
+    //}
 }

@@ -8,7 +8,8 @@ public enum PlayerEnum { Lobby, Game }
 
 public class Player : NetworkBehaviour
 {
-    #region Static
+    #region Static   
+
     public static Player Local
     {
         get { return _local; }
@@ -19,7 +20,13 @@ public class Player : NetworkBehaviour
         playersServer = new List<Player>();
     }
 
+    public static Player Load(PlayerEnum playerType)
+    {
+        return Prefab.Load<Player>("player/"+playerType.ToString()+"Player");
+    }
+
     //public static void 
+
 
     private static Player _local;
     private static List<Player> playersServer;
@@ -33,6 +40,12 @@ public class Player : NetworkBehaviour
     {
         return playersServer.Remove(player);
     }
+
+    public static Player[] PlayersServer
+    {
+        get { return playersServer.ToArray(); }
+    }
+
 
     public static bool TrySwitchLocalPlayersAndGamePlayersServer(PlayerEnum playerType)
     {
@@ -68,8 +81,8 @@ public class Player : NetworkBehaviour
     {
         get { return _nicknameServer; } 
         private set
-        {
-            _nicknameServer = value;
+        {           
+            _nicknameServer = value;            
         }
     }
 
@@ -82,11 +95,13 @@ public class Player : NetworkBehaviour
 
             _muteSoundLocal = value;
 
-            OnChangeMute(value);            
+            ChangeMuteEvent(value);            
         }
     }
 
-    public event Action<bool> OnChangeMute = delegate { };
+    public event Action<bool> ChangeMuteEvent = delegate { };
+    public event Action<string> ChangeNicknameEvent = delegate { };    
+    
     //public event Action OnUnMute;
 
     [SyncVar(hook = "OnChangeNicknameHook")]
@@ -96,12 +111,20 @@ public class Player : NetworkBehaviour
     private GamePlayer _gamePlayer;
     private bool _muteSoundLocal;
 
-    private event Action<string> ChangeNicknameEvent = delegate { };
-
     private void Awake()
     {
         _lobbyPlayer = GetComponent<LobbyPlayer>();
-        _gamePlayer = GetComponent<GamePlayer>();    
+        _gamePlayer = GetComponent<GamePlayer>();
+
+        ChangeNicknameEvent += (name) =>
+        {
+            gameObject.name = name;            
+        };
+
+        if (LobbyPlayer)
+        {
+            ChangeNicknameEvent += LobbyPlayer.SetNickname;
+        }
     }
 
     public override void OnStartServer()
@@ -111,81 +134,46 @@ public class Player : NetworkBehaviour
 
     public override void OnStartLocalPlayer()
     {
-        AddOnChangeNicknameEvent(GameMenu.SetNicknameTextField);
-        SetLocalPlayer();
-
-        OnChangeMute += (value) =>
-        {
-            print("OK");
-            AudioListener.pause = value;
-            CanvasController.ShowMuteIcon(value);
-        };
-
+        SetLocalPlayer();        
+        ChangeNicknameEvent += name => MainMenu.TextFieldValue = name;
         MuteSoundLocal = false;        
-        OnChangeMute(MuteSoundLocal);
+        ChangeMuteEvent(MuteSoundLocal);
     }
 
     private void Start()
-    {        
-        InitEvents();
+    {
         InitNickname();
-    }
-
-    private void Update()
-    {
-        if (!isLocalPlayer) return;
-        if (Input.GetKeyDown(Keymap.Mute))
-        {
-            MuteSoundLocal = !MuteSoundLocal;
-        }
-    }
-
-    private void InitEvents()
-    {
-        AddOnChangeNicknameEvent((name) =>
-        {
-            gameObject.name = name;
-        });
-
-        if (LobbyPlayer)
-        {
-            AddOnChangeNicknameEvent(LobbyPlayer.SetNickname);            
-        }        
     }
 
     private void InitNickname()
     {
+        if (isLocalPlayer)
+        {
+            CmdChangeNickname(MainMenu.TextFieldValue);
+        }
         /*
         if (isLocalPlayer)
         {
             //SetNickname("pako");
         }            
         else*/
-            ChangeNicknameEvent(Nickname);
+
+        ChangeNicknameEvent(Nickname);
     }
 
     private void SetLocalPlayer()
     {
         _local = this;
-        //if (LobbyPlayer)
-        SetNickname(MainMenu.Singleton.PlayerNameTextField.text);
     }
 
     public void SetNickname(string value)
     {
         CmdChangeNickname(value);
     }
-
-    public void AddOnChangeNicknameEvent(Action<string> evt)
-    {
-        ChangeNicknameEvent += evt;
-    }
     
     private Player SwitchLobbyPlayerAndGamePlayerServer(PlayerEnum playerType)
     {
-        string prefabName = playerType.ToString() + "Player";
-                
-        var newPlayer = Prefab.Instantiate<Player>("Player/" + prefabName);
+        var newPlayer = Instantiate(Load(playerType));
 
         NetworkServer.Spawn(newPlayer.gameObject);
 
@@ -193,9 +181,7 @@ public class Player : NetworkBehaviour
 
         if (wasReplaced)
         {
-            //newPlayer.SetNickname(player.Nickname, false);
-            newPlayer.SetNicknameServer(Nickname, false);
-
+            //newPlayer.SetNickname(player.Nickname, false);            
             //newPlayer.TargetInitGameGUI(connectionToClient);
 
             //NetworkServer.UnSpawn(gameObject);
@@ -207,12 +193,18 @@ public class Player : NetworkBehaviour
     }
 
     [Command]
+    private void CmdGetNickname()
+    {
+        Nickname = NetworkManager.GetPlayerNameServer(connectionToClient);
+    }
+
+    [Command]
     private void CmdChangeNickname(string value)
     {
         SetNicknameServer(value, true);
     }    
 
-    private bool ExistNickname(string name, Player[] players)
+    private bool ExistNickname(string name, IEnumerable<Player> players)
     {
         foreach (Player player in players)
         {
@@ -238,8 +230,9 @@ public class Player : NetworkBehaviour
         {
             var suffix = 1;
 
-            var players = FindObjectsOfType<Player>();
-
+            var players = FindObjectsOfType<Player>()
+                .Where( x => x != this);
+            //print(players.Count());
             while (ExistNickname(resultNickname, players))
             {
                 resultNickname = string.Format("{0} ({1})", value, suffix);
@@ -248,6 +241,7 @@ public class Player : NetworkBehaviour
         }
 
         Nickname = resultNickname;
+        NetworkManager.ChangePlayerNameServer(connectionToClient, resultNickname);
     }
 
     public void OnDestroy()

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using UnityEngine;
 using UnityEngine.Networking;
 
 public class Message
@@ -15,6 +16,8 @@ public class Message
         Alert,
         CloseAlert,
         PlayClip,
+        PlayerName,
+        Disconnect,
     }
 
     public static short SetParent = (int)Type.SetParent;
@@ -24,41 +27,53 @@ public class Message
     public static short Alert = (int)Type.Alert;
     public static short CloseAlert = (int)Type.CloseAlert;
     public static short PlayClip = (int)Type.PlayClip;
+    public static short PlayerName = (int)Type.PlayerName;
+
+    public static short Disconnect = (int)Type.Disconnect;
 
     public static void RegisterClientHandlers(NetworkClient client)
     {
-        client.RegisterHandler(StartGame, OnStartGame);
-        client.RegisterHandler(SetParent, OnSetParent);
-        client.RegisterHandler(Alert, OnAlert);
-        client.RegisterHandler(CloseAlert, OnCloseAlert);
+        client.RegisterHandler(StartGame, StartGameMessage.Handler);
+        client.RegisterHandler(SetParent, SetParentMessage.Handler);
+        client.RegisterHandler(Alert, AlertMessage.Handler);
+        client.RegisterHandler(CloseAlert, AlertMessage.CloseAlertHandler);
         client.RegisterHandler(PlayClip, PlayClipMessage.Handler);
+
+        client.RegisterHandler(Disconnect, OnDisconnectClient);
+        //client.RegisterHandler(PlayerName, PlayerDataMessage.PlayerNameHandler);
     }
 
-    private static void OnStartGame(NetworkMessage netMsg)
+    public static void RegisterServerHandlers()
     {
-        var msg = netMsg.ReadMessage<StartGameMessage>();
-        Game.StartGameClient();
+        //NetworkServer.RegisterHandler(PlayerName, PlayerDataMessage.ChangeNameHandler);
+        NetworkServer.RegisterHandler(MsgType.Disconnect, OnDisconnectServer);
     }
 
-    private static void OnSetParent(NetworkMessage netMsg)
+    private static void OnDisconnectServer(NetworkMessage netMsg) { }
+
+    private static void OnDisconnectClient(NetworkMessage netMsg)
     {
-        SetParentMessage msg = netMsg.ReadMessage<SetParentMessage>();
+        DisconnectMessage msg = netMsg.ReadMessage<DisconnectMessage>();
+        string message;
 
-        var child = Utils.FindComponentOnClientByNetId(msg.netId).transform;
-        var parent = Utils.FindComponentOnClientByNetId(msg.parentNetId).transform;
+        switch (msg.reason)
+        {
+            case DisconnectReason.FullServer:
+                message = "Server je plný.";
+                break;
+            case DisconnectReason.Kicked:
+                message = "Byl jste vyhozen ze serveru.";
+                break;
+            case DisconnectReason.GameAlreadyStarted:
+                message = "Nelze se připojit do již spuštěné hry.";
+                break;
+            default:
+                message = "Byl jste odpojen ze serveru.";
+                break;
+        }
 
-        Utils.SetParent(child, parent);
-    }
+        Game.Disconnect();
 
-    private static void OnAlert(NetworkMessage netMsg)
-    {
-        AlertMessage msg = netMsg.ReadMessage<AlertMessage>();
-
-        AlertWindow.ShowMain(msg.text);
-    }
-
-    private static void OnCloseAlert(NetworkMessage netMsg)
-    {
-        AlertWindow.CloseMain();
+        AlertWindow.ShowClose(message);
     }
 }

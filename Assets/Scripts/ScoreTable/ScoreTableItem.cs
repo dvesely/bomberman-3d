@@ -16,13 +16,22 @@ public class ScoreTableItem : MonoBehaviour
     
     //public bool IsLocal { get; set; }
     
+    public void Init(string playername, int kills, int deaths, int score)
+    {
+        //name = playername;
+        nameText.text = playername;
+        killsText.text = kills.ToString();
+        deathsText.text = deaths.ToString();
+        scoreText.text = score.ToString();
+    }
+
     public void Init(GamePlayer gamePlayer, int kills, int deaths, int score)
     {
         gamePlayer.OnInitLocalPlayer += InitLocalPlayer;
 
-        gamePlayer.GetComponent<Player>().AddOnChangeNicknameEvent((name) => {
+        gamePlayer.GetComponent<Player>().ChangeNicknameEvent += (name) => {
             ScoreTable.SetNickname(name, gamePlayer);
-        });
+        };
 
         //init table
         ScoreTable.SetKills(kills, gamePlayer);

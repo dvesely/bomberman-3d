@@ -47,8 +47,6 @@ abstract public class PickUpController : NetworkBehaviour
         NetworkServer.Spawn(result.gameObject);
 
         return result;
-
-        //return SpawnPickUpServer(type.ToString(), position);
     }
 
     public static PickUpController InstantiateAndSpawnServer(Ability ability, Vector3 position)
