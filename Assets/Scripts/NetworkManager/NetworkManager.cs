@@ -39,7 +39,7 @@ public class NetworkManager : UnityEngine.Networking.NetworkManager
 
         var player = conn.playerControllers[0].gameObject.GetComponent<GamePlayer>();
 
-        SpawnController.MovePlayerToHisSpawn(player);
+        //SpawnController.MovePlayerToHisSpawn(player);
 
         //conn.playerControllers[0].gameObject.transform.position += Vector3.up * .3f;
         //var player = Instantiate(playerPrefab, Vector3.zero, Quaternion.identity) as GameObject;        

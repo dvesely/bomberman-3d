@@ -57,39 +57,6 @@ public class Instantiate_corridor : MonoBehaviour
             podlaha_instance.transform.parent = chodba.transform;
         }
 
-        AddComponentsToGroundTag(chodba.transform);
-
         Destroy(this.gameObject);
     }
-
-    private void AddComponentsToGroundTag(Transform parent)
-    {
-        if (parent == null) return;
-        
-        foreach (Transform child in parent)
-        {
-            AddComponentsToGroundTag(child);
-        }
-
-        if (!Utils.CompareTag(parent, TagEnum.Ground)) return;
-
-        parent.gameObject.AddComponent<FloorController>();
-        
-        var collider = parent.gameObject.AddComponent<BoxCollider>();
-
-        collider.center = new Vector3(.0f, - GROUND_COLLIDER_SIZE_Y / 2, .0f);
-        collider.size = new Vector3(parent.localScale.x, GROUND_COLLIDER_SIZE_Y, parent.localScale.z);
-    }
-
-    private void ActionOnChildrenRecurisve(Transform parent, Action<Transform> action)
-    {
-        if (parent == null) return;
-
-        foreach (Transform child in parent)
-        {
-            ActionOnChildrenRecurisve(child, action);
-        }
-        action(parent);
-    }
-
 }

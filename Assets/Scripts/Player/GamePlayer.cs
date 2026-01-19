@@ -7,12 +7,12 @@ using System;
 using System.Collections;
 using System.Linq;
 
-//[RequireComponent(typeof(Player), typeof(CharacterController))]
+[RequireComponent(typeof(Player), typeof(CharacterController), typeof(AudioSource))]
 public class GamePlayer : NetworkBehaviour
 {
     public const float BASE_SPEED = 5f;    
     public const int MAX_HEALTH = 500;
-    public const int START_HEALTH = 400;
+    public const int START_HEALTH = 10;
     public const uint RANGE_INIT_VALUE = 0;
 
     public const float MAX_PLANT_DISTANCE = 4f;
@@ -80,6 +80,12 @@ public class GamePlayer : NetworkBehaviour
         {
             maxValue = Cooldown = cooldown < 0 ? 0 : cooldown;            
         }
+    }
+
+    [Command]
+    public void CmdTakePickUp(PickUpEnum type)
+    {
+        PickUpController.GivePlayerServer(type, this);
     }
 
     #region Server Variables
@@ -256,6 +262,12 @@ public class GamePlayer : NetworkBehaviour
 
     public override void OnStartLocalPlayer()
     {
+        base.OnStartLocalPlayer();
+        InitLocalplayer();
+    }
+
+    public void InitLocalplayer()
+    {
         if (Camera.main != null)
             Utils.SetActive(Camera.main, false);
         
@@ -266,8 +278,7 @@ public class GamePlayer : NetworkBehaviour
         //characterMovement = GetComponent<CharacterMovement>();
 
         OnChangeCanPlantBomb += GameGUI.SetCrosshairColor;
-        CanPlantBombLocal = false;
-
+        CanPlantBombLocal = false;        
         //InitGameGUI();
         InitInventoryLocal();        
         OnInitLocalPlayer();
@@ -275,19 +286,20 @@ public class GamePlayer : NetworkBehaviour
 
     public override void OnStartClient()
     {
-        InitAnimator();
-        ScoreTable.AddPlayer(this, _killsServer, _deathsServer, _scoreServer);
+        InitAnimator();        
     }
 
     private void Start()
     {
         Game.ShowGameGUI();
+        ScoreTable.AddPlayer(this, _killsServer, _deathsServer, _scoreServer);
+
         InitCameras();
         SetEventsForAllPlayers();
 
         if (isLocalPlayer)
         {
-            InitGameGUI();
+            InitGameGUI();            
         }
         else
         {
@@ -345,6 +357,7 @@ public class GamePlayer : NetworkBehaviour
         hitByBombs = new List<NetworkInstanceId>();
         playerKills = new Dictionary<NetworkInstanceId, uint>();
         buffsServer = new Dictionary<DurationAbility, DurationAbilityController>(new DurationAbilityComparer());
+
         inventory = new Inventory.Inventory();
 
         inventory.OnRemoveItem += (item) =>
@@ -1019,9 +1032,29 @@ void Update () {
         else
         {
             _healthServer -= amount;
-            PlayClipMessage.SendToAll(SoundEnum.Hurt, transform.position, 5);
+            //PlayClipMessage.SendToAll(SoundEnum.Hurt, transform.position, 5);
+            RpcPlaySound(SoundEnum.Hurt);
         }
             
+    }
+
+    public void PlaySoundStep()
+    {
+        CmdPlaySound(SoundEnum.FootStep);
+    }
+
+    [Command]
+    private void CmdPlaySound(SoundEnum sound)
+    {
+        RpcPlaySound(sound);
+    }
+
+    [ClientRpc]
+    private void RpcPlaySound(SoundEnum sound)
+    {
+        var audio = GetComponent<AudioSource>();
+        audio.clip = Sound.Load(sound);
+        audio.Play();        
     }
 
     public bool GetHitByBombServer(NetworkInstanceId bombNetId)
@@ -1080,7 +1113,8 @@ void Update () {
         }
             
         RemoveAllBuffsServer();
-        PlayClipMessage.SendToAll(SoundEnum.Die, transform.position);
+        //PlayClipMessage.SendToAll(SoundEnum.Die, transform.position);
+        RpcPlaySound(SoundEnum.Die);
 
         TryRespawnFor(RESPAWN_AFTER_DEATH);
     }

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using UnityEngine;
 
-public enum SoundEnum { PickUp, Exploze, Hurt, Die, WoodBoxCrack }
+public enum SoundEnum { PickUp, Exploze, Hurt, Die, WoodBoxCrack, FootStep }
 public class Sound
 {
     public static AudioClip Load(string path)
